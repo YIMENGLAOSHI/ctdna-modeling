@@ -1,0 +1,18 @@
+===== STEP C2 patched original suite + NEW regression (expect 7 passed) =====
+date_utc: 2026-12-16T23:35:35Z
+host: Linux 6.18.5 x86_64
+python: Python 3.13.5
+pandas: 3.0.5
+numpy: 2.5.3
+pytest: 9.1.1
+openpyxl: 3.1.5
+pyarrow: 26.0.1
+repo_head: 3fd68a7363388b8266e303fd2ffa298b1e320b4b
+src_step678_sha256: fa477ba02ac0ff9cc6c3ec2005725e4165d4f23b0066ce4ba82df3f040167a0a
+patch_sha256: dc53ba7863581ee722661a89a314c0d070b4c4d88c38b0feedda708911f07323
+regression_sha256: 6bc4ff789b305b45a5f0aedcb2479be9bbd74bd972623cb1beebfc6f06808030
+workdir: /tmp/m1_repro.HLJ0WG/proj (temporary copy; data/raw untouched)
+
+.......                                                                  [100%]
+7 passed in 4.25s
+pytest_exit_code: 0

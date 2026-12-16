@@ -1,0 +1,130 @@
+===== STEP A1 pristine original 6 tests (expect 5 passed, 1 failed) =====
+date_utc: 2026-12-16T23:35:14Z
+host: Linux 6.18.5 x86_64
+python: Python 3.13.5
+pandas: 3.0.5
+numpy: 2.5.3
+pytest: 9.1.1
+openpyxl: 3.1.5
+pyarrow: 26.0.1
+repo_head: 3fd68a7363388b8266e303fd2ffa298b1e320b4b
+src_step678_sha256: fa477ba02ac0ff9cc6c3ec2005725e4165d4f23b0066ce4ba82df3f040167a0a
+patch_sha256: dc53ba7863581ee722661a89a314c0d070b4c4d88c38b0feedda708911f07323
+regression_sha256: 6bc4ff789b305b45a5f0aedcb2479be9bbd74bd972623cb1beebfc6f06808030
+workdir: /tmp/m1_repro.HLJ0WG/proj (temporary copy; data/raw untouched)
+
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________________ test_end_to_end ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-trae/pytest-2/test_end_to_end0')
+
+    def test_end_to_end(tmp_path):
+        raw = tmp_path / "raw"
+        raw.mkdir()
+        pd.DataFrame([
+            {"pat_id": "P1", "sample_date": "2026-01-01", "mutation_raw": "EGFR L858R",
+             "platform": "NGS_UMI", "alt_reads": 800, "depth": 10000, "vaf": 0.08,
+             "abs_copies": None, "wbc_vaf": None},
+            {"pat_id": "P1", "sample_date": "2026-01-01", "mutation_raw": "EGFR C797S",
+             "platform": "NGS_UMI", "alt_reads": 2, "depth": 10000, "vaf": 0.0002,
+             "abs_copies": None, "wbc_vaf": None},
+            {"pat_id": "P1", "sample_date": "2026-03-01", "mutation_raw": "EGFR C797S",
+             "platform": "ddPCR", "alt_reads": 30, "depth": 20000, "vaf": 0.0015,
+             "abs_copies": 12.0, "wbc_vaf": None},
+        ]).to_csv(raw / "variants.csv", index=False)
+        pd.DataFrame([{"pat_id": "P1", "sample_date": "2026-01-01",
+                        "wbc_paired": False, "creatinine": 80, "wbc_count": 6.0}
+                       ]).to_csv(raw / "samples.csv", index=False)
+        pd.DataFrame([{"pat_id": "P1", "day_start": 0, "day_end": 120,
+                        "dose_mg": 80, "event_type": "regular", "adherence": 1.0}
+                       ]).to_csv(raw / "exposure.csv", index=False)
+        pd.DataFrame(columns=["pat_id", "imaging_date", "sld_sum",
+                              "tumor_volume", "recist"]).to_csv(
+            raw / "imaging.csv", index=False)
+    
+        from ctdna_pipeline.pipeline import run_pipeline
+        cfg_dir = Path(__file__).resolve().parents[1] / "ctdna_pipeline" / "config"
+>       res = run_pipeline(raw, tmp_path / "out", cfg_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ctdna_pipeline/pipeline.py:81: in run_pipeline
+    cur, s7 = align_time(cur, s_raw, img_raw, tx0_by_patient, audit=audit)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ctdna_pipeline/step678.py:48: in align_time
+    if not np.issubdtype(v["sample_date"].dtype, np.datetime64):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+arg1 = <StringDtype(na_value=nan)>, arg2 = <class 'numpy.datetime64'>
+
+    @set_module('numpy')
+    def issubdtype(arg1, arg2):
+        r"""
+        Returns True if first argument is a typecode lower/equal in type hierarchy.
+    
+        This is like the builtin :func:`issubclass`, but for `dtype`\ s.
+    
+        Parameters
+        ----------
+        arg1, arg2 : dtype_like
+            `dtype` or object coercible to one
+    
+        Returns
+        -------
+        out : bool
+    
+        See Also
+        --------
+        :ref:`arrays.scalars` : Overview of the numpy type hierarchy.
+    
+        Examples
+        --------
+        `issubdtype` can be used to check the type of arrays:
+    
+        >>> ints = np.array([1, 2, 3], dtype=np.int32)
+        >>> np.issubdtype(ints.dtype, np.integer)
+        True
+        >>> np.issubdtype(ints.dtype, np.floating)
+        False
+    
+        >>> floats = np.array([1, 2, 3], dtype=np.float32)
+        >>> np.issubdtype(floats.dtype, np.integer)
+        False
+        >>> np.issubdtype(floats.dtype, np.floating)
+        True
+    
+        Similar types of different sizes are not subdtypes of each other:
+    
+        >>> np.issubdtype(np.float64, np.float32)
+        False
+        >>> np.issubdtype(np.float32, np.float64)
+        False
+    
+        but both are subtypes of `floating`:
+    
+        >>> np.issubdtype(np.float64, np.floating)
+        True
+        >>> np.issubdtype(np.float32, np.floating)
+        True
+    
+        For convenience, dtype-like objects are allowed too:
+    
+        >>> np.issubdtype('S1', np.bytes_)
+        True
+        >>> np.issubdtype('i4', np.signedinteger)
+        True
+    
+        """
+        if not issubclass_(arg1, generic):
+>           arg1 = dtype(arg1).type
+                   ^^^^^^^^^^^
+E           TypeError: Cannot interpret '<StringDtype(na_value=nan)>' as a data type
+
+/home/trae/.local/lib/python3.13/site-packages/numpy/_core/numerictypes.py:477: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_pipeline.py::test_end_to_end - TypeError: Cannot interpret '<StringDtype(na_value=nan)>' as a data type
+1 failed, 5 passed in 4.68s
+pytest_exit_code: 1

@@ -1,0 +1,121 @@
+===== STEP A2 NEW regression on PRISTINE code (expect 1 failed, TypeError StringDtype) =====
+date_utc: 2026-12-16T23:35:21Z
+host: Linux 6.18.5 x86_64
+python: Python 3.13.5
+pandas: 3.0.5
+numpy: 2.5.3
+pytest: 9.1.1
+openpyxl: 3.1.5
+pyarrow: 26.0.1
+repo_head: 3fd68a7363388b8266e303fd2ffa298b1e320b4b
+src_step678_sha256: fa477ba02ac0ff9cc6c3ec2005725e4165d4f23b0066ce4ba82df3f040167a0a
+patch_sha256: dc53ba7863581ee722661a89a314c0d070b4c4d88c38b0feedda708911f07323
+regression_sha256: 6bc4ff789b305b45a5f0aedcb2479be9bbd74bd972623cb1beebfc6f06808030
+workdir: /tmp/m1_repro.HLJ0WG/proj (temporary copy; data/raw untouched)
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_string_dtype_alignment_pandas3 ______________________
+
+    def test_string_dtype_alignment_pandas3():
+        # 显式 StringDtype：不依赖 pandas 版本对 read_csv 默认推断的差异，
+        # 保证在任何带 StringDtype 的 pandas（含 3.x）上都走到缺陷代码路径。
+        variants = pd.DataFrame([
+            {"pat_id": "P1", "sample_date": "2026-01-01", "mutation_norm": "EGFR:L858R"},
+            {"pat_id": "P1", "sample_date": "2026-01-08", "mutation_norm": "EGFR:C797S"},
+        ])
+        variants["sample_date"] = variants["sample_date"].astype(pd.StringDtype())
+    
+        samples = pd.DataFrame([
+            {"pat_id": "P1", "sample_date": "2026-01-01", "wbc_count": 6.0},
+            {"pat_id": "P1", "sample_date": "2026-01-08", "wbc_count": 6.1},
+        ])
+        samples["sample_date"] = samples["sample_date"].astype(pd.StringDtype())
+    
+        imaging = pd.DataFrame([
+            {"pat_id": "P1", "imaging_date": "2026-01-02",
+             "sld_sum": 42.0, "tumor_volume": None, "recist": "SD"},
+        ])
+        imaging["imaging_date"] = imaging["imaging_date"].astype(pd.StringDtype())
+    
+        tx0 = {"P1": pd.Timestamp("2026-01-01")}
+>       v_out, s_out = align_time(variants, samples, imaging, tx0, window_days=7)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regression_pandas3_dtype.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ctdna_pipeline/step678.py:48: in align_time
+    if not np.issubdtype(v["sample_date"].dtype, np.datetime64):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+arg1 = <StringDtype(na_value=<NA>)>, arg2 = <class 'numpy.datetime64'>
+
+    @set_module('numpy')
+    def issubdtype(arg1, arg2):
+        r"""
+        Returns True if first argument is a typecode lower/equal in type hierarchy.
+    
+        This is like the builtin :func:`issubclass`, but for `dtype`\ s.
+    
+        Parameters
+        ----------
+        arg1, arg2 : dtype_like
+            `dtype` or object coercible to one
+    
+        Returns
+        -------
+        out : bool
+    
+        See Also
+        --------
+        :ref:`arrays.scalars` : Overview of the numpy type hierarchy.
+    
+        Examples
+        --------
+        `issubdtype` can be used to check the type of arrays:
+    
+        >>> ints = np.array([1, 2, 3], dtype=np.int32)
+        >>> np.issubdtype(ints.dtype, np.integer)
+        True
+        >>> np.issubdtype(ints.dtype, np.floating)
+        False
+    
+        >>> floats = np.array([1, 2, 3], dtype=np.float32)
+        >>> np.issubdtype(floats.dtype, np.integer)
+        False
+        >>> np.issubdtype(floats.dtype, np.floating)
+        True
+    
+        Similar types of different sizes are not subdtypes of each other:
+    
+        >>> np.issubdtype(np.float64, np.float32)
+        False
+        >>> np.issubdtype(np.float32, np.float64)
+        False
+    
+        but both are subtypes of `floating`:
+    
+        >>> np.issubdtype(np.float64, np.floating)
+        True
+        >>> np.issubdtype(np.float32, np.floating)
+        True
+    
+        For convenience, dtype-like objects are allowed too:
+    
+        >>> np.issubdtype('S1', np.bytes_)
+        True
+        >>> np.issubdtype('i4', np.signedinteger)
+        True
+    
+        """
+        if not issubclass_(arg1, generic):
+>           arg1 = dtype(arg1).type
+                   ^^^^^^^^^^^
+E           TypeError: Cannot interpret '<StringDtype(na_value=<NA>)>' as a data type
+
+/home/trae/.local/lib/python3.13/site-packages/numpy/_core/numerictypes.py:477: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_regression_pandas3_dtype.py::test_string_dtype_alignment_pandas3 - TypeError: Cannot interpret '<StringDtype(na_value=<NA>)>' as a data type
+1 failed in 4.23s
+pytest_exit_code: 1

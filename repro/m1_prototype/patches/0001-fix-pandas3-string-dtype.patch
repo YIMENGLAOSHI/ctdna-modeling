@@ -1,0 +1,21 @@
+diff --git a/code/ctdna_pipeline/step678.py b/code/ctdna_pipeline/step678.py
+--- a/code/ctdna_pipeline/step678.py
++++ b/code/ctdna_pipeline/step678.py
+@@ -45,7 +45,7 @@
+     影像在 ±window_days 内配对到最近 ctDNA 采样。
+     """
+     v = variants.copy()
+-    if not np.issubdtype(v["sample_date"].dtype, np.datetime64):
++    if not pd.api.types.is_datetime64_any_dtype(v["sample_date"]):
+         v["sample_date"] = pd.to_datetime(v["sample_date"])
+ 
+     def _day(r):
+@@ -66,7 +66,7 @@
+ 
+     # 影像对齐
+     img = imaging.copy()
+-    if not np.issubdtype(img["imaging_date"].dtype, np.datetime64):
++    if not pd.api.types.is_datetime64_any_dtype(img["imaging_date"]):
+         img["imaging_date"] = pd.to_datetime(img["imaging_date"])
+     pairs = []
+     for _, r in v.dropna(subset=["day"]).iterrows():

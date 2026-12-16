@@ -1,0 +1,10 @@
+M1 pandas3 复现汇总  2026-12-16T23:35:42Z
+source: /workspace/ctdna-modeling/data/raw/attachments/M1/ctdna_cancer_project
+patch:  /workspace/ctdna-modeling/repro/m1_prototype/patches/0001-fix-pandas3-string-dtype.patch
+
+check                                                      result evidence
+A1 pristine 原套件 5 passed/1 failed(TypeError)         PASS   rc=1; 1 failed, 5 passed in 4.68s
+A2 回归在原版确定性失败(StringDtype TypeError)   PASS   rc=1; 1 failed in 4.23s
+B 补丁应用且两处判定均替换                     PASS   rc=0; step678_sha256=1bea1d41e1052f8571b654696ddec4b0b862539f6c4aa1bab6ff102e67357e56
+C1 补丁后原套件 6/6 passed                           PASS   rc=0; 6 passed in 4.30s
+C2 补丁后全套件 7/7 passed（6 原始 + 1 回归）  PASS   rc=0; 7 passed in 4.25s
