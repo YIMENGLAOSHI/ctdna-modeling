@@ -136,3 +136,24 @@
   自引用，最终 main SHA/根树以对话最终回读与 git ls-remote 为准。
 - 安全：用户在对话中贴出的明文 token 字符串从未被使用、未被写入任何文件/remote/命令参数/
   日志/commit message，本文件不记录其任何片段；全程仅使用环境注入的 GH_TOKEN。
+
+[补记 D2 · 审计闭合提交的推送小曲折与最终回读 · 2026-12-17 07:20–07:25 +0800]
+- 审计闭合提交：20725c960970356d77eca485dc782cf9b3eb90f6
+  （docs(audit): 记录空仓 MCP 核查与 main 推送成功，更新远端状态；2 files, +68/-8）。
+- 该提交第一次用裸 `git push`（未带 per-command helper；clean remote 按设计不持久化凭据）
+  失败，原样输出：`致命错误：could not read Username for 'https://github.com':
+  terminal prompts disabled`，push_rc=128。该失败发生在本地凭据提示阶段、未到达 GitHub
+  鉴权，不是权限拒绝，也未产生任何远端变更。
+- 随即用与 D 段相同的一次性 `$GH_TOKEN` credential helper 重推（非更换凭据/接口）：
+  `e0019fa..20725c9  main -> main`，push2_rc=0。
+- 截至 20725c9 的最终回读：
+  git ls-remote refs/heads/main = 20725c960970356d77eca485dc782cf9b3eb90f6（=本地 HEAD）；
+  远端根树 83eb1d9e4430fffd5b1c63e4c0fc8ab5ca79027b；
+  recursive tree：44 entries / 31 blobs / blob 字节合计 283,147 / truncated=false；
+  根目录 10 条目：.gitignore(345B,0dfa773665)、README.md(10231B,1571202ccc) 与
+  data/docs/evidence/methods/plans/prereg/results/risks 八个 tree；
+  gh api repos/yimeng2026/ctdna-modeling 的 size 字段在 07:25 复查仍为 0 KB
+  （GitHub 容量统计异步未更新；物理内容以上述 blob 合计与本地 count-objects 为准：
+  count 57 / size 288.00 KiB loose / 0 pack）；visibility=public，default_branch=main。
+- 本补记为其后的追加审计提交；其 SHA 无法自引用，最终 main SHA 以对话最终回读与
+  `git ls-remote origin refs/heads/main` 为准。
