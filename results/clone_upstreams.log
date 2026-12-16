@@ -1,0 +1,58 @@
+=== CLONE nf-core/oncoanalyser 2026-12-17T07:01:07+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/oncoanalyser'...
+OK nf-core/oncoanalyser head=20362dbcb24f8625e3266c3da0a811a3795e1c69 date=2026-12-03T17:36:12+11:00 size=6MB license=LICENSE
+=== CLONE nf-core/sarek 2026-12-17T07:01:09+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/sarek'...
+OK nf-core/sarek head=786a11bb4f989751d1c4bb87908ffc6096635ff3 date=2026-11-11T13:13:33+01:00 size=44MB license=LICENSE
+=== CLONE nf-core/methylseq 2026-12-17T07:01:12+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/methylseq'...
+OK nf-core/methylseq head=46c8b0a474ec379d4bd6b20d7f496c7d32455cc5 date=2026-12-07T08:42:48Z size=14MB license=LICENSE
+=== CLONE nf-core/tools 2026-12-17T07:01:15+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/tools'...
+OK nf-core/tools head=9ae33b4229f39a185af5e074bdd94e45471f4a9b date=2026-11-11T14:19:45+01:00 size=9MB license=LICENSE
+=== CLONE broadinstitute/ichorCNA 2026-12-17T07:01:17+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/ichorCNA'...
+OK broadinstitute/ichorCNA head=5bfc03ed854f0e93fe5b624c97c1290fa0053837 date=2019-12-18T22:26:31-08:00 size=21MB license=LICENSE
+=== CLONE OpenOmics/fragmentomics 2026-12-17T07:01:19+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/fragmentomics'...
+OK OpenOmics/fragmentomics head=9d12c930e8b322e270e9046a991b70e718e64c62 date=2026-10-19T17:19:43-04:00 size=2MB license=LICENSE
+=== CLONE samtools/bcftools 2026-12-17T07:01:21+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/bcftools'...
+OK samtools/bcftools head=a7a5daf7048ce15c23bb1f06c719b17df16e1c26 date=2026-12-12T13:51:53+01:00 size=29MB license=LICENSE
+=== CLONE stan-dev/cmdstanpy 2026-12-17T07:01:24+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/cmdstanpy'...
+OK stan-dev/cmdstanpy head=508296d60155313c15ca0eb83481a5c5ae628646 date=2026-12-15T19:04:36Z size=72MB license=LICENSE.md
+=== CLONE span-ai-labs/oncotraj 2026-12-17T07:01:28+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/oncotraj'...
+OK span-ai-labs/oncotraj head=9ee4a1cf948287ded1e722d18b26ba532b7b9b07 date=2026-10-10T19:35:54+05:30 size=3MB license=LICENSE
+=== CLONE scverse/scanpy 2026-12-17T07:01:30+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/scanpy'...
+OK scverse/scanpy head=c1210a1c1c2f7095c6967257305ad17c5004c0ef date=2026-12-15T16:08:30+01:00 size=71MB license=LICENSE
+=== CLONE scverse/anndata 2026-12-17T07:01:35+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/anndata'...
+OK scverse/anndata head=5033e09cc4c10bd348158b20d2a83a8898c89094 date=2026-12-15T15:47:38+01:00 size=13MB license=LICENSE
+=== CLONE scverse/scvi-tools 2026-12-17T07:01:37+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/scvi-tools'...
+OK scverse/scvi-tools head=ad51ca7b8f63ad17955f8231c5442f49b201d1d4 date=2026-12-14T05:44:43-08:00 size=28MB license=LICENSE
+=== CLONE scverse/squidpy 2026-12-17T07:01:39+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/squidpy'...
+正在更新文件:  30% (126/412)正在更新文件:  31% (128/412)正在更新文件:  32% (132/412)正在更新文件:  33% (136/412)正在更新文件:  34% (141/412)正在更新文件:  35% (145/412)正在更新文件:  36% (149/412)正在更新文件:  37% (153/412)正在更新文件:  38% (157/412)正在更新文件:  39% (161/412)正在更新文件:  40% (165/412)正在更新文件:  41% (169/412)正在更新文件:  42% (174/412)正在更新文件:  43% (178/412)正在更新文件:  44% (182/412)正在更新文件:  45% (186/412)正在更新文件:  46% (190/412)正在更新文件:  47% (194/412)正在更新文件:  48% (198/412)正在更新文件:  49% (202/412)正在更新文件:  50% (206/412)正在更新文件:  51% (211/412)正在更新文件:  52% (215/412)正在更新文件:  53% (219/412)正在更新文件:  54% (223/412)正在更新文件:  55% (227/412)正在更新文件:  56% (231/412)正在更新文件:  57% (235/412)正在更新文件:  58% (239/412)正在更新文件:  59% (244/412)正在更新文件:  60% (248/412)正在更新文件:  61% (252/412)正在更新文件:  62% (256/412)正在更新文件:  63% (260/412)正在更新文件:  64% (264/412)正在更新文件:  65% (268/412)正在更新文件:  66% (272/412)正在更新文件:  67% (277/412)正在更新文件:  68% (281/412)正在更新文件:  69% (285/412)正在更新文件:  70% (289/412)正在更新文件:  71% (293/412)正在更新文件:  72% (297/412)正在更新文件:  73% (301/412)正在更新文件:  74% (305/412)正在更新文件:  75% (309/412)正在更新文件:  76% (314/412)正在更新文件:  77% (318/412)正在更新文件:  78% (322/412)正在更新文件:  79% (326/412)正在更新文件:  80% (330/412)正在更新文件:  81% (334/412)正在更新文件:  82% (338/412)正在更新文件:  83% (342/412)正在更新文件:  84% (347/412)正在更新文件:  85% (351/412)正在更新文件:  86% (355/412)正在更新文件:  87% (359/412)正在更新文件:  88% (363/412)正在更新文件:  89% (367/412)正在更新文件:  90% (371/412)正在更新文件:  91% (375/412)正在更新文件:  92% (380/412)正在更新文件:  93% (384/412)正在更新文件:  94% (388/412)正在更新文件:  95% (392/412)正在更新文件:  96% (396/412)正在更新文件:  97% (400/412)正在更新文件:  98% (404/412)正在更新文件:  99% (408/412)正在更新文件: 100% (412/412)正在更新文件: 100% (412/412), 完成.
+OK scverse/squidpy head=9a25c6687c19be800b69658afa3a03de4423b234 date=2026-12-15T11:05:02+01:00 size=269MB license=LICENSE
+=== CLONE scverse/pertpy 2026-12-17T07:01:53+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/pertpy'...
+OK scverse/pertpy head=4e53760ae45487745f923683f0f567b4305ba823 date=2026-12-15T21:20:17-08:00 size=12MB license=LICENSE
+=== CLONE sanderlab/scPerturb 2026-12-17T07:01:56+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/scPerturb'...
+正在更新文件:  32% (315/973)正在更新文件:  33% (322/973)正在更新文件:  34% (331/973)正在更新文件:  35% (341/973)正在更新文件:  36% (351/973)正在更新文件:  37% (361/973)正在更新文件:  38% (370/973)正在更新文件:  39% (380/973)正在更新文件:  40% (390/973)正在更新文件:  41% (399/973)正在更新文件:  42% (409/973)正在更新文件:  43% (419/973)正在更新文件:  44% (429/973)正在更新文件:  45% (438/973)正在更新文件:  46% (448/973)正在更新文件:  47% (458/973)正在更新文件:  48% (468/973)正在更新文件:  49% (477/973)正在更新文件:  50% (487/973)正在更新文件:  51% (497/973)正在更新文件:  52% (506/973)正在更新文件:  53% (516/973)正在更新文件:  54% (526/973)正在更新文件:  55% (536/973)正在更新文件:  56% (545/973)正在更新文件:  57% (555/973)正在更新文件:  58% (565/973)正在更新文件:  59% (575/973)正在更新文件:  60% (584/973)正在更新文件:  61% (594/973)正在更新文件:  62% (604/973)正在更新文件:  63% (613/973)正在更新文件:  64% (623/973)正在更新文件:  65% (633/973)正在更新文件:  66% (643/973)正在更新文件:  67% (652/973)正在更新文件:  68% (662/973)正在更新文件:  69% (672/973)正在更新文件:  70% (682/973)正在更新文件:  71% (691/973)正在更新文件:  72% (701/973)正在更新文件:  73% (711/973)正在更新文件:  74% (721/973)正在更新文件:  75% (730/973)正在更新文件:  76% (740/973)正在更新文件:  77% (750/973)正在更新文件:  78% (759/973)正在更新文件:  79% (769/973)正在更新文件:  80% (779/973)正在更新文件:  81% (789/973)正在更新文件:  82% (798/973)正在更新文件:  83% (808/973)正在更新文件:  84% (818/973)正在更新文件:  85% (828/973)正在更新文件:  86% (837/973)正在更新文件:  87% (847/973)正在更新文件:  88% (857/973)正在更新文件:  89% (866/973)正在更新文件:  90% (876/973)正在更新文件:  91% (886/973)正在更新文件:  92% (896/973)正在更新文件:  93% (905/973)正在更新文件:  94% (915/973)正在更新文件:  95% (925/973)正在更新文件:  96% (935/973)正在更新文件:  97% (944/973)正在更新文件:  98% (954/973)正在更新文件:  99% (964/973)正在更新文件: 100% (973/973)正在更新文件: 100% (973/973), 完成.
+OK sanderlab/scPerturb head=b69f72a070a92bcbaf41e7f9897b11598109ab48 date=2025-02-25T11:38:01-05:00 size=405MB license=LICENSE
+=== CLONE MathCancer/PhysiCell 2026-12-17T07:02:09+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/PhysiCell'...
+OK MathCancer/PhysiCell head=69a23dbe7eaac4f41dc9548ad85072eff7921a03 date=2025-01-31T16:33:08-05:00 size=52MB license=licenses
+=== CLONE CompuCell3D/CompuCell3D 2026-12-17T07:02:12+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/CompuCell3D'...
+正在更新文件:  64% (2155/3349)正在更新文件:  65% (2177/3349)正在更新文件:  66% (2211/3349)正在更新文件:  67% (2244/3349)正在更新文件:  68% (2278/3349)正在更新文件:  69% (2311/3349)正在更新文件:  70% (2345/3349)正在更新文件:  71% (2378/3349)正在更新文件:  72% (2412/3349)正在更新文件:  73% (2445/3349)正在更新文件:  74% (2479/3349)正在更新文件:  75% (2512/3349)正在更新文件:  76% (2546/3349)正在更新文件:  77% (2579/3349)正在更新文件:  78% (2613/3349)正在更新文件:  79% (2646/3349)正在更新文件:  80% (2680/3349)正在更新文件:  81% (2713/3349)正在更新文件:  82% (2747/3349)正在更新文件:  83% (2780/3349)正在更新文件:  84% (2814/3349)正在更新文件:  85% (2847/3349)正在更新文件:  86% (2881/3349)正在更新文件:  87% (2914/3349)正在更新文件:  88% (2948/3349)正在更新文件:  89% (2981/3349)正在更新文件:  90% (3015/3349)正在更新文件:  91% (3048/3349)正在更新文件:  92% (3082/3349)正在更新文件:  93% (3115/3349)正在更新文件:  94% (3149/3349)正在更新文件:  95% (3182/3349)正在更新文件:  96% (3216/3349)正在更新文件:  97% (3249/3349)正在更新文件:  98% (3283/3349)正在更新文件:  99% (3316/3349)正在更新文件: 100% (3349/3349)正在更新文件: 100% (3349/3349), 完成.
+OK CompuCell3D/CompuCell3D head=9720568a6066b2a459ea7f7b93596bc656cdd012 date=2026-10-27T22:29:54-06:00 size=57MB license=License.txt
+=== CLONE TRON-Bioinformatics/deepctmut 2026-12-17T07:02:17+08:00 ===
+正克隆到 '/workspace/ctdna-modeling/external/upstream/deepctmut'...
+OK TRON-Bioinformatics/deepctmut head=1f62de431a03cbd1f94d98767706b7a7deedb94d date=2026-07-27T14:35:58+02:00 size=161MB license=LICENSE
+ALL_DONE 2026-12-17T07:02:23+08:00

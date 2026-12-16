@@ -1,0 +1,19 @@
+wrote /workspace/ctdna-modeling/data/registry/upstream_clone_manifest.csv rows=18 ok=18
+  OK   nf-core/oncoanalyser                   20362db     6MB MIT-text
+  OK   nf-core/sarek                          786a11b    44MB MIT-text
+  OK   nf-core/methylseq                      46c8b0a    14MB MIT-text
+  OK   nf-core/tools                          9ae33b4     9MB MIT-text
+  OK   broadinstitute/ichorCNA                5bfc03e    21MB GPL-3.0-text
+  OK   OpenOmics/fragmentomics                9d12c93     2MB MIT-text
+  OK   samtools/bcftools                      a7a5daf    29MB GPL-3.0-text+MIT-text
+  OK   stan-dev/cmdstanpy                     508296d    72MB BSD-3-Clause-text
+  OK   span-ai-labs/oncotraj                  9ee4a1c     3MB MIT-text
+  OK   scverse/scanpy                         c1210a1    71MB BSD-3-Clause-text
+  OK   scverse/anndata                        5033e09    13MB BSD-3-Clause-text
+  OK   scverse/scvi-tools                     ad51ca7    28MB BSD-3-Clause-text
+  OK   scverse/squidpy                        9a25c66   269MB BSD-3-Clause-text
+  OK   scverse/pertpy                         4e53760    12MB MIT-text
+  OK   sanderlab/scPerturb                    b69f72a   405MB MIT-text
+  OK   MathCancer/PhysiCell                   69a23db    52MB DIRECTORY:BioFVM.txt,MaBoSS.txt,PhysiCell.txt,pugixml.txt
+  OK   CompuCell3D/CompuCell3D                9720568    57MB MIT-text
+  OK   TRON-Bioinformatics/deepctmut          1f62de4   161MB MIT-text

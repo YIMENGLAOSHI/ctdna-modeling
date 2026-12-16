@@ -1,0 +1,304 @@
+
+
+ctDNA 建模仓｜第二阶段报告（2026-12-17）
+
+ctDNA 建模仓 · 第二阶段报告
+
+日期 2026-12-17（沙箱 UTC 2026-12-16 晚执行）｜本地仓 ctdna-modeling/ 分支 main｜证据口径 yimeng2026/evidence-schema 五级量表｜配套 README 与 EGA 审计专档
+
+ 线 1 · GitHub 建仓未建成 rc=1/1/4/128
+无凭据；本地仓保留，未换名
+
+ 线 2 · 原型复现原 6/6 修复通过；含回归 7/7
+Stan 可编译，采样退化 → NOT_VERIFIED
+
+ 线 3 · 公开对照7 派生表 + 21 行清单
+连续 LOD95 不可识别，仅经验括号
+
+ 线 4 · EGA 审计8 编号 / 99 提及
+4539/4543 冲突定位但不裁决；零 EGAZ
+
+ 受控数据未申请 · 未下载 · 未触碰
+
+ 临床/参数主张全部 NOT_VERIFIED
+
+一句话结论。四条线均已按要求执行并追加式留痕：可复现性缺陷已用最小 diff 修复并有回归测试守护；公开对照数据产出了确定性可复算的误差表与分档 LOD 括号（但给不出连续 LOD95 点值）；EGA 编号冲突已逐条定位到原文行号但不替作者选号；GitHub 远端因沙箱无凭据未能创建，本地同名仓保留，没有任何 push 或“已同步”证据。
+
+0. 四条线状态总览
+
+线任务状态最高可声称等级关键锚点
+
+1团队 GitHub 连接重试建仓 yimeng2026/ctdna-modeling未建成 无凭据 rc=1/1/4/128；保留本地仓，不换名不顶替executed；名字占用 NOT_VERIFIEDphase2_create_attempt.log；R14/E20
+
+2修 pipeline.py:81 pandas 3 不兼容；原型 6/6 + 回归；Stan 试一次测试完成 原 6 测试修复后 6/6，含回归一键复现 7/7；Stan 编译过但采样退化测试 machine_checked；Stan 科学结果 NOT_VERIFIED0001 patch · apply_and_test.sh · 运行日志
+
+3SEQC2/GIAB/公开配对 WBC → LOD95 与误差表可交付部分完成 659 误差行 / 65 合并行 / 25 LOD 条件 / 21 清单行；连续 LOD 不可识别；公开 WBC 面板缺口建表确定性 machine_checked；连续 LOD、WBC 面板 NOT_VERIFIED；非外部验证manifest · lod95_empirical_table.csv
+
+4澄清 M1/M2/M3 的 EGA 编号（下载号/研究号/分析号）定位完成、不裁决 8 编号 99 提及；零 EGAZ；4539/4543 保留冲突扫描+元数据 machine_checked；冲突裁决 NOT_VERIFIED06 EGA 审计 · 99 行提及 · 8 行审计
+
+1. 线 1 · GitHub 建仓重试（确切报错）
+
+环境 gh version 2.46.0；shell 无 GH_TOKEN / TRAE_GH_AUTH_TOKEN，无 credential helper 与 ~/.config/gh/hosts.yml。按用户指定顺序执行：
+
+命令rc原样关键输出
+
+gh auth status1You are not logged into any GitHub hosts.
+
+gh auth setup-git1You are not logged into any GitHub hosts. Run gh auth login to authenticate.
+
+gh repo create yimeng2026/ctdna-modeling --public4gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+
+GIT_TERMINAL_PROMPT=0 git ls-remote …/ctdna-modeling.git128fatal: could not read Username for 'https://github.com': terminal prompts disabled
+
+对照：匿名读父仓 git ls-remote …/evidence-schema.git HEAD012c71b44f02e1b67235d0a2ab71100affbf85f7c HEAD（网络/代理正常，缺创建授权）
+
+团队连接器 RequestAuthorization 对猜测的 service 名均返回 invalid_service，且不返回 matched_connector_services 候选列表；code-mode Exec 未启用该工具。按约束停止探测，不伪造团队连接、不把令牌写入任何文件/日志/remote URL。
+
+结论：远端仓未创建，git remote -v 为空，无 push、无远端 SHA 对齐；rc=128 无法区分“名字不存在”与“私有不可见”，占用状态 NOT_VERIFIED。严格保留本地原名仓，不换仓名、不用别的仓顶替。取得凭据后的最小路径：gh auth login（或注入 GH_TOKEN 后 gh auth setup-git）→ gh repo create yimeng2026/ctdna-modeling --public --source=. --remote=origin → git push -u origin main → git ls-remote 对齐后才可声称“已推送”。
+
+2. 线 2 · pandas 3 兼容性修复、回归测试与 Stan 冒烟
+
+2.1 根因与最小 diff
+
+调用入口确为 pipeline.py:81 的 align_time(...)，实际异常在 step678.py：pandas 3 把字符串列默认推断为 StringDtype，np.issubdtype 无法解释该扩展类型，抛 TypeError: Cannot interpret '<StringDtype(na_value=<NA>)>' as a data type。最小补丁仅替换两处 dtype 判定，不改统计语义：
+
+- if not np.issubdtype(v["sample_date"].dtype, np.datetime64):
++ if not pd.api.types.is_datetime64_any_dtype(v["sample_date"]):
+ v["sample_date"] = pd.to_datetime(v["sample_date"])
+# imaging["imaging_date"] 同样替换第二处
+
+补丁：0001-fix-pandas3-string-dtype.patch；回归测试：test_regression_pandas3_dtype.py（显式 StringDtype，断言 day=[0,7]、gap={1,6}、sld=42）。
+
+2.2 “6/6”与“7/7”的口径（避免误读）
+
+M1 原型原有 6 个测试函数。修复前本机实测 5 passed / 1 failed（R02，与 M1 README 声称的 6/6 不符）；打补丁后原套件 6 passed —— 即用户要求的“原型 6/6 通过”（pytest_after_pandas3.log）。
+
+新增回归测试与原套件一起运行：干净临时副本一键复现 7 passed in 8.62s（reproduce_phase2.log）。
+
+同一回归测试在未打补丁原件上确定性 1 failed（同一 TypeError；regression_on_pristine.log 与脚本 STEP A），证明测试有效。
+
+cd ctdna-modeling
+bash repro/m1_prototype/apply_and_test.sh
+# 或 M1_ZIP=/abs/ctDNA癌症建模项目包.zip bash repro/m1_prototype/apply_and_test.sh
+# 脚本：SHA-256 校验 M1 → mktemp 干净解压 → 原件回归(预期 rc=1)
+# → git apply 0001 → 完整 pytest(预期 7 passed)，退出自动清理
+
+等级 machine_checked（E13）：固定环境 Python 3.13.5 / pandas 3.0.5 / numpy 2.5.3 / pytest 9.1.1。不证明统计模型正确；未在 pandas 2 等其他版本实测，不声称跨版本已验证。
+
+2.3 Stan：工具链可用、改名可编译，但采样无效（不伪造）
+
+环节结果证据
+
+CmdStan 2.40.0 构建成功（g++ 14.2.0 / make 4.4.1）；阶段一“缺 make/g++”阻塞解除R10
+
+原始模型编译rc=2 第 38 行 int var 撞 Stan 保留字：Identifier "var" clashes with reserved keywordcompile.log
+
+0002 改名补丁（var→var_idx，仅标识符）编译 rc=0，二进制 2,752,320 Bcompile_patched.log
+
+最小采样（2 合成观测，1 chain，150+150，seed 12345）退化无效 150 draws 但 113 次 dR[1] is -nan；sig_dS≈4.26e5、sig_dR≈1.4e50（尺度参数无先验爆炸）summary JSON · console log
+
+口径（E14）：工具链 executed、编译通过 machine_checked、采样进程真实运行 executed；但无 Rhat/ESS/无发散证据，不构成有效采样或 numerically_reproduced，Stan 科学结论与任何参数值一律 NOT_VERIFIED。补先验/合法初值属于模型修改，须先做预注册修订，本阶段不擅改数学结构。
+
+3. 线 3 · 公开对照数据 → 误差表与 LOD95 经验括号
+
+3.1 资源、许可与抽样（完整 21 行见 manifest）
+
+只取公开可读、体积可管理的子集；受控 EGA/dbGaP/GENIE 不碰。原始文件在 data/raw/public_controls/（gitignore，不入库），仓内只分发派生表与清单。
+
+来源文件字节SHA-256 前 12许可/抽样
+
+SEQC2, Nat Biotechnol 2021
+doi:10.1038/s41587-021-00857-zESM3（SEQUIN 134 变异）22,457418fba7d990c公开可读；再利用许可 NOT_VERIFIED（Nature 学术条款，未取到 CC 文本），不分发原 xlsx；ESM4/6 为主数据源，ESM3 因 ID 不连接未用于 LOD
+
+ESM4（逐 run 三档，259 runs）32,4674542f8bb5d73
+
+ESM5（提取效率）11,591f888c16c1f0f
+
+ESM6（26 条件 0/1 矩阵）1,263,498edc7e8435f11
+
+figshare SEQC2 真值KnownPositives_hg19.vcf.gz（42,570 变异）406,00680d3cecd2cffCC BY 4.0（页面明示，需署名）；BRP2.tar 仅核验命名；VCF 的 VAF 经核查与 ESM4 计数矛盾，未用于连续 LOD
+
+KnownNegatives_hg19.bed.gz（1,575,391 行）7,881,1283598835091a8
+
+BRP2.tar.gz（49 VCF）6,286,371322c0da7a236
+
+NIST GIAB HG002 v4.2.1 GRCh38benchmark_noinconsistent.bed + README + md5.in11,494,021 / 19,920 / 634fba9a57c36ec
+70e7d8cd5411公开可读；目录无独立 LICENSE → 许可 NOT_VERIFIED，守引用要求（sdata.2016.25）；156 MB VCF+tbi 按体积未下载，登记 URL
+
+benchmark.vcf.gz（未下载）156,252,944—
+
+NCBI SRA 元数据SRP296025_runinfo.csv（SEQC2，359 runs）206,852bb7327de51d7NCBI 网站政策；仅元数据，未下载 TB 级 FASTQ；SRP105315 仅 6 runs/2 受试者
+
+SRP105315_runinfo.csv（健康人 cfDNA/WBC）3,530d5dda3ffdadd
+
+PMC / EuropePMC5 个约 21 KB reCAPTCHA 假 xlsx/pdf；19,606 B HTTP 500 HTML—6feaea4c… 等无效载荷，哈希留证后删除，不作数据；有效表改由 Nature CDN 获取
+
+EGA 受控（仅元数据）EGAD00001010031（1106 样本）、EGAD50000001693（520=260 患者配对）——controlled，须 DAC+DUA；未申请、未下载、未触碰
+
+3.2 派生表（离线确定性生成，复跑 SHA-256 一致）
+
+cd ctdna-modeling
+python3 methods/build_public_control_tables.py
+# 仅标准库 + openpyxl，不联网；本阶段多次运行 7 产物哈希一致
+# 输出与哈希：evidence/build_public_tables.log
+
+产物（数据行）内容SHA-256 前 12
+
+seqc2_bin_error_table.csv（659）逐 run×VAF 档 expected/found + 原表报告灵敏度（600 三档 + TFS 59 单档）6624e8d33f34
+
+seqc2_bin_sensitivity_pooled.csv（65）跨 run pooled 灵敏度 + Wilson 95% CI + 原表极值5a6cd9e4ed86
+
+seqc2_call_matrix_summary.csv（26 sheet）ESM6 检出矩阵汇总（二值调用数/检出率/Wilson/run 级统计）198615ee7a1b
+
+lod95_empirical_table.csv（25 条件）分档灵敏度/Wilson/经验括号代码；连续 LOD 列全部 NOT_VERIFIED446e43489d52
+
+seqc2_literature_reported_metrics.csv（7）LIT01–07 文献原文值，标注非本仓复现c5ffff62ddd5
+
+sra_runinfo_summary.csv（2）两个 SRA 项目 run/平台/碱基量/限制268cdd2b2fd7
+
+public_control_manifest.csv（21）资源清单：路径/字节/哈希/URL/许可/抽样/状态a1bb7792d443
+
+3.3 误差与经验 LOD95 括号（代表值）
+
+代码：A 低档（0.1–0.5%）合并灵敏度 ≥0.95；B 中档 ≥0.95 且低档 <0.95（交叉点在两档交界附近）；C 仅高档 ≥0.95；E 仅 0–100% 单档（TFS，每条件已知变异仅约 5 个）。
+
+assay / 条件高 2.5–100%中 0.5–2.5%低 0.1–0.5%（Wilson 95%；found/expected）代码
+
+BRP ct-high 25 ng0.98990.98000.8295（0.7376–0.8939；73/88）B
+
+BRP ct-low 10/25/50 ng0.98250.9613 / 0.9643 / 0.96730.5924 / 0.7742 / 0.7994B
+
+BRP ct-low-plasma 25 ng0.98250.96430.6597（0.6290–0.6891；628/952）B
+
+IDT ct-high 25 ng0.97370.96531.0000（0.8064–1.0000；16/16）A
+
+IDT ct-low 10/25/50 ng1.00000.7596 / 0.9231 / 0.92310.2958 / 0.8153 / 0.9222（50 ng CI 0.9003–0.9396）C
+
+ROC ct-high 25 ng1.00000.96810.9000（0.8333–0.9419；108/120）B
+
+ROC ct-low 10/25/50/plasma251.00000.9514/0.9583/0.9630/0.95600.2961/0.4929/0.5559/0.5168B
+
+ILM ct-low 50 ng1.00000.96220.6627（0.6475–0.6776；2513/3792）B
+
+TFS overall high/low10/low25/low50/plasma25——1.000 / 0.509 / 0.933 / 0.967 / 0.767（55–60 已知变异/条件）E
+
+ESM6 示例：BRP_Df25 共 345 候选/238 known，8 run 列 2,760 个二值调用，检出 2,518，pooled 0.9123（Wilson 0.9012–0.9223）；BRP_Ef10=0.6613。
+
+3.4 为什么不给连续 LOD95 数值（避免假拟合）
+
+KnownPositives_hg19.vcf.gz 的 INFO VAF 在 BRP_Df25 连接 225 条中分箱为 215 ≥2.5% / 10 中档 / 0 低档，与 ESM4 官方计数 99 / 119 / 11（含 11 低档）矛盾——VCF VAF 不是该条件的期望 VAF。
+
+仅坐标连接：ROC 3/372、TFS 7、IDT 126、ILM 593，且疑似 hg19↔hg38 版本/表示不一致。
+
+ESM3 的 134 条 SEQUIN 与 ESM6 候选 ID 仅重叠 0–4 个。
+
+因此 continuous_lod95_vaf_pct / ci95 / fit_status 全部为 NOT_VERIFIED / not_identifiable_from_public_tables；不做 logistic/probit 点估计，只交付可由汇总表直接复算的分档经验括号与 Wilson 区间。文献值（>2.5% 0.99–1.00；0.5–2.5% 0.96–1.00；0.1–0.5% 0.39–0.83；IDT/BRP 0.3–0.5% >0.90；低档重现性 0.58–0.83）为 LIT01–07 原文转录，不是本仓复算。
+
+3.5 公开配对 WBC 对照缺口
+
+Sci Rep 2017（doi:10.1038/s41598-017-06106-1）报告 821 cfDNA + 313 WBC、309 对；但 SRA SRP105315 实测仅 6 runs / PRJNA384491 / 2 受试者（12.88 Gb，AMPLICON/PAIRED），完整配对需向通讯作者申请，不是可直接下载的公开配对 WBC 面板。最接近配对正常对照的 EGAD50000001693（520 样本=260 患者配对肿瘤/正常 WGS）为 EGA 受控，未申请未下载。本阶段交付的是标准品/参考品层面的误差与检出表，不是配对 WBC 背景校正后的患者级误差模型。
+
+4. 线 4 · EGA 编号冲突审计
+
+三份材料共 8 个编号、99 条提及（M1=2、M2=11、M3 包内 86；M3 含 M1/M2 归档副本）。机器台账：ega_mention_locations.csv（每条提及：材料/sha/包内文件/行号/摘录）、ega_accession_audit.csv（8 行 17 列）、ega_http/json/（8 份 API 留存）。复现：python3 methods/audit_ega_accessions.py（离线扫附件 + 合并留存 JSON）。
+
+编号角色官方标题/关键元数据（节选）提及
+
+EGAS00001004539研究号osimertinib 治疗 EGFR 突变 NSCLC 血浆 ctDNA SCNA；released 2020-07-07（与 M1 docs/02 描述主题吻合）3
+
+EGAS00001004543研究号尿路上皮癌免疫耐药 bulk+单细胞 RNA（CM275）；API is_released=False（语义未解释，原样记录）；与肺癌/ctDNA 明显不符4
+
+EGAS00001002415研究号TRACERx 100 转移样本；2017-04-052
+
+EGAS50000000313研究号TRACERx NSCLC WGS for ctDNA；2025-01-274
+
+EGAS50000001187研究号WGS ctDNA monitoring for NSCLC in TRACERx（>400 NSCLC）；2025-09-0119
+
+EGAD00001010031数据集/下载号TRACERx ctDNA dataset；controlled；num_samples=1106（样本数非患者数）；Amplicon/Exome；EGAP00001002852 / EGAC0000100063232
+
+EGAD50000001693数据集/下载号260 患者配对肿瘤/正常 WGS；controlled；num_samples=520；2025-09-01；同 policy/DAC15
+
+EGAC00001000632DAC 委员会号TRACERx NSCLC 数据访问委员会；2017-03-07（审批入口，非数据/分析对象）20
+
+下载号 / 研究号 / 分析号的直接回答：下载授权对象是两个 EGAD；研究号是五个 EGAS；EGA 分析号前缀为 EGAZ，全部材料零 EGAZ——材料里不存在分析号，不得把 EGAC/EGAS/EGAD 改标为分析号；EGAP00001002852 是政策号。
+
+4539 / 4543 冲突原文位置
+
+编号位置原文要点
+
+EGAS00001004543M1 ctdna_cancer_project/docs/00_对话完整记录.md:155“投数据(外部源)：…EGA EGAS00001004543…”
+
+EGAS00001004539M1 ctdna_cancer_project/docs/02_数据源与外部证据清单.md:11“| EGA EGAS00001004539 | 43例T790M+ | 基线+耐药两点 | 浅WGS+ddPCR | SCNA通道 | 存档”
+
+两号M3 三处副本（patched_legacy_project / project_snapshot 的 docs/00:155、docs/02:11；conversation_archive 对话记录:155）M1 归档/快照复制，非独立来源；冲突本质在 M1 两份文档之间。M2 DOCX 不含这两个号（TRACERx 簇锚点段 56/112/210/1945/2272）
+
+两个号都真实存在，但材料内无更正/作者确认，本仓不替用户二选一；最终须材料作者书面确认或 EGA Helpdesk/DAC 核对。受控数据未申请未下载。
+
+5. 现在能说什么、不能说什么
+
+5.1 现在能说（均有仓内可复现锚点）
+
+原型兼容性修复在固定环境成立：原 6 测试由修复前 5 passed/1 failed 变为修复后 6/6；含回归的干净副本一键复现 7 passed，回归在原件确定性失败（machine_checked，R09/E13）。
+
+Stan 工具链本机可用，改名补丁后模型编译 rc=0（R10/E14）。
+
+公开对照误差表可确定性复算：659 误差行、65 pooled 行（Wilson CI）、26 sheet 摘要、25 条件经验括号；多次运行 SHA-256 一致（R12/E15）。
+
+分档经验事实可引用，例如 BRP ct-high 25 ng 低档 73/88=0.8295 [0.7376,0.8939]；IDT ct-high 25 ng 低档 16/16=1.0 [0.8064,1]；IDT ct-low 50 ng 低档 664/720=0.9222；TFS 单档小样本（E15）。
+
+连续 LOD95 在公开数据上不可识别，且已给出具体不可识别证据，不输出假点估计（E16）。
+
+8 个 EGA 编号/99 条提及已定位到文件行号并分类；零 EGAZ；4539 与 4543 是两个不同真实研究，标题一吻合一不符（R13/E19）。
+
+建仓失败是授权问题而非网络问题（匿名读父仓 rc=0）；本地原名仓保留，未顶替（R14/E20）。
+
+公开配对 WBC 面板缺口有证据：SRP105315 仅 6 runs/2 人；EGAD50000001693 受控（E18）。
+
+5.2 现在不能说（禁止超报）
+
+不能说 M1 原型在原始 pandas/任意环境下本来就 6/6——本机 pandas 3 修复前实测 5 passed/1 failed；6/6 是应用本仓补丁后的结果；跨版本未实测。
+
+不能说 Stan 已成功复现/收敛/得到参数估计：113 次 NaN、尺度爆炸、无诊断通过证据；退化 CSV 均值不得引用；Stan 结论 NOT_VERIFIED。
+
+不能说已算出“官方 LOD95 = 某 VAF 数值”或做了连续 logistic/probit 拟合；现有仅为分档括号，IDT 高档低档仅 16 变异、区间很宽。
+
+不能把文献值（0.99–1.00、0.39–0.83 等）说成本仓复算结果（LIT01–07 转录）。
+
+不能说已获得/重建 309 对 WBC 配对或已产出配对 WBC 校正的患者级误差模型；受控 EGAD50000001693 未获取。
+
+不能说 EGA 4539/4543 冲突“已查清并选定”；不能把任何编号称为分析号（无 EGAZ）。
+
+不能说 GitHub 远端仓已创建、已推送、CI 已触发或远端 SHA 已对齐；无 remote/无 push；名字占用亦 NOT_VERIFIED。
+
+不能说 SEQC2/GIAB 派生表构成对本仓模型的外部验证（machine_checked ≠ externally_validated）；不能声称任何临床敏感性/特异性/效用或伦理批准。
+
+不能说已访问 EGA/dbGaP/GENIE 受控数据；本仓无 DAC/DUA/IRB 文件，也不伪造。
+
+6. 复现命令汇总
+
+cd ctdna-modeling
+bash repro/m1_prototype/apply_and_test.sh # 线2：预期 pristine 回归失败 → 补丁 → 7 passed
+python3 methods/build_public_control_tables.py # 线3：离线重建 7 个派生表（哈希见 build_public_tables.log）
+python3 methods/audit_ega_accessions.py # 线4：离线重扫 99 条 EGA 提及并合并元数据
+# 线1 报错原始记录：evidence/github/phase2_create_attempt.log（无需也无法在无凭据下复现成功）
+
+环境：Python 3.13.5、pandas 3.0.5、numpy 2.5.3、pytest 9.1.1、openpyxl 3.1.5；Stan 冒烟 CmdStan 2.40.0 / g++ 14.2.0 / make 4.4.1（独立）。
+
+7. 证据文件索引
+
+台账：evidence/reproduction_log.csv（R01–R14）· evidence_ledger.csv（E01–E20）
+
+线 1：evidence/github/phase2_create_attempt.log
+
+线 2：repro/m1_prototype/README.md（补丁/测试/脚本/日志）· stan_smoke/sampling_summary_patched.json
+
+线 3：public_control_manifest.csv · data/processed/ · build_public_tables.log
+
+线 4：docs/06_ega_accession_audit.md · ega_mention_locations.csv · ega_accession_audit.csv · ega_http/json/
+
+阶段二内容主提交 217bad4（feat(phase2)，58 文件；提交号文本由随后的 docs 提交回填，故此处记录内容主提交而非回填提交自身）。
+
+追加式审计留痕：后续若取得 GitHub 凭据、EGA 授权或新的公开配对数据，应以新台账行（R15+ / E21+）追加，不覆盖本阶段结论。
+
+生成于 2026-12-17 ｜ 工作仓 /workspace/evidence-schema-0ex7hzu4/ctdna-modeling ｜ 本 HTML 为自包含报告，样式与阶段一报告一致。
+

@@ -1,0 +1,23 @@
+# 大对象与外部克隆（备份 tar 同样排除这三项）
+external/
+data/raw/
+*.joblib
+*.pkl
+*.pickle
+*.model
+*.h5
+*.hdf5
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 大体积列式/中间数据（派生汇总表 data/processed/*.csv 不受影响）
+*.parquet
+
+# 系统/编辑器
+.DS_Store
+*.swp

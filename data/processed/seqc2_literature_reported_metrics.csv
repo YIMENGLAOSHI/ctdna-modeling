@@ -1,0 +1,6 @@
+lit_id,metric,value_text,provenance,status
+LIT-R1,high_bin_sensitivity_2.5-100pct,0.99-1.00,第二阶段报告 §3.4,report_transcription_only_source_mapping_LOST_NOT_VERIFIED
+LIT-R2,mid_bin_sensitivity_0.5-2.5pct,0.96-1.00,第二阶段报告 §3.4,report_transcription_only_source_mapping_LOST_NOT_VERIFIED
+LIT-R3,low_bin_sensitivity_0.1-0.5pct,0.39-0.83,第二阶段报告 §3.4,report_transcription_only_source_mapping_LOST_NOT_VERIFIED
+LIT-R4,IDT_BRP_0.3-0.5pct_sensitivity,>0.90,第二阶段报告 §3.4,report_transcription_only_source_mapping_LOST_NOT_VERIFIED
+LIT-R5,low_bin_reproducibility_range,0.58-0.83,第二阶段报告 §3.4,report_transcription_only_source_mapping_LOST_NOT_VERIFIED

@@ -1,0 +1,18 @@
+row counts:
+  seqc2_bin_error_table.csv: 659 data rows (expect 659)
+  seqc2_bin_sensitivity_pooled.csv: 65 data rows (expect 65)
+  seqc2_call_matrix_summary.csv: 26 data rows (expect 26)
+  lod95_empirical_table.csv: 25 data rows (expect 25)
+  seqc2_literature_reported_metrics.csv: 5 data rows (report-only transcription)
+  redownload_manifest.csv: 4 re-downloaded inputs verified
+sha256:
+  eebd4ebea525ab4d21d9ad38c2f25564ea4c35a08d50d8a9752c52bf0058afc0  seqc2_bin_error_table.csv
+  958919b0ad27351d66e0fe5ed3237a8656b2f0119754de9ac549905613628f2c  seqc2_bin_sensitivity_pooled.csv
+  b7f0a0e8256cec5a4a24a237bd781aae087b9cc1d078e18af792bee897b7f40b  seqc2_call_matrix_summary.csv
+  c8d6da0528a693c35078a042a9b6647feecf2db4aa3a202fff0bb00f4d38904e  lod95_empirical_table.csv
+  b379043cc0c8a9b19a5ca28264571e29ac77d95eb135d09a6b05ca7cdd83b9a8  seqc2_literature_reported_metrics.csv
+  8260911f26da65033a780ad03f4cd6f257b74c132ca2326b3df33c4cb455fbed  redownload_manifest.csv
+CHECK PASS BRP Df25 low 73/88 p=0.8295 CI=[0.7376,0.8939]
+CHECK PASS BRP Ep25 low 628/952 p=0.6597 CI=[0.6290,0.6891]
+CHECK PASS IDT EfAG low 664/720 p=0.9222 CI=[0.9003,0.9396]
+CHECK PASS ESM6 BRP_Df25 2518/2760=0.9123 [0.9012,0.9223]; BRP_Ef10 1820/2752=0.6613

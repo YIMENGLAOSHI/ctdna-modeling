@@ -1,0 +1,45 @@
+# 沙箱重置重建日 · GitHub 建仓重试留痕（2026-12-17）
+# 本文件只记录工具调用事实与脱敏报错；不含任何令牌值/Authorization 头。
+
+[背景]
+沙箱重置后 /workspace/ctdna-modeling 丢失（旧仓提交 84ff645/012474c/2b880ee 随沙箱丢失）。
+父仓 evidence-schema 未被修改；本仓为就地重建的新 git 仓（新历史，不伪造旧 SHA）。
+
+[尝试 A · 团队 GitHub 插件 MCP · create_repository]
+- server_name = mcp_trae-remote-official_plugin_github_github
+- 参数（与重置前完全相同，仅调用一次）：
+  {"name":"ctdna-modeling","private":false,"autoInit":false,
+   "description":"ctDNA cancer modeling research repo: preregistration, public-control error/LOD tables, reproducible prototype with pandas3 regression test, EGA accession audit, evidence grading and append-only audit trail."}
+- 返回原文：
+  command error: General in user::trae-remote-official_plugin_github_github.create_repository:
+  MCP tool execution error: failed to create repository:
+  POST https://api.github.com/user/repos: 403 Resource not accessible by integration []
+- 处置：按用户指令停止；未换名、未加 organization、未换接口、未反复重试。
+
+[尝试 B · 不落盘环境变量路径 · gh repo create]
+- 用户指令：只检查变量是否存在，不打印值。原命令与原样结果：
+  $ for v in GH_TOKEN GITHUB_TOKEN TRAE_GH_AUTH_TOKEN; do [ -n "${!v}" ] && echo "$v=set" || echo "$v=empty"; done
+  GH_TOKEN=set
+  GITHUB_TOKEN=empty
+  TRAE_GH_AUTH_TOKEN=empty
+  $ command -v gh
+  /usr/bin/gh
+- 执行（shell 直接继承环境内 GH_TOKEN，命令行与文件中均不出现令牌值）：
+  $ gh repo create yimeng2026/ctdna-modeling --public
+- 返回原文（rc=1；gh 调试输出仅含 API URL，无凭据）：
+  * Request to https://api.github.com/users/yimeng2026
+  * Request took 828.610297ms
+  * Request to https://api.github.com/graphql
+  * Request took 571.968625ms
+  GraphQL: Resource not accessible by integration (createRepository)
+  gh_rc=1
+- 解读：shell 注入的 GH_TOKEN 与 MCP 连接器是同一 GitHub App 集成身份，
+  均缺建仓权限（REST 403 / GraphQL integration 拒绝）。不是网络、仓名或未登录问题。
+- 处置：未把令牌写入 remote URL、.git/config、任何文件、日志或 commit message；
+  未执行 gh auth setup-git / gh auth login（避免落盘凭据）；未 push；未用其他仓顶替。
+
+[当前远端状态]
+- yimeng2026/ctdna-modeling：本重建日两条建仓路径均失败；按用户最新口径，
+  等待用户在 GitHub 网页手动创建【空的】yimeng2026/ctdna-modeling
+  （不勾选 README/.gitignore/license），之后再以不落盘凭据路径推送。
+- 本仓 git remote -v 为空；无任何 push 或远端 SHA/CI 回读证据。

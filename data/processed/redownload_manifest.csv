@@ -1,0 +1,5 @@
+file,url,bytes,sha256_full,sha256_prefix_in_phase2_report,prefix_match,note
+ESM3.xlsx,https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-021-00857-z/MediaObjects/41587_2021_857_MOESM3_ESM.xlsx,22457,418fba7d990c4cc61bdca0fe85a93e4af0987b7fa1d51284b16fe62509f121c4,418fba7d990c,True,byte_size_and_sha256_prefix_match_phase2_report_s3.1
+ESM4.xlsx,https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-021-00857-z/MediaObjects/41587_2021_857_MOESM4_ESM.xlsx,32467,4542f8bb5d7320b1472680f61514243ae1299a04662b32bfbe616d6d19f35ba1,4542f8bb5d73,True,byte_size_and_sha256_prefix_match_phase2_report_s3.1
+ESM5.xlsx,https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-021-00857-z/MediaObjects/41587_2021_857_MOESM5_ESM.xlsx,11591,f888c16c1f0f0c09596077fbce780c096e939dcf1825acbfc668c9ce3c04c000,f888c16c1f0f,True,byte_size_and_sha256_prefix_match_phase2_report_s3.1
+ESM6.xlsx,https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-021-00857-z/MediaObjects/41587_2021_857_MOESM6_ESM.xlsx,1263498,edc7e8435f114980143606b8371a514395fcd0a08b0aabe082f4c88a91e56563,edc7e8435f11,True,byte_size_and_sha256_prefix_match_phase2_report_s3.1

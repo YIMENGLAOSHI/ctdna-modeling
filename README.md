@@ -1,0 +1,137 @@
+# ctdna-modeling
+
+ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原型与证据分级仓。方法论遵循
+「预注册 → 实验 → 零模型/对照 → 证据分级 → 追加式审计留痕」，证据等级沿用
+`yimeng2026/evidence-schema` 五级量表：
+`generated → executed → machine_checked → numerically_reproduced → externally_validated`。
+
+> **重建声明（2026-12-17）：本文档由阶段报告重建，原提交
+> 84ff645/012474c/2b880ee 已随沙箱丢失。** 本仓是沙箱重置后在
+> `/workspace/ctdna-modeling` 就地重建的**新 git 历史**；丢失提交中的可执行产物只有
+> 部分已按报告口径重跑恢复，详见 [docs/RECONSTRUCTION_2026-12-17.md](docs/RECONSTRUCTION_2026-12-17.md)。
+
+## 1. 当前状态（2026-12-17 重建日）
+
+| 板块 | 状态 | 可声称等级 | 锚点 |
+|---|---|---|---|
+| 三份附件哈希复核与重新解压 | 3/3 哈希与报告固定值一致；M1 42 条目、M3 145 条目 | machine_checked | `evidence/attachments/attachment_manifest.csv` |
+| 18 个上游仓重新浅克隆 | 18/18 OK；短 SHA 与阶段一报告 §4 逐一相同；许可已扫描 | executed（克隆事实）/ 许可为文本粗分类 | `data/registry/upstream_clone_manifest.csv` |
+| SEQC2 ESM3–6 重下 | 字节数 + SHA-256 前缀与阶段二报告 §3.1 全吻合 | machine_checked | `data/processed/redownload_manifest.csv` |
+| 误差表 / pooled / 矩阵摘要 / LOD 括号 | 659 / 65 / 26 / 25 行；报告代表数值断言全过；两次运行哈希一致 | 建表确定性 machine_checked；**非**外部验证 | `methods/build_public_control_tables.py`、`data/processed/` |
+| 连续 LOD95 点值 | 公开汇总表不可识别，未拟合 | NOT_VERIFIED | `lod95_empirical_table.csv` 的 `NOT_VERIFIED` 列 |
+| GitHub 远端仓 | MCP 403 + `GH_TOKEN` gh GraphQL 403；未创建、无 remote、无 push | executed（失败留痕） | `evidence/github/recreate_attempts_2026-12-17.log` |
+| M1 pandas3 补丁 7 passed、Stan 冒烟、EGA 99 提及审计 | 旧脚本/日志随仓丢失，本重建仓尚未重跑 | NOT_VERIFIED（不得用报告转述冒充本次复跑） | 历史声称见 `docs/reports/` |
+| 任何参数估计 / 临床性能 / 伦理批准 | 无数据、无 IRB/DUA；不伪造 | NOT_VERIFIED | `docs/NOT_VERIFIED_REGISTER.md` |
+
+## 2. 原始材料（只读，哈希固定）
+
+| ID | 文件 | 字节 | SHA-256 | 结构（报告口径） |
+|---|---|---:|---|---|
+| M1 | `ctDNA癌症建模项目包.zip` | 52,810 | `01b2c45874571fcb44d38bedb77802c87cd9fe09b53e8dfceb5cc0e3edcf3121` | 4 篇 docs + 8 步流水线 + Stan 模型 + 4 张 CSV + demo 输出；本次实解压 42 条目 |
+| M2 | `新建 DOCX 文档.docx` | 117,789 | `93124fa42e1fcb30f2a0a1666df3d6566f0311047cf6d3f2d7218a7198e987a4` | 90 页讨论原件：2,629 段、正文 160,909 字符、0 个 URL（阶段一报告 §1） |
+| M3 | `ctDNA_全面推进_可复现研究全量交付包_2026-12-17.zip` | 2,910,109 | `fb050306dac59569bdf37498d9388de27a32964c3d69ba4a6b336da3dd625790` | 145 条目：审计 + 修复副本 + 工作台 + catalogs + 2 份报告；内嵌 M1/M2 归档副本 |
+
+附件源在父仓 `.attachments/`（本仓只读引用），重新解压输出在
+`data/raw/attachments/`（gitignored）。M3 的 `original_uploads/` 内嵌 M1/M2，
+材料实际是「原始 M1/M2 + 汇总 M3」两级结构，不是三个独立证据源。
+
+## 3. 目录
+
+```
+README.md
+docs/
+  RECONSTRUCTION_2026-12-17.md     # 重建声明、恢复/丢失清单
+  NOT_VERIFIED_REGISTER.md         # 两份报告中可确认的 NOT_VERIFIED 条目摘录
+  reports/                          # 两份幸存 HTML 原件 + 去标签 txt（结论唯一来源）
+prereg/PREREGISTRATION.md          # 主张、估计目标、G1/G2/G3 门与 kill criteria
+risks/RISK_REGISTER.md             # 8 项主要风险 + 缓解
+plans/THREE_PHASE_PLAN.md          # 三阶段计划与串行 gate（80/15/5）
+methods/
+  extract_attachments.py           # 附件哈希校验 + UTF-8 文件名修复解压
+  clone_upstreams.sh               # 18 仓浅克隆（产物 external/，gitignored）
+  build_upstream_manifest.py       # commit/license 清单
+  build_public_control_tables.py   # SEQC2 ESM4/6 -> 6 张派生表（离线确定性）
+data/
+  raw/                             # 附件解压、ESM 原始 xlsx（gitignored，不备份进 tar）
+  processed/                       # 仓内分发的派生 CSV 与重下清单
+  registry/upstream_clone_manifest.csv
+evidence/
+  attachments/                     # 附件与 zip 条目清单
+  github/                          # 建仓失败脱敏留痕
+  reproduction_log.csv             # 重建后新台账 R01+（9 列，QUOTE_ALL）
+  evidence_ledger.csv              # 重建后新台账 E01+（6 列）
+external/upstream/                 # 18 个浅克隆（gitignored，约 1.3 GB，不进备份 tar）
+results/                           # 复跑日志
+```
+
+## 4. 复现命令
+
+```bash
+cd /workspace/ctdna-modeling
+
+# 1) 附件：哈希校验 + 解压到 data/raw/attachments
+python3 methods/extract_attachments.py
+
+# 2) 18 个上游仓浅克隆（可选；约 1.3 GB，输出在 external/upstream）
+bash methods/clone_upstreams.sh
+python3 methods/build_upstream_manifest.py
+
+# 3) SEQC2 公开对照表：需要 data/raw/public_controls/seqc2/ESM{3,4,5,6}.xlsx
+#    （重下 URL 与哈希见 data/processed/redownload_manifest.csv）
+python3 methods/build_public_control_tables.py
+```
+
+重建日环境：Python 3.13.5、openpyxl 3.1.5（表格脚本仅需标准库 + openpyxl）。
+旧报告记录的原型复现环境为 pandas 3.0.5 / numpy 2.5.3 / pytest 9.1.1；该套件与补丁
+在本重建仓尚未恢复，见重建说明 §4。
+
+## 5. 公开对照数据的口径边界
+
+- 已复跑：逐 run×分档误差长表（659 行）、跨 run pooled 灵敏度 + Wilson 95% CI
+  （65 行）、ESM6 的 26 个二值调用矩阵摘要、25 个平台×条件经验括号（A/B/C/E 代码）。
+- 报告锚点数值在本次重写脚本下逐项复现，例如：
+  BRP ct-high 25 ng 低档 `73/88=0.8295 [0.7376,0.8939]`；
+  BRP ct-low-plasma 25 ng 低档 `628/952=0.6597 [0.6290,0.6891]`；
+  IDT ct-low 50 ng 低档 `664/720=0.9222 [0.9003,0.9396]`；
+  ESM6 `BRP_Df25` 2,518/2,760=`0.9123 [0.9012,0.9223]`，`BRP_Ef10`=1,820/2,752=`0.6613`。
+- **不给连续 LOD95 点值**：KnownPositives VCF 的 VAF 与 ESM4 官方计数矛盾、坐标连接
+  存在 hg19/hg38 不一致、ESM3 SEQUIN ID 与 ESM6 候选 ID 几乎不重叠；因此
+  `continuous_lod95_*` 全部 NOT_VERIFIED / `not_identifiable_from_public_tables`。
+  文献区间（LIT-R1–R5）仅为第二阶段报告 §3.4 的原文转录，旧 LIT01–07 引文映射已丢失，
+  不冒充本仓复算。
+- 这些是标准品/参考品层面的测量学表，**不是**配对 WBC 背景校正后的患者级误差模型，
+  也不构成对 ctDNA 模型的外部验证（machine_checked ≠ externally_validated）。
+
+## 6. 许可与数据边界
+
+- 上游 18 仓许可由本次克隆文本粗分类并与阶段一报告口径并列于
+  `data/registry/upstream_clone_manifest.csv`；法律意义以各仓 LICENSE 原文为准。
+  关键边界：`ichorCNA` 为 GPL-3.0（独立进程/容器调用，不静态链接）；`bcftools` 为
+  MIT/GPL 双许可（启用 GSL 受 GPL 约束）；`scPerturb` 代码 MIT 但数据依 Zenodo/原文
+  条款；`oncotraj` harmonized 数据明确 not redistributed；nf-core 运行时容器与参考
+  基因组另有条款；PhysiCell 含 BioFVM/MaBoSS/pugixml 等子组件许可。
+- 受控数据（TRACERx 相关 EGAD/EGAS、TOPMed phs001974、GENIE BPC、肾移植 dd-cfDNA）
+  未申请、未下载、未触碰；本仓无 DAC/DUA/IRB/伦理批件，也不伪造。
+- `external/`、`data/raw/`、`*.joblib` 等大对象由 `.gitignore` 排除；备份 tar 同样
+  排除 `external/`、`data/raw/`、`.git`。
+
+## 7. 远端状态与解封路径
+
+本重建日两条建仓路径均失败，确切报错见
+`evidence/github/recreate_attempts_2026-12-17.log`：
+
+- MCP `create_repository`：`POST https://api.github.com/user/repos: 403 Resource not accessible by integration`；
+- shell 环境内 `GH_TOKEN` 执行 `gh repo create yimeng2026/ctdna-modeling --public`：
+  `GraphQL: Resource not accessible by integration (createRepository)`（rc=1）。
+
+当前 `git remote -v` 为空。按用户指示，等待账号持有人在 GitHub 网页手动创建**空的**
+`yimeng2026/ctdna-modeling`（不勾选 README/.gitignore/license，避免无关历史冲突），
+并确保集成/令牌对该仓有 Contents 写权限；之后再以不落盘凭据方式推送并回读远端 SHA
+与根树。不换仓名、不用其他仓顶替、不把令牌写入 remote URL/文件/日志/commit。
+
+## 8. 临床与声明边界
+
+本仓为方法学与测量学研究材料，不构成临床建议，不支持仅凭 VAF 换药的自动处方；
+任何参数（rR/rS、β、TF、k、rs 等）、预测性能、死亡率加权增益、两克隆可辨识性、
+Stan 采样有效性、临床效用与伦理状态均为 NOT_VERIFIED。未执行的计划与未获取的数据
+不以「初步显示/有望」等措辞表述。
