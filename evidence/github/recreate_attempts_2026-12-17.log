@@ -87,3 +87,52 @@
 - 本仓 git remote -v 为空；无任何 push 或远端 SHA/树/仓库大小回读证据。
 - 本地 main 根提交：760221dee097d5cc9f8aae61861b9cb12c607c8f（重建内容），
   本次追加本日志后另有审计提交，以 git log 实际 SHA 为准。
+
+[尝试 D · 用户手建空仓后 · MCP 空仓核查 + git 推送成功 · 2026-12-17 07:15–07:20 +0800]
+- 用户指令：已在网页建好【空的】yimeng2026/ctdna-modeling，要求先 MCP 只读确认空仓再推 main。
+- 空仓核查（MCP get_file_contents，owner=yimeng2026 repo=ctdna-modeling path=/）：
+  command error: ... failed to resolve git reference: failed to get default branch reference:
+  GET https://api.github.com/repos/yimeng2026/ctdna-modeling/git/ref/heads/main:
+  409 Git Repository is empty. []
+  判定：连接器可见该仓（非 404），但无任何提交/文件，无 README，满足推送前置条件。
+- 本地：/workspace/ctdna-modeling 存在，HEAD=e0019fa4962f8c7cccd15177407d85635b03eb05
+  （main，工作区 0 改动）；.gitignore 对 external/、data/raw/、*.joblib 的 check-ignore 均命中；
+  git count-objects -vH：count 51 / size 256.00 KiB / in-pack 0 / size-pack 0 字节；remote 数=0。
+- 通道选择：MCP push_files 需把 31 个文件经模型逐字重编码为单次 API 提交，
+  无法保证已校验 CSV/HTML 的字节一致、会压平两个本地提交并丢失 100755 模式，
+  故按用户给的 fallback 使用 git；环境 GH_TOKEN=set（GITHUB_TOKEN/TRAE_GH_AUTH_TOKEN=empty）。
+- 配置无令牌 remote（URL 不含任何凭据；未执行 gh auth setup-git/login）：
+  $ git remote add origin https://github.com/yimeng2026/ctdna-modeling.git
+  $ git remote -v
+  origin  https://github.com/yimeng2026/ctdna-modeling.git (fetch/push)
+- 推送前只读鉴权探测（凭据经一次性 per-command helper 从 $GH_TOKEN 读取，不落盘）：
+  $ GIT_TERMINAL_PROMPT=0 git -c credential.helper= \
+      -c credential.helper='!f() { echo "username=x-access-token"; echo "password=$GH_TOKEN"; }; f' \
+      ls-remote origin
+  lsremote_rc=0，无任何引用输出（空仓）。
+- 推送（同一一次性 helper；命令行与输出均无令牌值）：
+  $ git push -u origin main
+  To https://github.com/yimeng2026/ctdna-modeling.git
+   * [new branch]      main -> main
+  分支 'main' 设置为跟踪 'origin/main'。
+  push_rc=0
+- 推送后回读（首次推送快照 e0019fa）：
+  $ git rev-parse HEAD
+  e0019fa4962f8c7cccd15177407d85635b03eb05
+  $ git ls-remote origin refs/heads/main
+  e0019fa4962f8c7cccd15177407d85635b03eb05        refs/heads/main   （本地/远端一致）
+  gh api repos/yimeng2026/ctdna-modeling：
+  {"full_name":"yimeng2026/ctdna-modeling","html_url":"https://github.com/yimeng2026/ctdna-modeling",
+   "default_branch":"main","private":false,"created_at":"2026-12-16T23:15:53Z",
+   "pushed_at":"2026-12-16T23:19:33Z","size_KB":0}
+  注：size=0 为 GitHub 推送后容量统计异步延迟，不代表仓内无内容；精确内容体积以
+  git/trees 递归 blob 字节合计与本地 count-objects 为准（见最终汇报）。
+  gh api .../commits/main：sha=e0019fa4962f8c7cccd15177407d85635b03eb05，
+  root_tree=6fec6e75c4d766ec567b7ce4f9008bbf82285925，
+  message=docs(audit): 追加第三次建仓失败留痕与远端 NOT_FOUND 只读核查。
+  MCP get_file_contents(path=/) 根目录 10 条目：.gitignore(345B)、README.md(9231B)、
+  data/ docs/ evidence/ methods/ plans/ prereg/ results/ risks/（均为 dir）。
+- 紧随本条目的审计提交同步更新 README §7 与状态行并再次推送；该提交 SHA 无法在写入前
+  自引用，最终 main SHA/根树以对话最终回读与 git ls-remote 为准。
+- 安全：用户在对话中贴出的明文 token 字符串从未被使用、未被写入任何文件/remote/命令参数/
+  日志/commit message，本文件不记录其任何片段；全程仅使用环境注入的 GH_TOKEN。

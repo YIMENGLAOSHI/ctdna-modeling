@@ -19,7 +19,7 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 | SEQC2 ESM3–6 重下 | 字节数 + SHA-256 前缀与阶段二报告 §3.1 全吻合 | machine_checked | `data/processed/redownload_manifest.csv` |
 | 误差表 / pooled / 矩阵摘要 / LOD 括号 | 659 / 65 / 26 / 25 行；报告代表数值断言全过；两次运行哈希一致 | 建表确定性 machine_checked；**非**外部验证 | `methods/build_public_control_tables.py`、`data/processed/` |
 | 连续 LOD95 点值 | 公开汇总表不可识别，未拟合 | NOT_VERIFIED | `lod95_empirical_table.csv` 的 `NOT_VERIFIED` 列 |
-| GitHub 远端仓 | MCP 403 + `GH_TOKEN` gh GraphQL 403；未创建、无 remote、无 push | executed（失败留痕） | `evidence/github/recreate_attempts_2026-12-17.log` |
+| GitHub 远端仓 | 集成建仓两次 403；用户手建空仓后，2026-12-17 07:19(+0800) 已推送 `main`（首次推送 SHA `e0019fa`）并回读一致 | executed（推送+回读留痕） | `evidence/github/recreate_attempts_2026-12-17.log`、<https://github.com/yimeng2026/ctdna-modeling> |
 | M1 pandas3 补丁 7 passed、Stan 冒烟、EGA 99 提及审计 | 旧脚本/日志随仓丢失，本重建仓尚未重跑 | NOT_VERIFIED（不得用报告转述冒充本次复跑） | 历史声称见 `docs/reports/` |
 | 任何参数估计 / 临床性能 / 伦理批准 | 无数据、无 IRB/DUA；不伪造 | NOT_VERIFIED | `docs/NOT_VERIFIED_REGISTER.md` |
 
@@ -115,19 +115,30 @@ python3 methods/build_public_control_tables.py
 - `external/`、`data/raw/`、`*.joblib` 等大对象由 `.gitignore` 排除；备份 tar 同样
   排除 `external/`、`data/raw/`、`.git`。
 
-## 7. 远端状态与解封路径
+## 7. 远端状态与解封记录
 
-本重建日两条建仓路径均失败，确切报错见
+建仓阶段两条路径均被同一集成权限拒绝，确切报错见
 `evidence/github/recreate_attempts_2026-12-17.log`：
 
 - MCP `create_repository`：`POST https://api.github.com/user/repos: 403 Resource not accessible by integration`；
-- shell 环境内 `GH_TOKEN` 执行 `gh repo create yimeng2026/ctdna-modeling --public`：
+- shell 环境内 `GH_TOKEN` 执行 `gh repo create yimeng2026/ctdna-modeling --public`（重建前后各一次）：
   `GraphQL: Resource not accessible by integration (createRepository)`（rc=1）。
 
-当前 `git remote -v` 为空。按用户指示，等待账号持有人在 GitHub 网页手动创建**空的**
-`yimeng2026/ctdna-modeling`（不勾选 README/.gitignore/license，避免无关历史冲突），
-并确保集成/令牌对该仓有 Contents 写权限；之后再以不落盘凭据方式推送并回读远端 SHA
-与根树。不换仓名、不用其他仓顶替、不把令牌写入 remote URL/文件/日志/commit。
+**解封结果（2026-12-17 07:15–07:19 +0800）**：用户在 GitHub 网页手动创建**空的**
+`yimeng2026/ctdna-modeling`（API `created_at=2026-12-16T23:15:53Z`）。推送前 MCP
+`get_file_contents(path=/)` 返回 `409 Git Repository is empty`，确认无 README/无任何文件。
+随后配置**不含令牌**的 remote `https://github.com/yimeng2026/ctdna-modeling.git`，
+凭据仅经一次性 per-command credential helper 从环境变量 `GH_TOKEN` 读取（未写入
+remote URL、`.git/config` 之外的凭据、任何文件、日志或 commit message），
+`git push -u origin main` 成功：首次推送 SHA `e0019fa4962f8c7cccd15177407d85635b03eb05`，
+`git ls-remote` 与远端 commit API 回读一致，根树
+`6fec6e75c4d766ec567b7ce4f9008bbf82285925`，根目录 10 个条目
+（`.gitignore`、`README.md`、`data/ docs/ evidence/ methods/ plans/ prereg/ results/ risks/`；
+空的 `repro/m1_prototype/` 无文件，git 不跟踪空目录）。本节与审计日志的推送记录由其后的
+审计提交携带，最终 main SHA 以远端回读和 `git log` 为准。
+
+仓库 URL：<https://github.com/yimeng2026/ctdna-modeling>。不换仓名、不用其他仓顶替；
+对话中出现过的明文令牌字符串按用户要求从未使用。
 
 ## 8. 临床与声明边界
 
