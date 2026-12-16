@@ -38,8 +38,52 @@
 - 处置：未把令牌写入 remote URL、.git/config、任何文件、日志或 commit message；
   未执行 gh auth setup-git / gh auth login（避免落盘凭据）；未 push；未用其他仓顶替。
 
+[尝试 C · 沙箱状态核查后的第三次（本轮唯一一次）gh 建仓 · 2026-12-17 07:16 +0800]
+- 触发：用户「接着上次被中断的建仓/推送收尾」指令，要求先只读确认远端与本地状态。
+- 凭据存在性三行原样复查（不打印值）：
+  GH_TOKEN=set
+  GITHUB_TOKEN=empty
+  TRAE_GH_AUTH_TOKEN=empty
+- 只读核查 1（匿名 REST，未带凭据）：
+  $ curl -sS https://api.github.com/repos/yimeng2026/ctdna-modeling
+  HTTP_STATUS:403
+  {"message":"API rate limit exceeded for 45.78.224.19. ... Authenticated requests get a higher rate limit. ..."}
+  说明：该 403 是共享出口 IP 的匿名限流，不是仓库存在性结论。
+- 只读核查 2（gh 经环境 GH_TOKEN 的 GraphQL 查询，不打印令牌）：
+  $ gh repo view yimeng2026/ctdna-modeling --json nameWithOwner,url,createdAt,diskUsage,defaultBranchRef
+  * Request to https://api.github.com/graphql
+  GraphQL: Could not resolve to a Repository with the name 'yimeng2026/ctdna-modeling'. (repository)
+  gh_view_rc=1
+  结论：鉴权身份下远端确实不存在（NOT_FOUND）。
+- 本地核查：/workspace/ctdna-modeling 仍在；main 无提交、10 项未跟踪；
+  .gitignore 命中 external/、data/raw/、*.joblib；可提交文件 31 个约 269 KB；
+  git 身份为仓库级 ctDNA Modeling <ctdna@local>。
+- 先完成重建内容根提交（不含任何 external/data/raw/令牌）：
+  760221dee097d5cc9f8aae61861b9cb12c607c8f（main，31 files changed, 3677 insertions）
+  git count-objects -vH：count 46 / size 236.00 KiB / in-pack 0 / size-pack 0 字节。
+- 建仓命令（仅执行一次，stdin=/dev/null；命令行与文件均无令牌值）：
+  $ gh repo create yimeng2026/ctdna-modeling --public
+- 返回原文（rc=1；调试输出仅 API URL）：
+  * Request at 2026-12-17 07:16:12.068814328 +0800 CST m=+0.075754108
+  * Request to https://api.github.com/users/yimeng2026
+  * Request took 788.399014ms
+  * Request at 2026-12-17 07:16:12.857617776 +0800 CST m=+0.864557546
+  * Request to https://api.github.com/graphql
+  * Request took 490.191883ms
+  GraphQL: Resource not accessible by integration (createRepository)
+  create_rc=1
+- 处置：按用户「失败就停，贴原文」「不要换接口、换仓名或反复重试」指令，
+  立即停止远端序列；未配置 remote、未 push、未运行 push 后回读。
+- 用户在本轮对话中贴出过一个明文 GitHub token：该字符串【从未被使用】，
+  未写入任何文件/remote/命令参数/日志/commit message，本日志也只记录「有此事件」；
+  全程仅使用环境中已确认存在的 GH_TOKEN；未向用户索要或复述该字符串。
+
 [当前远端状态]
-- yimeng2026/ctdna-modeling：本重建日两条建仓路径均失败；按用户最新口径，
-  等待用户在 GitHub 网页手动创建【空的】yimeng2026/ctdna-modeling
-  （不勾选 README/.gitignore/license），之后再以不落盘凭据路径推送。
-- 本仓 git remote -v 为空；无任何 push 或远端 SHA/CI 回读证据。
+- yimeng2026/ctdna-modeling：本重建日三条建仓路径均失败（A=MCP REST 403、
+  B/C=gh GraphQL createRepository 被 integration 拒绝）；2026-12-17 07:15 鉴权只读
+  查询为 NOT_FOUND，远端仍不存在。
+- 按用户最新口径，等待用户在 GitHub 网页手动创建【空的】yimeng2026/ctdna-modeling
+  （不勾选 README/.gitignore/license），之后再以不落盘凭据路径配置无令牌 remote 并推送。
+- 本仓 git remote -v 为空；无任何 push 或远端 SHA/树/仓库大小回读证据。
+- 本地 main 根提交：760221dee097d5cc9f8aae61861b9cb12c607c8f（重建内容），
+  本次追加本日志后另有审计提交，以 git log 实际 SHA 为准。
