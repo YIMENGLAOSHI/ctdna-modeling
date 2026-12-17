@@ -1,0 +1,214 @@
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+[phase4] batch B0 start utc=2026-12-17T03:35:46Z code_commit=ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6
+RUN B0_dense_d500_ratio/ratio_s100/rep_000 seed=20261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:36:45 - cmdstanpy - INFO - CmdStan start processing
+11:36:45 - cmdstanpy - INFO - Chain [1] start processing
+11:36:45 - cmdstanpy - INFO - Chain [2] start processing
+11:36:47 - cmdstanpy - INFO - Chain [2] done processing
+11:36:47 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_000 status=ok counts=1/180 ok=1 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_001 seed=21261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:36:48 - cmdstanpy - INFO - CmdStan start processing
+11:36:48 - cmdstanpy - INFO - Chain [1] start processing
+11:36:48 - cmdstanpy - INFO - Chain [2] start processing
+11:36:49 - cmdstanpy - INFO - Chain [2] done processing
+11:36:49 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_001 status=ok counts=2/180 ok=2 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_002 seed=22261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:36:50 - cmdstanpy - INFO - CmdStan start processing
+11:36:50 - cmdstanpy - INFO - Chain [1] start processing
+11:36:50 - cmdstanpy - INFO - Chain [2] start processing
+11:36:52 - cmdstanpy - INFO - Chain [1] done processing
+11:36:52 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_002 status=ok counts=3/180 ok=3 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_003 seed=23261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:36:53 - cmdstanpy - INFO - CmdStan start processing
+11:36:53 - cmdstanpy - INFO - Chain [1] start processing
+11:36:53 - cmdstanpy - INFO - Chain [2] start processing
+11:36:54 - cmdstanpy - INFO - Chain [2] done processing
+11:36:54 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_003 status=ok counts=4/180 ok=4 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_004 seed=24261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:36:55 - cmdstanpy - INFO - CmdStan start processing
+11:36:55 - cmdstanpy - INFO - Chain [1] start processing
+11:36:55 - cmdstanpy - INFO - Chain [2] start processing
+11:36:57 - cmdstanpy - INFO - Chain [2] done processing
+11:36:57 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_004 status=ok counts=5/180 ok=5 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_005 seed=25261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:36:58 - cmdstanpy - INFO - CmdStan start processing
+11:36:58 - cmdstanpy - INFO - Chain [1] start processing
+11:36:58 - cmdstanpy - INFO - Chain [2] start processing
+11:36:59 - cmdstanpy - INFO - Chain [1] done processing
+11:37:00 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_005 status=ok counts=6/180 ok=6 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_006 seed=26261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:01 - cmdstanpy - INFO - CmdStan start processing
+11:37:01 - cmdstanpy - INFO - Chain [1] start processing
+11:37:01 - cmdstanpy - INFO - Chain [2] start processing
+11:37:02 - cmdstanpy - INFO - Chain [2] done processing
+11:37:02 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_006 status=ok counts=7/180 ok=7 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_007 seed=27261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:03 - cmdstanpy - INFO - CmdStan start processing
+11:37:03 - cmdstanpy - INFO - Chain [1] start processing
+11:37:03 - cmdstanpy - INFO - Chain [2] start processing
+11:37:04 - cmdstanpy - INFO - Chain [1] done processing
+11:37:04 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_007 status=ok counts=8/180 ok=8 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_008 seed=28261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:05 - cmdstanpy - INFO - CmdStan start processing
+11:37:05 - cmdstanpy - INFO - Chain [1] start processing
+11:37:05 - cmdstanpy - INFO - Chain [2] start processing
+11:37:07 - cmdstanpy - INFO - Chain [1] done processing
+11:37:07 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_008 status=ok counts=9/180 ok=9 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_009 seed=29261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:09 - cmdstanpy - INFO - CmdStan start processing
+11:37:09 - cmdstanpy - INFO - Chain [1] start processing
+11:37:09 - cmdstanpy - INFO - Chain [2] start processing
+11:37:10 - cmdstanpy - INFO - Chain [2] done processing
+11:37:10 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_009 status=ok counts=10/180 ok=10 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_010 seed=30261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:11 - cmdstanpy - INFO - CmdStan start processing
+11:37:11 - cmdstanpy - INFO - Chain [1] start processing
+11:37:11 - cmdstanpy - INFO - Chain [2] start processing
+11:37:13 - cmdstanpy - INFO - Chain [2] done processing
+11:37:13 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_010 status=ok counts=11/180 ok=11 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_011 seed=31261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:15 - cmdstanpy - INFO - CmdStan start processing
+11:37:15 - cmdstanpy - INFO - Chain [1] start processing
+11:37:15 - cmdstanpy - INFO - Chain [2] start processing
+11:37:16 - cmdstanpy - INFO - Chain [2] done processing
+11:37:16 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_011 status=ok counts=12/180 ok=12 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_012 seed=32261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:17 - cmdstanpy - INFO - CmdStan start processing
+11:37:17 - cmdstanpy - INFO - Chain [1] start processing
+11:37:17 - cmdstanpy - INFO - Chain [2] start processing
+11:37:21 - cmdstanpy - INFO - Chain [2] done processing
+11:37:21 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_012 status=ok counts=13/180 ok=13 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_013 seed=33261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:23 - cmdstanpy - INFO - CmdStan start processing
+11:37:23 - cmdstanpy - INFO - Chain [1] start processing
+11:37:23 - cmdstanpy - INFO - Chain [2] start processing
+11:37:23 - cmdstanpy - INFO - Chain [2] done processing
+11:37:24 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_013 status=ok counts=14/180 ok=14 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_014 seed=34261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:25 - cmdstanpy - INFO - CmdStan start processing
+11:37:25 - cmdstanpy - INFO - Chain [1] start processing
+11:37:25 - cmdstanpy - INFO - Chain [2] start processing
+11:37:26 - cmdstanpy - INFO - Chain [2] done processing
+11:37:27 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_014 status=ok counts=15/180 ok=15 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_015 seed=35261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:28 - cmdstanpy - INFO - CmdStan start processing
+11:37:28 - cmdstanpy - INFO - Chain [1] start processing
+11:37:28 - cmdstanpy - INFO - Chain [2] start processing
+11:37:29 - cmdstanpy - INFO - Chain [2] done processing
+11:37:30 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_015 status=ok counts=16/180 ok=16 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_016 seed=36261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:31 - cmdstanpy - INFO - CmdStan start processing
+11:37:31 - cmdstanpy - INFO - Chain [1] start processing
+11:37:31 - cmdstanpy - INFO - Chain [2] start processing
+11:37:32 - cmdstanpy - INFO - Chain [2] done processing
+11:37:32 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_016 status=ok counts=17/180 ok=17 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_017 seed=37261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:34 - cmdstanpy - INFO - CmdStan start processing
+11:37:34 - cmdstanpy - INFO - Chain [1] start processing
+11:37:34 - cmdstanpy - INFO - Chain [2] start processing
+11:37:35 - cmdstanpy - INFO - Chain [2] done processing
+11:37:36 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_017 status=ok counts=18/180 ok=18 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_018 seed=38261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:37 - cmdstanpy - INFO - CmdStan start processing
+11:37:37 - cmdstanpy - INFO - Chain [1] start processing
+11:37:37 - cmdstanpy - INFO - Chain [2] start processing
+11:37:39 - cmdstanpy - INFO - Chain [2] done processing
+11:37:39 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_018 status=ok counts=19/180 ok=19 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_019 seed=39261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:41 - cmdstanpy - INFO - CmdStan start processing
+11:37:41 - cmdstanpy - INFO - Chain [1] start processing
+11:37:41 - cmdstanpy - INFO - Chain [2] start processing
+11:37:42 - cmdstanpy - INFO - Chain [2] done processing
+11:37:42 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_019 status=ok counts=20/180 ok=20 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_020 seed=40261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:44 - cmdstanpy - INFO - CmdStan start processing
+11:37:44 - cmdstanpy - INFO - Chain [1] start processing
+11:37:44 - cmdstanpy - INFO - Chain [2] start processing
+11:37:45 - cmdstanpy - INFO - Chain [1] done processing
+11:37:45 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_020 status=ok counts=21/180 ok=21 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_021 seed=41261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:47 - cmdstanpy - INFO - CmdStan start processing
+11:37:47 - cmdstanpy - INFO - Chain [1] start processing
+11:37:47 - cmdstanpy - INFO - Chain [2] start processing
+11:37:48 - cmdstanpy - INFO - Chain [1] done processing
+11:37:48 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_021 status=ok counts=22/180 ok=22 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_022 seed=42261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:50 - cmdstanpy - INFO - CmdStan start processing
+11:37:50 - cmdstanpy - INFO - Chain [1] start processing
+11:37:50 - cmdstanpy - INFO - Chain [2] start processing
+11:37:51 - cmdstanpy - INFO - Chain [2] done processing
+11:37:51 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_022 status=ok counts=23/180 ok=23 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_023 seed=43261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:37:53 - cmdstanpy - INFO - CmdStan start processing
+11:37:53 - cmdstanpy - INFO - Chain [1] start processing
+11:37:53 - cmdstanpy - INFO - Chain [2] start processing
+11:37:55 - cmdstanpy - INFO - Chain [1] done processing
+11:37:55 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_023 status=ok counts=24/180 ok=24 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_024 seed=44261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:38:04 - cmdstanpy - INFO - CmdStan start processing
+11:38:04 - cmdstanpy - INFO - Chain [1] start processing
+11:38:04 - cmdstanpy - INFO - Chain [2] start processing
+11:38:06 - cmdstanpy - INFO - Chain [1] done processing
+11:38:06 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_024 status=ok counts=25/180 ok=25 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_025 seed=45261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:38:08 - cmdstanpy - INFO - CmdStan start processing
+11:38:08 - cmdstanpy - INFO - Chain [1] start processing
+11:38:08 - cmdstanpy - INFO - Chain [2] start processing
+11:38:08 - cmdstanpy - INFO - Chain [2] done processing
+11:38:09 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_025 status=ok counts=26/180 ok=26 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_026 seed=46261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:38:11 - cmdstanpy - INFO - CmdStan start processing
+11:38:11 - cmdstanpy - INFO - Chain [1] start processing
+11:38:11 - cmdstanpy - INFO - Chain [2] start processing
+11:38:12 - cmdstanpy - INFO - Chain [2] done processing
+11:38:12 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_026 status=ok counts=27/180 ok=27 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_027 seed=47261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:38:14 - cmdstanpy - INFO - CmdStan start processing
+11:38:14 - cmdstanpy - INFO - Chain [1] start processing
+11:38:14 - cmdstanpy - INFO - Chain [2] start processing
+11:38:16 - cmdstanpy - INFO - Chain [2] done processing
+11:38:16 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_027 status=ok counts=28/180 ok=28 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_028 seed=48261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:38:18 - cmdstanpy - INFO - CmdStan start processing
+11:38:18 - cmdstanpy - INFO - Chain [1] start processing
+11:38:18 - cmdstanpy - INFO - Chain [2] start processing
+11:38:19 - cmdstanpy - INFO - Chain [1] done processing
+11:38:19 - cmdstanpy - INFO - Chain [2] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_028 status=ok counts=29/180 ok=29 error=0
+RUN B0_dense_d500_ratio/ratio_s100/rep_029 seed=49261317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:38:22 - cmdstanpy - INFO - CmdStan start processing
+11:38:22 - cmdstanpy - INFO - Chain [1] start processing
+11:38:22 - cmdstanpy - INFO - Chain [2] start processing
+11:38:23 - cmdstanpy - INFO - Chain [2] done processing
+11:38:25 - cmdstanpy - INFO - Chain [1] done processing
+DONE B0_dense_d500_ratio/ratio_s100/rep_029 status=ok counts=30/180 ok=30 error=0
+FINAL_CHECKPOINT {"expected": 180, "json": 30, "ok": 30, "error": 0, "remaining": 150}
+[phase4] batch B0 finish utc=2026-12-17T03:38:29Z

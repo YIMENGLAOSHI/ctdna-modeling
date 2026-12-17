@@ -1,0 +1,11 @@
+event,varying_factor,target,left_batch,right_batch,coverage_left,coverage_right,delta_coverage,shrink_left,shrink_right,delta_shrinkage,verdict_left,verdict_right,state_transition
+density_500_depth,dense_to_sparse,q0,dense_d500_ratio,sparse_d500_ratio,0.9333333333333333,,,0.6564631793646927,,,sampling_failure,no_data,sampling_failure -> no_data
+density_500_depth,dense_to_sparse,d_r,dense_d500_ratio,sparse_d500_ratio,0.9333333333333333,,,0.6994688533776738,,,sampling_failure,no_data,sampling_failure -> no_data
+density_3000_depth,dense_to_sparse,q0,dense_d3000_ratio,sparse_d3000_ratio,,,,,,,no_data,no_data,no_data -> no_data
+density_3000_depth,dense_to_sparse,d_r,dense_d3000_ratio,sparse_d3000_ratio,,,,,,,no_data,no_data,no_data -> no_data
+depth_dense,500_to_3000,q0,dense_d500_ratio,dense_d3000_ratio,0.9333333333333333,,,0.6564631793646927,,,sampling_failure,no_data,sampling_failure -> no_data
+depth_dense,500_to_3000,d_r,dense_d500_ratio,dense_d3000_ratio,0.9333333333333333,,,0.6994688533776738,,,sampling_failure,no_data,sampling_failure -> no_data
+depth_sparse,500_to_3000,q0,sparse_d500_ratio,sparse_d3000_ratio,,,,,,,no_data,no_data,no_data -> no_data
+depth_sparse,500_to_3000,d_r,sparse_d500_ratio,sparse_d3000_ratio,,,,,,,no_data,no_data,no_data -> no_data
+prior_strength_dense_3000,100_to_1000,q0,dense_d3000_ratio,dense_d3000_ratio_strength1000,,,,,,,no_data,no_data,no_data -> no_data
+prior_strength_dense_3000,100_to_1000,d_r,dense_d3000_ratio,dense_d3000_ratio_strength1000,,,,,,,no_data,no_data,no_data -> no_data

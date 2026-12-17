@@ -1,0 +1,128 @@
+{
+  "schema_version": "ctdna_phase4_compact_run_manifest_v1",
+  "run_id": "phase4_compact_180_20261217",
+  "run_kind": "new_complete_compact_rerun_not_resume_of_lost_480",
+  "created_utc": "2026-12-17T03:36:43Z",
+  "updated_utc": "2026-12-17T03:38:27Z",
+  "seed_base": 20261217,
+  "seed_formula": "SEED_BASE + rep*1_000_000 + batch_idx*1000 + prior_strength",
+  "sampling": {
+    "chains": 2,
+    "iter_warmup": 500,
+    "iter_sampling": 500,
+    "adapt_delta": 0.95,
+    "max_treedepth": 10,
+    "parallel_chains": 2
+  },
+  "gate": {
+    "max_rhat": 1.01,
+    "core_target_min_ess_bulk": 200.0,
+    "coverage_lo": 0.8,
+    "coverage_hi": 1.0,
+    "shrink_estimable": 0.5,
+    "shrink_uninformative": 0.2,
+    "max_bad_diag_rep_frac": 0.1,
+    "ridge_abs_corr": 0.95,
+    "ridge_strong_rep_frac": 0.5
+  },
+  "grid": {
+    "n_batches": 6,
+    "n_formal_sample_calls": 180,
+    "primary_ratio_cells": 4,
+    "ridge_probe_cells": 1,
+    "prior_sensitivity_cells": 1,
+    "replicates_per_cell": 30,
+    "j_loci": 12,
+    "j_r_clone_fixed": 4
+  },
+  "code_commit_at_launch": "ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6",
+  "code_hashes": {
+    "driver": "b1b9b213de689e12d1589456b47294a005e56ba83ebf28c3e95f9644e2473518",
+    "ratio_stan": "2e58cde12cef57ca59fdea5fa7784426af9e64a0775e2f21d96b0efbb0e4b0c5",
+    "ridge_stan": "caff63c396c396b06dfbf7055a670ea6b8a225d6c2c155dad41e3211f7edc093"
+  },
+  "shared_dir": "/trae/shared/agv2_f8fee50c07279afdc14ecafa104ee87305107ad9/ctdna-phase4",
+  "shared_role": "shared shards are the reset-resistant bottom copy",
+  "counts": {
+    "expected": 180,
+    "json": 30,
+    "ok": 30,
+    "error": 0,
+    "remaining": 150
+  },
+  "batches": [
+    {
+      "batch_idx": 0,
+      "batch": "dense_d500_ratio",
+      "model": "ratio",
+      "density": "dense_0_2_4_8h",
+      "depth": 500,
+      "prior_strength": 100,
+      "expected": 30,
+      "json": 30,
+      "ok": 30,
+      "error": 0
+    },
+    {
+      "batch_idx": 1,
+      "batch": "dense_d3000_ratio",
+      "model": "ratio",
+      "density": "dense_0_2_4_8h",
+      "depth": 3000,
+      "prior_strength": 100,
+      "expected": 30,
+      "json": 0,
+      "ok": 0,
+      "error": 0
+    },
+    {
+      "batch_idx": 2,
+      "batch": "sparse_d500_ratio",
+      "model": "ratio",
+      "density": "sparse_0_14_28_42d",
+      "depth": 500,
+      "prior_strength": 100,
+      "expected": 30,
+      "json": 0,
+      "ok": 0,
+      "error": 0
+    },
+    {
+      "batch_idx": 3,
+      "batch": "sparse_d3000_ratio",
+      "model": "ratio",
+      "density": "sparse_0_14_28_42d",
+      "depth": 3000,
+      "prior_strength": 100,
+      "expected": 30,
+      "json": 0,
+      "ok": 0,
+      "error": 0
+    },
+    {
+      "batch_idx": 4,
+      "batch": "sparse_d500_ridge_probe",
+      "model": "ridge",
+      "density": "sparse_0_14_28_42d",
+      "depth": 500,
+      "prior_strength": 100,
+      "expected": 30,
+      "json": 0,
+      "ok": 0,
+      "error": 0
+    },
+    {
+      "batch_idx": 5,
+      "batch": "dense_d3000_ratio_strength1000",
+      "model": "ratio",
+      "density": "dense_0_2_4_8h",
+      "depth": 3000,
+      "prior_strength": 1000,
+      "expected": 30,
+      "json": 0,
+      "ok": 0,
+      "error": 0
+    }
+  ],
+  "completion_complete": false
+}
