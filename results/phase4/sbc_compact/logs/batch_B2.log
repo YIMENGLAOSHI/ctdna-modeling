@@ -1,0 +1,325 @@
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+[phase4] batch B2 start utc=2026-12-17T03:44:34Z code_commit=ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6
+RUN B2_sparse_d500_ratio/ratio_s100/rep_000 seed=20263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:45:47 - cmdstanpy - INFO - CmdStan start processing
+11:45:47 - cmdstanpy - INFO - Chain [1] start processing
+11:45:47 - cmdstanpy - INFO - Chain [2] start processing
+11:45:50 - cmdstanpy - INFO - Chain [2] done processing
+11:45:50 - cmdstanpy - INFO - Chain [1] done processing
+11:45:50 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 30 divergent transitions (6.0%)
+	Chain 2 had 27 divergent transitions (5.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_000 status=ok counts=61/180 ok=59 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_001 seed=21263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:45:54 - cmdstanpy - INFO - CmdStan start processing
+11:45:54 - cmdstanpy - INFO - Chain [1] start processing
+11:45:54 - cmdstanpy - INFO - Chain [2] start processing
+11:45:57 - cmdstanpy - INFO - Chain [1] done processing
+11:45:58 - cmdstanpy - INFO - Chain [2] done processing
+11:45:58 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 332 divergent transitions (66.4%)
+	Chain 2 had 321 divergent transitions (64.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_001 status=ok counts=62/180 ok=60 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_002 seed=22263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:46:02 - cmdstanpy - INFO - CmdStan start processing
+11:46:02 - cmdstanpy - INFO - Chain [1] start processing
+11:46:02 - cmdstanpy - INFO - Chain [2] start processing
+11:46:10 - cmdstanpy - INFO - Chain [1] done processing
+11:46:11 - cmdstanpy - INFO - Chain [2] done processing
+11:46:11 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 2 had 1 iterations at max treedepth (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_002 status=ok counts=63/180 ok=61 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_003 seed=23263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:46:15 - cmdstanpy - INFO - CmdStan start processing
+11:46:15 - cmdstanpy - INFO - Chain [1] start processing
+11:46:15 - cmdstanpy - INFO - Chain [2] start processing
+11:46:22 - cmdstanpy - INFO - Chain [1] done processing
+11:46:23 - cmdstanpy - INFO - Chain [2] done processing
+DONE B2_sparse_d500_ratio/ratio_s100/rep_003 status=ok counts=64/180 ok=62 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_004 seed=24263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:46:26 - cmdstanpy - INFO - CmdStan start processing
+11:46:26 - cmdstanpy - INFO - Chain [1] start processing
+11:46:26 - cmdstanpy - INFO - Chain [2] start processing
+11:46:27 - cmdstanpy - INFO - Chain [2] done processing
+11:46:29 - cmdstanpy - INFO - Chain [1] done processing
+11:46:29 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 240 divergent transitions (48.0%)
+	Chain 2 had 279 divergent transitions (55.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_004 status=ok counts=65/180 ok=63 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_005 seed=25263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:46:32 - cmdstanpy - INFO - CmdStan start processing
+11:46:32 - cmdstanpy - INFO - Chain [1] start processing
+11:46:32 - cmdstanpy - INFO - Chain [2] start processing
+11:46:42 - cmdstanpy - INFO - Chain [1] done processing
+11:46:47 - cmdstanpy - INFO - Chain [2] done processing
+11:46:47 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 8 divergent transitions (1.6%)
+	Chain 1 had 3 iterations at max treedepth (0.6%)
+	Chain 2 had 495 iterations at max treedepth (99.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_005 status=ok counts=66/180 ok=64 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_006 seed=26263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:46:51 - cmdstanpy - INFO - CmdStan start processing
+11:46:51 - cmdstanpy - INFO - Chain [1] start processing
+11:46:51 - cmdstanpy - INFO - Chain [2] start processing
+11:47:03 - cmdstanpy - INFO - Chain [2] done processing
+11:47:04 - cmdstanpy - INFO - Chain [1] done processing
+DONE B2_sparse_d500_ratio/ratio_s100/rep_006 status=ok counts=67/180 ok=65 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_007 seed=27263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:47:07 - cmdstanpy - INFO - CmdStan start processing
+11:47:07 - cmdstanpy - INFO - Chain [1] start processing
+11:47:07 - cmdstanpy - INFO - Chain [2] start processing
+11:47:20 - cmdstanpy - INFO - Chain [2] done processing
+11:47:21 - cmdstanpy - INFO - Chain [1] done processing
+11:47:21 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 474 iterations at max treedepth (94.8%)
+	Chain 2 had 234 iterations at max treedepth (46.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_007 status=ok counts=68/180 ok=66 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_008 seed=28263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:47:25 - cmdstanpy - INFO - CmdStan start processing
+11:47:25 - cmdstanpy - INFO - Chain [1] start processing
+11:47:25 - cmdstanpy - INFO - Chain [2] start processing
+11:47:40 - cmdstanpy - INFO - Chain [1] done processing
+11:47:40 - cmdstanpy - INFO - Chain [2] done processing
+11:47:40 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 494 iterations at max treedepth (98.8%)
+	Chain 2 had 492 iterations at max treedepth (98.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_008 status=ok counts=69/180 ok=67 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_009 seed=29263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:47:44 - cmdstanpy - INFO - CmdStan start processing
+11:47:44 - cmdstanpy - INFO - Chain [1] start processing
+11:47:44 - cmdstanpy - INFO - Chain [2] start processing
+11:47:58 - cmdstanpy - INFO - Chain [2] done processing
+11:47:59 - cmdstanpy - INFO - Chain [1] done processing
+11:47:59 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 487 iterations at max treedepth (97.4%)
+	Chain 2 had 6 divergent transitions (1.2%)
+	Chain 2 had 460 iterations at max treedepth (92.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_009 status=ok counts=70/180 ok=68 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_010 seed=30263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:48:03 - cmdstanpy - INFO - CmdStan start processing
+11:48:03 - cmdstanpy - INFO - Chain [1] start processing
+11:48:03 - cmdstanpy - INFO - Chain [2] start processing
+11:48:06 - cmdstanpy - INFO - Chain [1] done processing
+11:48:07 - cmdstanpy - INFO - Chain [2] done processing
+11:48:07 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 248 divergent transitions (49.6%)
+	Chain 2 had 247 divergent transitions (49.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_010 status=ok counts=71/180 ok=69 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_011 seed=31263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:48:11 - cmdstanpy - INFO - CmdStan start processing
+11:48:11 - cmdstanpy - INFO - Chain [1] start processing
+11:48:11 - cmdstanpy - INFO - Chain [2] start processing
+11:48:25 - cmdstanpy - INFO - Chain [2] done processing
+11:48:26 - cmdstanpy - INFO - Chain [1] done processing
+11:48:26 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 2 divergent transitions (0.4%)
+	Chain 1 had 476 iterations at max treedepth (95.2%)
+	Chain 2 had 3 divergent transitions (0.6%)
+	Chain 2 had 480 iterations at max treedepth (96.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_011 status=ok counts=72/180 ok=70 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_012 seed=32263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:48:30 - cmdstanpy - INFO - CmdStan start processing
+11:48:30 - cmdstanpy - INFO - Chain [1] start processing
+11:48:30 - cmdstanpy - INFO - Chain [2] start processing
+11:48:43 - cmdstanpy - INFO - Chain [2] done processing
+11:48:43 - cmdstanpy - INFO - Chain [1] done processing
+11:48:43 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 8 iterations at max treedepth (1.6%)
+	Chain 2 had 2 iterations at max treedepth (0.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_012 status=ok counts=73/180 ok=71 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_013 seed=33263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:48:47 - cmdstanpy - INFO - CmdStan start processing
+11:48:47 - cmdstanpy - INFO - Chain [1] start processing
+11:48:47 - cmdstanpy - INFO - Chain [2] start processing
+11:48:59 - cmdstanpy - INFO - Chain [2] done processing
+11:49:02 - cmdstanpy - INFO - Chain [1] done processing
+11:49:02 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 205 iterations at max treedepth (41.0%)
+	Chain 2 had 1 divergent transitions (0.2%)
+	Chain 2 had 1 iterations at max treedepth (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_013 status=ok counts=74/180 ok=72 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_014 seed=34263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:49:06 - cmdstanpy - INFO - CmdStan start processing
+11:49:06 - cmdstanpy - INFO - Chain [1] start processing
+11:49:06 - cmdstanpy - INFO - Chain [2] start processing
+11:49:09 - cmdstanpy - INFO - Chain [2] done processing
+11:49:12 - cmdstanpy - INFO - Chain [1] done processing
+11:49:12 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 25 divergent transitions (5.0%)
+	Chain 2 had 1 divergent transitions (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_014 status=ok counts=75/180 ok=73 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_015 seed=35263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:49:16 - cmdstanpy - INFO - CmdStan start processing
+11:49:16 - cmdstanpy - INFO - Chain [1] start processing
+11:49:16 - cmdstanpy - INFO - Chain [2] start processing
+11:49:19 - cmdstanpy - INFO - Chain [1] done processing
+11:49:21 - cmdstanpy - INFO - Chain [2] done processing
+11:49:21 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 256 divergent transitions (51.2%)
+	Chain 2 had 274 divergent transitions (54.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_015 status=ok counts=76/180 ok=74 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_016 seed=36263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:49:25 - cmdstanpy - INFO - CmdStan start processing
+11:49:25 - cmdstanpy - INFO - Chain [1] start processing
+11:49:25 - cmdstanpy - INFO - Chain [2] start processing
+11:49:39 - cmdstanpy - INFO - Chain [2] done processing
+11:49:39 - cmdstanpy - INFO - Chain [1] done processing
+11:49:39 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 498 iterations at max treedepth (99.6%)
+	Chain 2 had 499 iterations at max treedepth (99.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_016 status=ok counts=77/180 ok=75 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_017 seed=37263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:49:44 - cmdstanpy - INFO - CmdStan start processing
+11:49:44 - cmdstanpy - INFO - Chain [1] start processing
+11:49:44 - cmdstanpy - INFO - Chain [2] start processing
+11:49:48 - cmdstanpy - INFO - Chain [2] done processing
+11:49:49 - cmdstanpy - INFO - Chain [1] done processing
+11:49:49 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 1 divergent transitions (0.2%)
+	Chain 2 had 7 divergent transitions (1.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_017 status=ok counts=78/180 ok=76 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_018 seed=38263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:49:53 - cmdstanpy - INFO - CmdStan start processing
+11:49:53 - cmdstanpy - INFO - Chain [1] start processing
+11:49:53 - cmdstanpy - INFO - Chain [2] start processing
+11:50:04 - cmdstanpy - INFO - Chain [2] done processing
+11:50:06 - cmdstanpy - INFO - Chain [1] done processing
+11:50:06 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 15 divergent transitions (3.0%)
+	Chain 1 had 315 iterations at max treedepth (63.0%)
+	Chain 2 had 80 divergent transitions (16.0%)
+	Chain 2 had 7 iterations at max treedepth (1.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_018 status=ok counts=79/180 ok=77 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_019 seed=39263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:50:11 - cmdstanpy - INFO - CmdStan start processing
+11:50:11 - cmdstanpy - INFO - Chain [1] start processing
+11:50:11 - cmdstanpy - INFO - Chain [2] start processing
+11:50:23 - cmdstanpy - INFO - Chain [2] done processing
+11:50:27 - cmdstanpy - INFO - Chain [1] done processing
+11:50:27 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 227 iterations at max treedepth (45.4%)
+	Chain 2 had 1 divergent transitions (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_019 status=ok counts=80/180 ok=78 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_020 seed=40263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:50:32 - cmdstanpy - INFO - CmdStan start processing
+11:50:32 - cmdstanpy - INFO - Chain [1] start processing
+11:50:32 - cmdstanpy - INFO - Chain [2] start processing
+11:50:34 - cmdstanpy - INFO - Chain [1] done processing
+11:50:35 - cmdstanpy - INFO - Chain [2] done processing
+11:50:35 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 244 divergent transitions (48.8%)
+	Chain 2 had 259 divergent transitions (51.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_020 status=ok counts=81/180 ok=79 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_021 seed=41263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:50:39 - cmdstanpy - INFO - CmdStan start processing
+11:50:39 - cmdstanpy - INFO - Chain [1] start processing
+11:50:39 - cmdstanpy - INFO - Chain [2] start processing
+11:50:45 - cmdstanpy - INFO - Chain [1] done processing
+11:50:45 - cmdstanpy - INFO - Chain [2] done processing
+11:50:45 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 2 had 1 divergent transitions (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_021 status=ok counts=82/180 ok=80 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_022 seed=42263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:50:50 - cmdstanpy - INFO - CmdStan start processing
+11:50:50 - cmdstanpy - INFO - Chain [1] start processing
+11:50:50 - cmdstanpy - INFO - Chain [2] start processing
+11:50:56 - cmdstanpy - INFO - Chain [1] done processing
+11:50:57 - cmdstanpy - INFO - Chain [2] done processing
+DONE B2_sparse_d500_ratio/ratio_s100/rep_022 status=ok counts=83/180 ok=81 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_023 seed=43263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:51:02 - cmdstanpy - INFO - CmdStan start processing
+11:51:02 - cmdstanpy - INFO - Chain [1] start processing
+11:51:02 - cmdstanpy - INFO - Chain [2] start processing
+11:51:04 - cmdstanpy - INFO - Chain [2] done processing
+11:51:06 - cmdstanpy - INFO - Chain [1] done processing
+11:51:06 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 261 divergent transitions (52.2%)
+	Chain 2 had 265 divergent transitions (53.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_023 status=ok counts=84/180 ok=82 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_024 seed=44263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:51:11 - cmdstanpy - INFO - CmdStan start processing
+11:51:11 - cmdstanpy - INFO - Chain [1] start processing
+11:51:11 - cmdstanpy - INFO - Chain [2] start processing
+11:51:16 - cmdstanpy - INFO - Chain [2] done processing
+11:51:18 - cmdstanpy - INFO - Chain [1] done processing
+11:51:18 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 2 had 7 divergent transitions (1.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_024 status=ok counts=85/180 ok=83 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_025 seed=45263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:51:22 - cmdstanpy - INFO - CmdStan start processing
+11:51:22 - cmdstanpy - INFO - Chain [1] start processing
+11:51:22 - cmdstanpy - INFO - Chain [2] start processing
+11:51:25 - cmdstanpy - INFO - Chain [2] done processing
+11:51:30 - cmdstanpy - INFO - Chain [1] done processing
+11:51:30 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 121 divergent transitions (24.2%)
+	Chain 2 had 241 divergent transitions (48.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_025 status=ok counts=86/180 ok=84 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_026 seed=46263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:51:35 - cmdstanpy - INFO - CmdStan start processing
+11:51:35 - cmdstanpy - INFO - Chain [1] start processing
+11:51:35 - cmdstanpy - INFO - Chain [2] start processing
+11:51:36 - cmdstanpy - INFO - Chain [1] done processing
+11:51:37 - cmdstanpy - INFO - Chain [2] done processing
+11:51:37 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 244 divergent transitions (48.8%)
+	Chain 2 had 239 divergent transitions (47.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_026 status=ok counts=87/180 ok=85 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_027 seed=47263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:51:42 - cmdstanpy - INFO - CmdStan start processing
+11:51:42 - cmdstanpy - INFO - Chain [1] start processing
+11:51:42 - cmdstanpy - INFO - Chain [2] start processing
+11:51:43 - cmdstanpy - INFO - Chain [1] done processing
+11:51:49 - cmdstanpy - INFO - Chain [2] done processing
+11:51:49 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 281 divergent transitions (56.2%)
+	Chain 2 had 220 divergent transitions (44.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_027 status=ok counts=88/180 ok=86 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_028 seed=48263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:51:53 - cmdstanpy - INFO - CmdStan start processing
+11:51:53 - cmdstanpy - INFO - Chain [1] start processing
+11:51:53 - cmdstanpy - INFO - Chain [2] start processing
+11:52:00 - cmdstanpy - INFO - Chain [1] done processing
+11:52:02 - cmdstanpy - INFO - Chain [2] done processing
+11:52:02 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 2 divergent transitions (0.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_028 status=ok counts=89/180 ok=87 error=2
+RUN B2_sparse_d500_ratio/ratio_s100/rep_029 seed=49263317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:52:07 - cmdstanpy - INFO - CmdStan start processing
+11:52:07 - cmdstanpy - INFO - Chain [1] start processing
+11:52:07 - cmdstanpy - INFO - Chain [2] start processing
+11:52:11 - cmdstanpy - INFO - Chain [1] done processing
+11:52:19 - cmdstanpy - INFO - Chain [2] done processing
+11:52:19 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 249 divergent transitions (49.8%)
+	Chain 2 had 499 iterations at max treedepth (99.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B2_sparse_d500_ratio/ratio_s100/rep_029 status=ok counts=90/180 ok=88 error=2
+FINAL_CHECKPOINT {"expected": 180, "json": 90, "ok": 88, "error": 2, "remaining": 90}
+[phase4] batch B2 finish utc=2026-12-17T03:52:28Z
