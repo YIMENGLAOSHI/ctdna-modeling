@@ -24,3 +24,18 @@
 - 覆盖门限判据：Wilson 95% CI [0.917, 0.976] 与 0.95 相交即视为门限一致；复算脚本 `scripts/coverage_wilson_check.py`。
 - S2 三时点补充实验（day0/day30/day60）结果见 `results/phase3/identifiability/s2_t3/fim_svd_s2_t3.csv`，复算脚本 `scripts/s2_three_timepoints.py`。
 - 不构成临床建议；未恢复任何真实患者参数；不声称临床效用。
+
+## 已知缺口（2026-12-17 核查，NOT_VERIFIED）
+
+正文引用了以下产物，但它们**不在本仓**，本清单不声称其存在：
+
+| 正文引用 | 状态 | 处理 |
+|---|---|---|
+| `figures/`（图 1–5） | 缺失：本仓无 figures/ 目录与任何图像文件 | 图仅以正文数字与 `results/` 表格为准；重建图脚本待补 |
+| `generate_paper.py`（附录 A 的复算入口） | 缺失：生成脚本随旧沙箱丢失，未重建 | 正文数字的可复算入口以下表为准（`methods/phase3/*`、`scripts/*`、`results/*`） |
+| `code/stan/two_clone_ctdna.stan`（表 3） | 缺失于 `code/`；原件路径为 M1 归档内 `ctdna_cancer_project/code/stan/two_clone_ctdna.stan`（gitignored，不入库） | 诊断版在 `repro/stan_diagnosis/models/two_clone_diagnostic_v2.stan`；Phase 4 模型在 `models/stan/` |
+| `methods/phase2/seqc2_sensitivity_pool.py`（表 4） | 缺失：第二阶段脚本未随重建恢复 | 现存等价入口为 `methods/build_public_control_tables.py`（同一 ESM4 pooled 口径，659/65 行） |
+
+除上表外，正文其余数字均对应仓内已提交的 CSV/JSON（`results/`、`data/processed/`）；
+其中 S2 三时点、Wilson 覆盖判据与 Phase 4 分片完整性由 `make verify` 复算比对，
+可辨识性实验由 `make phase3` 重跑。`make report` 只重建第四阶段报告，不重建论文。
