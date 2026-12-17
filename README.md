@@ -109,6 +109,8 @@ git clone https://github.com/yimeng2026/ctdna-modeling.git && cd ctdna-modeling
 make setup      # 建 .venv 并按 requirements.lock 装锁定版本（numpy 2.5.3 等）
 make check      # verify + selftest + DATA_POLICY 检查（提交前跑这个）
 make phase3     # 第三阶段 S1/S2/S3 可辨识性实验（n=200，约 2 分钟）
+make figures    # 论文图 1–5（PNG+PDF）→ figures/
+make paper      # 重算论文数字并写校验 manifest → build/
 make report     # 从 results/phase4 聚合重建第四阶段报告 → build/reports/
 ```
 
@@ -119,8 +121,10 @@ make report     # 从 results/phase4 聚合重建第四阶段报告 → build/re
 | `make phase3` | 可辨识性实验；`N_REP=` / `OUTDIR=` / `REAL_DATA=` 可覆盖 | numpy/scipy/pandas |
 | `make selftest` | Phase 4 网格自检 109 项（不跑 MCMC） | numpy/pandas |
 | `make verify` | Wilson 复算 + S2 三时点复算比对 + 180 分片校验 + 数据政策 | 无 CmdStan |
+| `make figures` | 由仓内 CSV 生成论文图 1–5（PNG+PDF）到 `figures/` | matplotlib + 中文字体 |
+| `make paper` | 重算论文 31 行数字并输出校验 manifest（`generate_paper.py`） | 无 |
 | `make report` | 第四阶段 HTML/TXT 重建（输出到 `build/`，不改已提交报告） | 无 |
-| `make check` | = `verify` + `selftest` | 无 |
+| `make check` | = `verify` + `paper` + `selftest` | 无 |
 
 `make verify` 中分片校验默认带 `--allow-code-drift`：分片里记录了产出它时的 driver
 sha256，本仓代码一旦改动该字段必然不一致（参数/种子/Stan 哈希仍逐项严格校验）。

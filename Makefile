@@ -29,16 +29,16 @@ CODE_COMMIT ?=
 BUILD ?= build
 VERIFY_SBC_FLAGS ?= --allow-code-drift
 
-.PHONY: help setup tables phase3 selftest verify report check clean
+.PHONY: help setup tables phase3 selftest verify figures paper report check clean
 
 help:
-	@sed -n '1,18p' Makefile
+	@sed -n '1,22p' Makefile
 
 setup:
 	python3 -m venv $(VENV)
 	$(VENV)/bin/pip install --upgrade pip
 	$(VENV)/bin/pip install -r requirements.lock
-	@$(VENV)/bin/python -c "import numpy,pandas,scipy,openpyxl; print('numpy', numpy.__version__); print('pandas', pandas.__version__); print('scipy', scipy.__version__); print('openpyxl', openpyxl.__version__)"
+	@$(VENV)/bin/python -c "import numpy,pandas,scipy,openpyxl,matplotlib; print('numpy', numpy.__version__); print('pandas', pandas.__version__); print('scipy', scipy.__version__); print('openpyxl', openpyxl.__version__); print('matplotlib', matplotlib.__version__)"
 
 tables:
 	$(PY) methods/build_public_control_tables.py
@@ -58,11 +58,18 @@ verify:
 	$(PY) methods/run_sbc_validation.py --verify-only $(VERIFY_SBC_FLAGS)
 	$(PY) scripts/check_data_policy.py
 
+figures:
+	$(PY) figures/make_figures.py
+
+paper:
+	@mkdir -p $(BUILD)
+	$(PY) generate_paper.py --out-json $(BUILD)/paper_verify_manifest.json
+
 report:
 	@mkdir -p $(BUILD)/reports
 	$(PY) methods/phase4/build_phase4_report.py --out-dir $(BUILD)/reports
 
-check: verify selftest
+check: verify paper selftest
 	@echo "ALL CHECKS PASS"
 
 clean:
