@@ -10,6 +10,14 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 > `/workspace/ctdna-modeling` 就地重建的**新 git 历史**；丢失提交中的可执行产物只有
 > 部分已按报告口径重跑恢复，详见 [docs/RECONSTRUCTION_2026-12-17.md](docs/RECONSTRUCTION_2026-12-17.md)。
 
+> **第三阶段更新（2026-12-17 晚）**：M1 复现补回、Stan 五阶段诊断、4 行结构可辨识性
+> 合成实验（n=200）均已在本仓真实重跑并提交，结论与精确数字见
+> [docs/reports/ctDNA_第三阶段报告_2026-12-17.html](docs/reports/ctDNA_第三阶段报告_2026-12-17.html)
+> （[去标签 TXT](docs/reports/ctDNA_第三阶段报告_2026-12-17.txt)）。一句话：M1 原套件
+> 6/6、加确定性回归 7/7；原 Stan 模型在本设计下采样无效/不可辨识（D4 用模型自身方程的
+> 干净模拟仍 491/500 发散），缩减模型 v2 仅在合成黄金设计有效；真实 4 行/2 采样日结构下
+> `k` 与 `rS/rR` 绝对值估不出来，仅克隆比值（和可靠浓度通道下的组合 Q）可估。
+
 ## 1. 当前状态（2026-12-17 重建日）
 
 | 板块 | 状态 | 可声称等级 | 锚点 |
@@ -20,7 +28,10 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 | 误差表 / pooled / 矩阵摘要 / LOD 括号 | 659 / 65 / 26 / 25 行；报告代表数值断言全过；两次运行哈希一致 | 建表确定性 machine_checked；**非**外部验证 | `methods/build_public_control_tables.py`、`data/processed/` |
 | 连续 LOD95 点值 | 公开汇总表不可识别，未拟合 | NOT_VERIFIED | `lod95_empirical_table.csv` 的 `NOT_VERIFIED` 列 |
 | GitHub 远端仓 | 集成建仓两次 403；用户手建空仓后，2026-12-17 07:19(+0800) 已推送 `main`（首次推送 SHA `e0019fa`）并回读一致 | executed（推送+回读留痕） | `evidence/github/recreate_attempts_2026-12-17.log`、<https://github.com/yimeng2026/ctdna-modeling> |
-| M1 pandas3 补丁 7 passed、Stan 冒烟、EGA 99 提及审计 | 旧脚本/日志随仓丢失，本重建仓尚未重跑 | NOT_VERIFIED（不得用报告转述冒充本次复跑） | 历史声称见 `docs/reports/` |
+| M1 pandas3 兼容复现 | **第三阶段已重跑**：pristine 5 passed/1 failed → 0001 补丁后原 6 测试 6/6 → 加新回归 7/7；回归在原版确定性 TypeError 失败；提交 `37a38e2` | `machine_checked`（限 Python 3.13.5/pandas 3.0.5/numpy 2.5.3/pytest 9.1.1；跨版本未测） | `repro/m1_prototype/logs/05_summary.txt` |
+| Stan 两克隆模型诊断 | **第三阶段已实跑 D1–D5**：原件保留字 rc=1（0002 可修，编译 rc=0）；D3 115/150、D4 491/500 发散，Rhat 2.05/3.61、ESS_bulk 低至 1.41/2.34、4 个无先验尺度参数爆炸至 1e308；判原模型在本设计下采样无效/不可辨识。诊断 v2 仅在合成黄金设计 0 发散、Rhat 1.003、ESS≥1764、真值全覆盖 | 诊断事实 `machine_checked`；D5 为**合成**恢复，非原模型/真实数据验证，非外部验证 | `results/phase3/stan/stan_diagnosis_report.json`；`repro/stan_diagnosis/` |
+| 4 行结构可辨识性实验 | **第三阶段 n=200 已跑完**（seed 20261217）：S2 全参数 FIM 秩 2/3、零空间 ≈(1,1,1) 尺度脊，k/rS/rR 绝对值估不出来；仅 fR/rR:rS 可估（偏差<1%，覆盖 0.955 被双侧 gate 机械判边缘）；Q 在 σlog=.15 可估、.30/.50 宽度门失败；S1/S3 正对照能估；真实数据单次拟合 NOT_VERIFIED（P≈9.6e-102 不相容诊断） | 合成实验 `machine_checked`；真实患者参数与 `abs_copies` 单位 `NOT_VERIFIED` | `results/phase3/identifiability/scenario_summary.csv`；`methods/phase3/identifiability_experiment.py` |
+| EGA 99 提及审计 | 旧脚本/台账随沙箱丢失，第三阶段未重扫；冲突明细仍为第二阶段报告转录 | NOT_VERIFIED（不得用报告转述冒充本次复跑） | `docs/reports/ctDNA_第二阶段报告_2026-12-17.html` |
 | 任何参数估计 / 临床性能 / 伦理批准 | 无数据、无 IRB/DUA；不伪造 | NOT_VERIFIED | `docs/NOT_VERIFIED_REGISTER.md` |
 
 ## 2. 原始材料（只读，哈希固定）
@@ -51,6 +62,11 @@ methods/
   clone_upstreams.sh               # 18 仓浅克隆（产物 external/，gitignored）
   build_upstream_manifest.py       # commit/license 清单
   build_public_control_tables.py   # SEQC2 ESM4/6 -> 6 张派生表（离线确定性）
+  phase3/identifiability_experiment.py  # 第三阶段：S1/S2/S3 可辨识性合成实验 + 真实数据单次演示
+repro/
+  m1_prototype/                    # 任务1：0001 pandas3 补丁、确定性回归、一键脚本与 5 段实跑日志
+  stan_diagnosis/                  # 任务2：0002 改名补丁、v2 诊断模型、D1–D5 驱动与运行日志
+    patches/ models/ scripts/ logs/
 data/
   raw/                             # 附件解压、ESM 原始 xlsx（gitignored，不备份进 tar）
   processed/                       # 仓内分发的派生 CSV 与重下清单
@@ -58,10 +74,12 @@ data/
 evidence/
   attachments/                     # 附件与 zip 条目清单
   github/                          # 建仓失败脱敏留痕
-  reproduction_log.csv             # 重建后新台账 R01+（9 列，QUOTE_ALL）
-  evidence_ledger.csv              # 重建后新台账 E01+（6 列）
+  reproduction_log.csv             # 重建后新台账 R01+（9 列，QUOTE_ALL；第三阶段 R05–R08）
+  evidence_ledger.csv              # 重建后新台账 E01+（6 列；第三阶段 E06–E08）
+results/
+  phase3/stan/                     # D1–D5 结构化诊断 JSON/CSV + cmdstanpy 控制台日志
+  phase3/identifiability/          # 汇总/FIM/真实拟合/manifest + replicates/ 逐 replicate 长表
 external/upstream/                 # 18 个浅克隆（gitignored，约 1.3 GB，不进备份 tar）
-results/                           # 复跑日志
 ```
 
 ## 4. 复现命令
@@ -79,11 +97,26 @@ python3 methods/build_upstream_manifest.py
 # 3) SEQC2 公开对照表：需要 data/raw/public_controls/seqc2/ESM{3,4,5,6}.xlsx
 #    （重下 URL 与哈希见 data/processed/redownload_manifest.csv）
 python3 methods/build_public_control_tables.py
+
+# 4) 第三阶段任务1：M1 pandas3 补丁 + 原 6 测试 + 确定性回归（临时副本，不动 data/raw）
+bash repro/m1_prototype/scripts/apply_and_test.sh   # 预期 ALL_CHECKS_PASS；6/6 与 7/7
+
+# 5) 第三阶段任务2：Stan D1–D5 诊断（需 g++/make；沙箱重置后先装 CmdStan）
+python3 -m cmdstanpy.install_cmdstan --version 2.40.0 --cores 4
+python3 repro/stan_diagnosis/scripts/run_stan_diagnosis.py \
+  2>&1 | tee repro/stan_diagnosis/logs/run_stan_diagnosis.log
+# 预期 DRIVER_RC=0；verdict original_model_samplable=false、diagnostic_v2_valid=true
+
+# 6) 第三阶段任务3：可辨识性合成实验（n=200，约 1 分钟，纯 numpy/scipy/pandas）
+python3 methods/phase3/identifiability_experiment.py --n-rep 200 --seed 20261217 \
+  --outdir results/phase3/identifiability
 ```
 
 重建日环境：Python 3.13.5、openpyxl 3.1.5（表格脚本仅需标准库 + openpyxl）。
-旧报告记录的原型复现环境为 pandas 3.0.5 / numpy 2.5.3 / pytest 9.1.1；该套件与补丁
-在本重建仓尚未恢复，见重建说明 §4。
+第三阶段复跑环境：pandas 3.0.5 / numpy 2.5.3 / scipy 1.18.0 / pytest 9.1.1 /
+cmdstanpy 1.3.0 / CmdStan 2.40.0（stanc3 v2.40.0）/ g++ 14.2.0 / GNU Make 4.4.1。
+M1 补丁与 7/7 结果已在本仓重跑（提交 `37a38e2`，日志 `repro/m1_prototype/logs/`）；
+该结论仅在上述固定版本下验证，pandas 2.x 等跨版本矩阵未实测。
 
 ## 5. 公开对照数据的口径边界
 
@@ -143,6 +176,10 @@ remote URL、`.git/config` 之外的凭据、任何文件、日志或 commit mes
 ## 8. 临床与声明边界
 
 本仓为方法学与测量学研究材料，不构成临床建议，不支持仅凭 VAF 换药的自动处方；
-任何参数（rR/rS、β、TF、k、rs 等）、预测性能、死亡率加权增益、两克隆可辨识性、
-Stan 采样有效性、临床效用与伦理状态均为 NOT_VERIFIED。未执行的计划与未获取的数据
-不以「初步显示/有望」等措辞表述。
+任何真实患者参数（rR/rS、β、TF、k、rs 等）、预测性能、死亡率加权增益、临床效用与
+伦理状态均为 NOT_VERIFIED。第三阶段已把「两克隆可辨识性」与「Stan 采样有效性」从笼统
+NOT_VERIFIED 细化为有锚点的结论：原 `two_clone_ctdna.stan` 在本设计（N_pat=1/4 观测）下
+经 D3/D4 实测采样无效、结构不可辨识（合成与诊断级 `machine_checked` 证据）；4 行/两点
+真实结构下 k 与 rS/rR 绝对值不可辨识，仅克隆比值（及限定噪声的组合 Q）可由合成实验支持；
+诊断模型 v2 与 S1/S3 正对照的有效性仅限合成黄金设计，**不构成外部验证或患者证据**。
+未执行的计划与未获取的数据不以「初步显示/有望」等措辞表述。

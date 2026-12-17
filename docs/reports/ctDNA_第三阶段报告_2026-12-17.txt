@@ -1,0 +1,194 @@
+ctDNA 建模仓｜第三阶段报告（2026-12-17）
+
+==============================================================================
+ctDNA 建模仓 · 第三阶段报告
+日期 2026-12-17（实验 UTC 2026-12-16 23:35–23:54）｜本地仓 /workspace/ctdna-modeling 分支 main｜证据口径 yimeng2026/evidence-schema 五级量表｜本报告全部数字来自本次真实运行落盘产物，非旧报告转述；仓内链接为相对路径
+任务 1 · M1 复现6/6 + 回归 7/7pristine 5 passed/1 failed；回归在原版确定性失败；machine_checked（限固定环境）
+任务 2 · Stan 诊断原模型采样无效 → 不可辨识D3 115/150、D4 491/500 发散，Rhat 2.05/3.61，尺度爆炸；编译通过不算采样成功
+任务 2b · 诊断缩减模型 v2仅合成黄金设计有效D5 0 发散、Rhat 1.003、ESS≥1764，k/rS/rR 真值全覆盖；不外推真实数据
+任务 3 · 4 行结构可辨识性绝对值估不出来FIM 秩 2/3、零空间 (1,1,1) 尺度脊；仅克隆比值可估，Q 依赖浓度噪声
+正对照 S1/S3充分设计下能估S3 三参数全门通过；证明失败来自设计而非拟合代码
+真实患者参数 / 临床主张全部 NOT_VERIFIED
+一句话结论。三项任务均已在本仓真实执行并把脚本、补丁、逐 replicate 数据与日志提交：①M1 pandas 3 兼容补丁重做后原 6 测试 6/6、加回归 7/7，且回归在未打补丁原件上确定性 TypeError 失败；②原 two_clone_ctdna.stan 即便在「数据由模型自身方程生成」的干净模拟上仍有 491/500 发散与尺度爆炸，结合 4 个无先验尺度参数、N_pat=1 下 20+ 参数与似然未使用 var 分支等结构性缺陷，判定该模型在本设计下不可辨识/采样无效，另建的诊断缩减模型 v2 只在充分黄金窗口合成数据上采样有效并恢复真值，不构成对原模型或真实 4 行数据的验证；③1 例患者 4 条变异、2 个采样日的结构下，两克隆模型的 k 与 rS/rR 绝对值存在精确尺度脊、估不出来，稳定可估的只有克隆比例 f_R/rR:rS，以及在浓度通道噪声足够小时的组合 Q=(rS+rR)/k。本批数据最多支持方法学演示与结构性/合成结论，不支持任何真实患者参数恢复或临床用途。
+
+------------------------------------------------------------------------------
+0. 任务总览与证据等级
+任务 | 本次做了什么 | 机械结论 | 可声称等级 | 首要锚点
+1 · M1 复现补回 | 重做 0001 pandas3 StringDtype 补丁；临时干净副本跑 A1 原套件、A2 原版回归、B 应用补丁、C1/C2 补丁后测试 | A1 5p/1f → C1 6/6 → C2 7/7；A2 回归在原版确定性失败 | machine_checked（限定 Python 3.13.5 / pandas 3.0.5 / numpy 2.5.3 / pytest 9.1.1） | 05_summary.txt；提交 37a38e2
+2 · Stan 诊断 | D1 pristine stanc → D2 0002 补丁编译 → D3 最小退化复刻 → D4 原模型跑自身方程的干净模拟 → D5 诊断模型 v2 黄金合成 | 原模型 D3/D4 采样无效（不可辨识）；v2 D5 合成有效 | 编译/诊断事实 machine_checked；D5 为合成数据上的 machine_checked 恢复实验；非患者验证、非 externally_validated | stan_diagnosis_report.json；run log
+3 · 可辨识性实验 | 固定种子 n=200 合成 replicate：S1 单源黄金正对照、S2 真实 4 行结构全参数+降维、S3 两克隆黄金正对照；FIM SVD、剖面似然；真实数据单次降维演示 | S2 全参数估不出来（尺度脊）；仅比值/组合可估；S1/S3 正对照能估 | 合成实验 machine_checked（种子/逐 replicate/CI 全覆盖）；真实数据拟合 NOT_VERIFIED（单样本、单位无锚点） | scenario_summary.csv；fim_svd.csv
+4 · 结论边界 | 更新 README、本报告（HTML+TXT）、NOT_VERIFIED 登记册、R05–R08/E06–E08 台账 | 已验证 / 可复现 / 未验证三单分列（§5） | 追加式审计；不提升任何真实科学结论等级 | README.md；evidence_ledger.csv
+环境（三任务共用）：Linux 6.18.5 x86_64、Python 3.13.5、pandas 3.0.5、numpy 2.5.3、scipy 1.18.0、pytest 9.1.1、cmdstanpy 1.3.0、CmdStan 2.40.0（stanc3 v2.40.0）、g++ 14.2.0、GNU Make 4.4.1；5 核 9 GB 沙箱。所有实验在 2026-12-16T23:35–23:54Z 由本会话真实执行，固定种子见各节。
+
+------------------------------------------------------------------------------
+1. 任务 1 · M1 pandas 3 StringDtype 兼容复现（6/6 + 确定性回归）
+
+1.1 根因与补丁（与第二阶段报告口径一致，补丁本次重做并提交）
+入口为 pipeline.py:81 的 align_time(...)，实际异常在 code/ctdna_pipeline/step678.py 第 48、69 行：pandas 3 默认把字符串列推断为 StringDtype，np.issubdtype(x.dtype, np.datetime64) 无法解释该扩展 dtype，抛 TypeError: Cannot interpret '<StringDtype(na_value=<NA>)>' as a data type。最小补丁仅替换两处判定，不改统计语义：
+- if not np.issubdtype(v["sample_date"].dtype, np.datetime64): + if not pd.api.types.is_datetime64_any_dtype(v["sample_date"]): v["sample_date"] = pd.to_datetime(v["sample_date"]) # imaging["imaging_date"] 的第二处同样替换
+补丁为纯 unified diff（diff --git 头 + diff -u 原文），位于 repro/m1_prototype/patches/0001-fix-pandas3-string-dtype.patch（21 行）；回归测试 test_regression_pandas3_dtype.py 显式构造 pd.StringDtype() 输入，断言 day=[0,7]、gap_days={1,6}、sld_sum=[42,42]，并覆盖 imaging 日期的第二补丁点；一键脚本 apply_and_test.sh 在 mktemp -d 干净副本中执行五段检查，原件 data/raw/ 只读。
+
+1.2 本次真实运行结果（2026-12-16T23:35Z，逐段日志已提交）
+段 | 检查 | rc | 本次实测 | 日志
+A1 | 未打补丁原件跑原 6 测试 | 1 | 1 failed, 5 passed in 4.68s；失败为 step678.py:48 StringDtype TypeError（test_end_to_end） | 01_…before_pandas3.log
+A2 | 新回归测试在原版上运行（有效性检验） | 1 | 1 failed in 4.23s，同一 StringDtype(na_value=<NA>) TypeError —— 回归在原版上确定性失败 | 02_…on_pristine.log
+B | git apply 0001 补丁 | 0 | 应用成功；补丁后 step678.py sha256=1bea1d41e1052f8571b654696ddec4b0b862539f6c4aa1bab6ff102e67357e56 | 00_git_apply.log
+C1 | 补丁后原 6 测试 | 0 | 6 passed in 4.30s（用户要求的原套件 6/6） | 03_…after_pandas3.log
+C2 | 补丁后原套件 + 新回归 | 0 | 7 passed in 4.25s（6 原始 + 1 回归）；脚本退出 0，ALL_CHECKS_PASS | 04_reproduce_phase3.log · 05_summary.txt
+口径：这是在本仓重建环境中的本次实跑（非旧报告数字转述），等级 machine_checked：同机同解释器可由 bash repro/m1_prototype/scripts/apply_and_test.sh 复现。它只证明补丁在 Python 3.13.5 + pandas 3.0.5 下让该套件通过；未在 pandas 2.x/其他 Python 版本实测，不声称跨版本兼容，也不证明 M1 统计模型本身正确或端到端 6 类输出（NV-31，依赖 Parquet 引擎）全部恢复。产物随提交 37a38e2 入库（9 文件 +590 行）。
+
+------------------------------------------------------------------------------
+2. 任务 2 · Stan 诊断：编译通过 ≠ 采样成功
+诊断驱动 run_stan_diagnosis.py 分 D1–D5 五阶段真实调用 CmdStan；结构化结果在 results/phase3/stan/，完整控制台流在 cmdstanpy_console.log（124 KB）与 repro/stan_diagnosis/logs/run_stan_diagnosis.log（133 KB）。原件 two_clone_ctdna.stan（sha256 ee86d284…210f，146 行）全程只读，编译都在系统临时目录完成。
+
+2.1 D1–D2：保留字编译错误可修，修后仅证明「可编译」
+阶段 | 命令/动作 | rc | 实测 | 锚点
+D1 | stanc 解析未修改原件 | 1 | Semantic error … line 38, column 19-22: Identifier "var" clashes with reserved keyword.（第 38 行 array[N_obs] int var;） | D1_stanc_pristine.log
+D2 | git apply 0002-rename-var.patch（仅第 38 行 var→var_idx，515 B 纯 diff）后 CmdStanModel 编译 | 0 | 补丁应用 rc=0（D2_git_apply.log）；stanc3 v2.40.0 编译成功，二进制 2,748,224 B。补丁后 stan sha256=5289dc9b…f2391 | report JSON · D2
+禁止越界：D2 的 rc=0 只证明语法/编译通过。任务书所述旧环境「改名后能编译但采样出 113 次 NaN」中的 113 来自已丢失的旧提交与旧统计口径；本次全新固定种子运行中，draws CSV 内 NaN 行 = 0（NaN 出现在被拒绝迭代的 log_prob/梯度，不落 draws），但控制台流有 329 条 is -nan 拒绝消息（其中 300 条 dR[1] is -nan），且发散/Rhat/ESS/尺度指标全面失败（见 D3/D4）。「draws 里没有 NaN」不能作为采样健康的证据，本报告不照搬旧 113 数字。
+
+2.2 D3：最小数据（2 观测，1 chain，150 warmup+150 sampling，seed=12345）复刻退化
+发散（draws 口径）115 / 150
+Rhat 最大值 / >1.01 参数数2.05459 / 27
+ESS_bulk / ESS_tail 最小值1.41 / 19.53
+最大 treedepth / 触顶 10 次数10 / 8
+无先验尺度参数 | draws 最大绝对值 | 中位数
+sig_dS | 183.00 | 36.21
+sig_dR | 3.277×10²² | 3.788×10¹⁷
+sig_db | 5,346.82 | 894.75
+sig_fR0 | 30.83 | 9.21
+来源 D3_diagnostics.json 与 D3_degenerate_summary.csv（如 sig_dS 中位 36.21、5–95% 分位 6.71–159.83；lp__ Rhat 1.85、ESS_bulk 1.51）。采样进程正常返回 fit（cmdstanpy 不因大量发散抛异常），但诊断明确无效。
+
+2.3 D4：数据由原模型自身方程生成，仍然退化 —— 排除「是真实数据脏」的解释
+按原模型 Euler 方程构造已知真值的干净模拟：真值 rS=0.02, rR=0.017, dS=0.09, dR=0.009, db=0.002, fR0=1e-4；6 个观测日 day 0/5/10/20/40/59，TF 日程 0.16/0.12/0.08/0.05/0.02/0.01（D4_clean_sim_data.json 含完整数据与轨迹首尾）。用改名后的原模型跑 2 chain、250+250、seed=20261217、adapt_delta=0.9：
+发散（draws 口径）491 / 500
+Rhat 最大 / >1.013.61045 / 25 个参数
+ESS_bulk 最小2.34（ESS_tail 250.0）
+最大 treedepth9
+尺度参数 | draws 最大绝对值 | 中位数
+sig_dS | 1.239×10¹⁵ | 9.599×10¹³
+sig_dR | 1.783×10³⁰⁸ | 3.694×10³⁰⁶
+sig_db | 1.672×10³⁰⁸ | 2.839×10⁹⁵
+sig_fR0 | 3.981×10²¹⁰ | 4.300×10⁶³
+关键判定：当数据完全来自模型自身方程、无测量异常时，采样仍 98.2% 发散（491/500）、Rhat 3.61、尺度冲到浮点上界附近。因此退化不能归因于真实 4 行数据的质量，而是模型写法/先验/参数化与「N_pat=1、N_obs=4 却有 20+ 待估量」的设计信息量问题。
+
+2.4 结构性病因（行号锚定原件，sha256 ee86d284…210f）
+  - 保留字：第 38 行 array[N_obs] int var; 撞 Stan 保留字（0002 可修，仅改名）。
+  - 4 个尺度参数完全无先验：sig_dS（L62）、sig_dR（L64）、sig_db（L66）、sig_fR0（L68）在 model 块（L99–113）中没有任何对应先验；有先验的只有 sig_rS ~ normal(0,0.3)（L102）与 sig_eta ~ normal(0,0.15)（L104）。半无界尺度参数在弱信息下直接漂移到 10³⁰⁸ 量级。
+  - 单层数据撑不起分层模型：N_pat=1、N_obs=4，参数块却有 12 个群体超参（mu_*/sig_*，L57–68）+ 6 个个体非中心化效应 *_tilde（L71–76）+ a_over/b_floor（L78–79）共 20 个；同一患者的群体均值、尺度与个体偏移不可分离，非中心化也无法创造信息。
+  - 似然没有使用 var 分支：L122–136 对所有非删失行统一使用 R 突变公式 num = NR * dR_t（L129），数据字段 var（改名后 var_idx）在整个 model 块从未被引用。意味着 S 侧标记（L858R、TP53 行）也被套上 R 克隆比例方程，观测方程与数据字典不一致。
+  - 删失行被静默跳过：L123 条件 pat[n]==i && is_lcens[n]==0 使 is_lcens=1 的 day0 C797S 行不贡献任何似然；未实现左删失/区间删失 CDF 似然，N_lcens 仅作声明。
+  - 其余写法疑点：L134 sigma2 = a_over/(depth*vaf*(1-vaf)) + b_floor^2 把二项 VAF 方差尺度与 logit-normal 的标准差平方混用，量纲/口径可疑，且 L135 对 logit(vaf_pred) 取 sqrt(sigma2) 作 SD；simulate_trajectory 内 L18–19 exp(-0.0) 恒为 1（时间衰减未生效）；入参 lambda（L10、调用 L120）在函数体未使用；调用处 K 硬编码为 1.0（L119）而函数签名保留 K。
+
+2.5 D5：诊断缩减模型 v2 在「充分黄金设计」合成数据上有效（边界严格）
+新文件 two_clone_diagnostic_v2.stan（sha256 ac710980…5192，67 行，不替换附件原件）把问题缩减为三参数 k/rS/rR：术后释放归零 C=Q·exp(-kt)、Q=(rS+rR)/k；浓度 lognormal 似然 + 克隆私有标记 binomial 似然；三参数均给正当宽先验（k~lognormal(log.35,.5)、rS~lognormal(log24.5,1.0)、rR~lognormal(log10.5,1.0)）。数据与任务 3 的 S3 同构但用独立种子 77123 生成（衰减段 0/1/2/4/8/12/24h 浓度 σlog=0.15；标记 0/2/8/24h、depth=2000；normal_conc=525）。4 chain × 1000 warmup + 1000 sampling，seed=20261217，adapt_delta=0.95：
+发散0 / 4000
+Rhat 最大 / >1.011.00323 / 0
+ESS_bulk / tail 最小1764.46 / 1959.40
+最大 treedepth4
+参数 | 真值 | 后验中位 | 中位相对偏差 | 95% CrI | 覆盖真值 | CrI 宽度比 high/low
+k (/h) | 0.35 | 0.3493 | −0.20% | [0.3371, 0.3616] | 是 | 1.073
+rS | 24.5 | 24.144 | −1.45% | [20.73, 28.04] | 是 | 1.353
+rR | 10.5 | 9.812 | −6.55% | [7.69, 12.21] | 是 | 1.587
+来源 D5_diagnostics.json、D5_v2_recovery.csv、D5_v2_golden_summary.csv。采样warmup 期控制台有少量被拒迭代消息（如 Q is -nan 1 条），但最终 draws 的发散/Rhat/ESS/覆盖全门通过。
+判定（任务要求的二选一结论，两个层次分别给）：
+  - 原 two_clone_ctdna.stan：模型不可辨识 / 采样无效（在本仓 N_pat=1 的 M1 设计与最小模拟上）。依据是 D1 保留字错误（可修）+ D3/D4 采样诊断全面失败 + 2.4 的结构性缺陷，且 D4 排除了数据质量解释。任何来自退化 draws 的参数均值/区间一律不得引用（沿用 NV-32）。
+  - 「修好了」的边界版本存在但仅限合成黄金设计：v2 在有术后衰减扰动、多点浓度与克隆私有标记的充分合成数据上有效采样并恢复真值（machine_checked）。它是新模型 + 合成数据，不是原模型被修复，也不构成对真实 4 行患者数据的科学验证；v2 刻意没有移植原模型的分层/死亡率加权/删失结构。
+
+2.6 诊断聚合脚本自身的一个 bug 与修复留痕（追加式诚实记录）
+首次完整运行（report 起始戳 2026-12-16T23:47:42Z）后，stan_diagnosis_report.json 的机械 verdict 出现自相矛盾：D5 原始指标全绿，diagnostic_v2_valid_on_golden_synthetic 却被写成 false。排查定位到聚合表达式 (d5.get("divergent_transitions") or 1) == 0：当实测发散数为合法值 0 时，Python 的 0 or 1 求值为默认占位 1，使该条件恒为 False。阈值口径（Rhat<1.01、ESS_bulk≥400、发散=0、全部覆盖）没有任何改动；修复为「仅键缺失时取默认值」的显式数值读取，并要求 recovery 非空（避免空列表 all() 虚真）。修复后以相同种子整链重跑（起始戳 2026-12-16T23:53:51Z，驱动退出 0），D1–D5 全部指标与首次运行逐位一致（固定种子的可复现性旁证），verdict 由提交代码机械产出为 original_model_samplable_on_minimal_sim=false、diagnostic_v2_valid_on_golden_synthetic=true。D3/D4/D5 的诊断量由 draws 直接计算，本就不受该聚合 bug 影响；受影响的只有首跑 report JSON 末尾的布尔 verdict，该文件已被修复后重跑产物覆盖，过程在此显式留痕。
+
+------------------------------------------------------------------------------
+3. 任务 3 · 1 例患者 4 条变异结构下的可辨识性实验（n=200 合成）
+脚本 methods/phase3/identifiability_experiment.py（自包含 numpy/scipy/pandas），固定 SEED=20261217、--n-rep 200，运行戳 2026-12-16T23:48:43Z；逐 replicate 长表在 replicates/（5 个 CSV，共约 395 KB），manifest 记录输入 sha256：variants.csv=3717f154…5acd2、stan_data.json=07425152…39107。Gate 取自 M2 材料 §5.2/预注册 G2 并固化在脚本 L59–61：|相对偏差| ≤ 20%；95% CI 经验覆盖率 ∈ [0.85, 0.95]（双侧，超上界同样不过门）；CI 宽度比 high/low < 3；任一宽度门失败即判「估不出来」，否则只允许报稳定比值/组合。
+
+3.1 三个场景设计
+  - S1 黄金浓度正对照：单源释放—清除，术后 6h 释放切换；时间点 0/3/6/7/8/10/14/24h，k=0.35、C0=100、r_pre=35、r_post=3.5，σlog=0.15。验证拟合/Wald-CI 机制在充分时间窗下能恢复 k 与释放率。
+  - S2 真实 4 行结构：严格复刻 1 患者、day0/day59 两个采样日（间隔 1416h，约为 k=0.35/h 下 700 个半衰期）、depth=10000/10000/20000/10000、1 行删失 skip、TF=0.16/0.01、1 个浓度通道。行映射对齐 variants.csv（脚本 L271–281）：row0 L858R → S 私有 (gS,gR)=(0.5,0)；row1 day0 C797S 删失 → 不参与似然；row2 day59 C797S → R 私有 (0,0.5)；row3 TP53 R175H → 合成实验中映射为 S 侧标记 (0.5,0)，这是实验设计映射，不是生物学/病理断言。真值 k=0.35、rS=24.5、rR=10.5、fR=0.30、Q=100。先跑全参数 (log k, log rS, log rR)，再跑降维 (logit fR, log Q) 并扫浓度噪声 σlog=0.15/0.30/0.50。
+  - S3 两克隆黄金正对照：术后释放归零的衰减段浓度 0/1/2/4/8/12/24h（σlog=.15）+ 0/2/8/24h 两克隆私有标记（depth=2000，normal_conc=525 使 t0 TF=.16），真值同 S2。验证三参数在有衰减扰动时可分离，证明 S2 失败来自设计而非拟合代码。
+
+3.2 核心结果一：S2 全参数存在精确尺度脊，k/rS/rR 绝对值「估不出来」
+参数（真值） | 中位估计 | 中位相对偏差 | 覆盖率 | 中位 95% CI | 机械判定
+k (0.35) | 1.00015 | +185.8% | 1.000* | [0, +∞]（脊上 Hessian SE 无意义，直接记无界） | 估不出来
+rS (24.5) | 72.45 | +209.5% | 1.000* | [0, +∞] | 估不出来
+rR (10.5) | 31.47 | +207.4% | 1.000* | [0, +∞] | 估不出来
+*覆盖率 1.000 是代码对无界 CI 记 [0,inf] 后「真值总在区间内」的机械结果，不代表估计准确；偏差 +186%–210% 与初值 log[1,50,50] 决定的沿脊漂移才是实质。剖面似然网格（前 30 个 replicate × 25 个 k 网格，S2_profile_ridge.csv）上 ΔNLL 恒为 0：固定 fR/Q 后把 k、rS、rR 同乘任意正数，所有观测预测不变。
+FIM 场景 | 参数维 | 数值秩 | 条件数 | 奇异值 | 零空间方向
+S1 黄金浓度 | 4 | 4 | 9.78 | 26.76；8.497；6.634；2.736 | —（满秩）
+S2 真实 4 行结构 | 3 | 2 | 1.47×10¹⁰ | 11.981；4.068；8.15×10⁻¹⁰ | (0.57735, 0.57735, 0.57735) ≈ (1,1,1)/√3
+S3 两克隆黄金 | 3 | 3 | 9.65 | 83.356；12.912；8.639 | —（满秩）
+可辨识性判定（直接回答任务问题）：在这 1 例 4 条变异/2 采样日结构下，两克隆模型不能把 r_s（rS）、k 与 rR 的绝对值分开——判「估不出来」。数学结构是所有计数只依赖克隆比例 f_R=rR/(rS+rR)，浓度只依赖组合 Q=(rS+rR)/k；(k,rS,rR) 同乘尺度不改变任何预测，FIM 零奇异值与恒平剖面从一阶信息和全局剖面两侧给出证据。这不是优化器失败：S1/S3 正对照在同一套拟合代码下满秩且恢复真值。
+
+3.3 核心结果二：降维后「只能估比值」，组合 Q 依赖浓度噪声
+S2 降维参数 (logit fR, log Q) 的 n=200 结果（计数通道独立于浓度噪声，故三档 σ 下 fR 与比值数值完全相同）：
+量（真值） | σlog 浓度 | 中位估计 | 相对偏差 | 覆盖率 | 中位 CI 宽度比 | 机械判定
+fR (0.30) | 0.15/0.30/0.50 | 0.2968 | −0.24% | 0.955 | 1.388 | 边缘：偏差/宽度过，覆盖 0.955>0.95 上界
+rR/rS (0.4286) | 0.15/0.30/0.50 | 0.4221 | +0.10% | 0.955 | 1.594 | 边缘：同上（覆盖门上界）
+Q=(rS+rR)/k (100) | 0.15 | 98.58 | +0.23% | 0.945 | 1.800 | 能估（全门通过）
+Q (100) | 0.30 | 98.05 | +5.15% | 0.950 | 3.241 | 估不出来（宽度门 ≥3）
+Q (100) | 0.50 | 98.05 | +14.52% | 0.935 | 7.099 | 估不出来（宽度门失败，偏差亦接近门限）
+覆盖率解释（不事后改 gate）：n=200 时覆盖率估计的 Monte Carlo 标准误在 p=.95 附近约 √(.95·.05/200)≈0.015，0.955/0.960 与上界 0.95 的差（0.005–0.010）在模拟噪声范围内；但预注册机械 gate 是双侧闭区间 [0.85, 0.95]，脚本如实输出 coverage_gate_pass=False 与「边缘」标签，本报告不为让结果好看而改种子、改区间或重跑。完整 17 行见 scenario_summary.csv，逐 replicate 见 S2_real4_reduced2.csv。
+
+3.4 正对照：S1 与 S3 证明充分设计下机制成立
+场景 | 参数（真值） | 中位估计 | 相对偏差 | 覆盖率 | CI 宽度比 | 机械判定
+S1 | k (0.35) | 0.3634 | +3.35% | 0.940 | 1.795 | 能估
+S1 | r_pre (35) | 37.25 | +6.62% | 0.945 | 2.556 | 能估
+S1 | C0 (100) | 102.89 | +3.20% | 0.960 | 1.776 | 边缘（覆盖 0.960 超上界，余过门）
+S1 | r_post (3.5) | 3.638 | +5.16% | 0.955 | 2.789 | 边缘（覆盖 0.955 超上界，宽度接近 3 门）
+S3 | k (0.35) | 0.3495 | −0.15% | 0.930 | 1.074 | 能估（全门）
+S3 | rS (24.5) | 24.297 | −0.004% | 0.950 | 1.353 | 能估（全门）
+S3 | rR (10.5) | 10.426 | −0.62% | 0.950 | 1.575 | 能估（全门）
+S3 的 FIM 满秩 3/3（cond 9.65）与 D5 Stan 独立实现的恢复结果互相印证：术后衰减段提供 k 的曲率，浓度振幅 + 克隆私有标记比例分离 rS/rR。这正面回答了「是不是拟合/采样代码不行」——同一科学问题在充分时间窗与扰动下可估；M1 真实设计缺的是扰动通道、时间密度与绝对浓度标定。
+
+3.5 真实 4 行数据的单次演示（NOT_VERIFIED，不作患者估计）
+脚本对 variants.csv + demo stan_data.json 另跑一次真实数据降维拟合，结果在 real_data_fit.json：
+  - 恒定克隆比例模型与两条 day0 记录极端不相容：day59 C797S（30/20000，TF=.01，R 等位剂量 .5）在恒定 fR 下隐含 f_R≈0.30；则 day0 C797S 在 depth=10000、TF=.16 下期望 alt≈240 条，实际仅 2 条（且该行在原模型中按删失 skip），P(Binomial(10000, p≈0.024) ≤ 2) ≈ 9.6×10⁻¹⁰²。同 fR 下 day0 L858R 期望 VAF≈0.056，而观测为 0.08（800/10000）。
+  - 这提示克隆组成随时间变化（或观测/映射/TF 口径存在系统问题），但只有两个采样日，无法辨识驱动变化的 r/d/k 参数；它是模型条件拟合诊断（登记册 NV-45），不是生物学因果结论。
+  - 恒定 fR+Q 降维 MLE（把 4 行用于计数、day59 abs_copies=12 作为唯一浓度观测并假设 σlog=0.5）：fR_hat=0.1308（log_se 0.164）、Q_hat≈12.0（log_se≈0.50）、Hessian cond 9.31。单位 NOT_VERIFIED（NV-44）：abs_copies=12 是反应拷贝数还是 copies/mL 在数据字典中无锚点，Q 的物理解释（是否「copies/mL」）不成立，禁止作为患者 k/rS/rR 点估计引用。
+
+------------------------------------------------------------------------------
+4. 这批数据下模型最多能支持什么强度的结论
+  - 可以说（合成/结构证据，machine_checked）：在 M1 这例患者的 4 条变异、2 个采样日（间隔 1416h）、1 个单位未核实绝对浓度点、无术后衰减扰动通道的设计下，两克隆释放—清除模型的 k 与 rS/rR 绝对值结构不可辨识（精确尺度脊 (1,1,1)，FIM 秩 2/3、cond 1.47×10¹⁰，剖面 ΔNLL=0）；该设计能稳定支撑的估计目标是克隆比例 f_R=rR/(rS+rR)（及比值 rR/rS，本批 n=200 合成偏差 <1%，但覆盖门为边缘），以及——仅当浓度通道 σlog≈0.15 且单位可靠时——组合量 Q=(rS+rR)/k。
+  - 可以说（真实数据诊断，executed 级事实 + NOT_VERIFIED 解释）：恒定 fR 的两克隆混合与 day0/day59 的 C797S 计数极端不相容（尾部概率约 9.6×10⁻¹⁰²，模型条件概率，不是患者级统计推断），记录提示组成随时间变化；但两点设计不能估计变化动力学。
+  - 可以说（工程与方法学）：M1 pandas3 兼容问题已在固定环境修复并有确定性回归守护；原 Stan 模型在本设计下采样无效且病因可定位到行；缩减模型在充分合成设计下可有效采样——这些是可复跑的工程/方法学事实。
+  - 不能说：不能给出该患者（或任何患者）的 k≈0.35/h、rS、rR、半衰期、死亡率/适应度代价的真实点估计或患者级 CI（NV-25/NV-22 维持）；不能说原 Stan 模型已被「修好」或已收敛；不能把 v2/S1/S3 的合成恢复说成外部验证或临床敏感性/特异性；不能确认 abs_copies=12 的单位；不能支持仅凭 VAF 换药等临床用途（NV-40/41 维持）。要让 k/rS/rR 可估，设计上需要术后多点衰减扰动采样（小时级、覆盖数个半衰期）、克隆私有标记的多点计数、以及经标定的绝对浓度通道——S3/D5 给出了该充分设计的合成样例，但真实临床可行性与伦理另需审批，本仓不伪造。
+
+------------------------------------------------------------------------------
+5. 三张清单：已验证 · 可复现 · 未验证
+
+5.1 已验证（2026-12-17 本次命令级事实；括号为证据等级）
+# | 事实 | 锚点 | 等级
+V1 | M1 原件 pristine：A1 原套件 1 failed/5 passed（StringDtype TypeError @ step678.py:48）；A2 新回归在原版确定性 1 failed | 01 · 02 | machine_checked
+V2 | 应用 0001 补丁 rc=0；C1 原套件 6 passed（4.30s）；C2 全套件 7 passed（4.25s），脚本 ALL_CHECKS_PASS；补丁后文件 sha256 留痕 | 05_summary.txt；提交 37a38e2 | machine_checked（限固定环境）
+V3 | D1 原件 stanc rc=1（var 保留字，L38）；D2 0002 改名后 CmdStan 2.40.0 编译 rc=0、二进制 2,748,224 B | D1 log · D2 log | machine_checked
+V4 | D3 最小退化：115/150 发散、Rhat max 2.05459、27 参数 >1.01、ESS_bulk min 1.41、sig_dR max 3.28×10²²；D4 自身方程干净模拟：491/500 发散、Rhat 3.61045、25 参数 >1.01、ESS_bulk 2.34、sig_dR/sig_db max≈1.7×10³⁰⁸ | D3 JSON · D4 JSON | machine_checked（诊断计算）；「模型不可辨识」为该实验+结构分析下的判定
+V5 | D5 v2 黄金合成：0/4000 发散、Rhat max 1.00323、ESS_bulk 1764.46/tail 1959.4、treedepth≤4；k/rS/rR 中位偏差 −0.20%/−1.45%/−6.55%，95% CrI 全覆盖，宽度比 1.073/1.353/1.587 | D5_v2_recovery.csv | machine_checked（合成，非外部验证）
+V6 | 聚合 verdict 的 or 1 零值 bug 定位并最小修复（阈值未动）；同种子整链重跑 D1–D5 指标逐位一致，verdict 机械产出 false/true | 脚本 L384–413；report JSON | machine_checked
+V7 | S2 全参数 FIM 秩 2/3、cond 1.47×10¹⁰、零奇异值 8.15×10⁻¹⁰、零空间 ≈(1,1,1)/√3；剖面 ΔNLL 恒 0；n=200 偏差 +186%–210%、无界 CI | fim_svd.csv · profile | machine_checked（合成结构结论）
+V8 | 降维 fR/ratio 偏差 −0.24%/+0.10%、覆盖 0.955、宽 1.388/1.594（覆盖门机械判边缘）；Q 在 σ=.15 全门通过（bias +0.23%、覆盖 .945、宽 1.800），σ=.30/.50 宽度比 3.241/7.099 失败；S3 三参数全门通过（偏差 |≤0.62%|、覆盖 .93–.95、宽 ≤1.575）；S1 k/r_pre 通过，C0/r_post 覆盖门边缘 | scenario_summary.csv | machine_checked（n=200 合成；MC 误差已在 §3.3 注明）
+V9 | 真实数据单次恒定 fR 不相容检验：隐含 fR=.30、day0 C797S 期望 240 alt vs 实际 ≤2，P≈9.60×10⁻¹⁰²；降维 MLE fR=.1308（se .164）、Q≈12.0（假设 σ=.5），Hessian cond 9.31 | real_data_fit.json | 计数概率为 machine_checked；参数解释 NOT_VERIFIED（单样本、单位无锚点）
+V10 | 父仓 evidence-schema 全程零改动；本阶段提交精确 add、无令牌入仓；推送与远端回读见 §6 与台账 R08 | reproduction_log.csv | executed（留痕事实）
+
+5.2 可复现（命令、种子、版本、输入哈希）
+cd /workspace/ctdna-modeling # 任务 1：M1 补丁 + 原 6 测试 + 确定性回归（临时副本，不动 data/raw） bash repro/m1_prototype/scripts/apply_and_test.sh # 预期末行 ALL_CHECKS_PASS；日志覆盖写入 repro/m1_prototype/logs/ # 任务 2：Stan D1–D5（首次需工具链；沙箱重置后重装） python3 -m cmdstanpy.install_cmdstan --version 2.40.0 --cores 4 # 需 g++/make 与代理 python3 repro/stan_diagnosis/scripts/run_stan_diagnosis.py \ 2>&1 | tee repro/stan_diagnosis/logs/run_stan_diagnosis.log # 预期 DRIVER_RC=0；VERDICT: original=false, diagnostic_v2=true # 注：脚本自身 FileHandler 另写 results/phase3/stan/cmdstanpy_console.log # 任务 3：可辨识性 n=200 合成实验（约 1 分钟，纯 numpy/scipy/pandas） python3 methods/phase3/identifiability_experiment.py --n-rep 200 \ --seed 20261217 --outdir results/phase3/identifiability # 逐 replicate CSV + scenario_summary.csv + fim_svd.csv + real_data_fit.json + manifest
+  - 固定种子：Stan D3 seed=12345、D4/D5 seed=20261217（D5 合成数据生成 seed=77123）；可辨识性总种子 20261217（各场景 default_rng(SEED+偏移)，以脚本为准）。
+  - 输入哈希：M1 variants.csv 3717f154f73ab7d7cd4fdf6d3f6221524bf941344116307a92e36e9690e5acd2；demo stan_data.json 07425152e8e61218e5f469059220ad310fc8153ec321892af2e32a7f2a139107；原 Stan 模型 ee86d284c46987e72fdf12c79824b4293adab8e9d7756aa21151cf97ef97210f。
+  - 环境版本：Python 3.13.5 / pandas 3.0.5 / numpy 2.5.3 / scipy 1.18.0 / pytest 9.1.1 / cmdstanpy 1.3.0 / CmdStan 2.40.0 / g++ 14.2.0。跨版本（pandas 2.x、其他 CmdStan）未实测。
+  - 所有随机产物均标注 synthetic；真实数据拟合单独存 real_data_fit.json 且带 status=NOT_VERIFIED_single_real_dataset，不与合成汇总混合。
+
+5.3 未验证（本阶段没有也不能声称的事项）
+事项 | 状态与原因 | 对应编号
+真实患者的 k/rS/rR/r_post/半衰期/适应度代价点估计与 CI | 4 行两点结构绝对值不可辨识；真实数据降维 MLE 仅单次演示且浓度单位无锚点 | NV-22、NV-25 维持；本报告 §3
+原 two_clone_ctdna.stan 的科学有效性与退化 draws 均值 | D3/D4 采样无效；结构缺陷未在原模型上修改（修改数学结构需预注册修订） | NV-32 细化
+v2 诊断模型对真实数据/临床的适用性 | 仅在充分黄金设计合成数据上验证；刻意不含分层/删失/死亡率加权 | 新边界
+abs_copies=12 单位（反应拷贝数 vs copies/mL） | 数据字典无锚点；Q≈12 的物理单位解释不成立；真实数据恒定 fR 不相容诊断（P≈9.6×10⁻¹⁰²）亦非患者级推断 | NV-44、NV-45
+术后 0/2/4/8h 黄金窗的临床最优性、k≈0.35/h 文献值在本患者的适用性 | S1/S3 仅为支持该设计信息量的合成证据；非临床/外部验证 | NV-25、NV-26
+M1 端到端 6 类输出、Parquet 链路、pandas 2.x 等跨版本兼容 | 本阶段只复跑 tests/test_pipeline.py 的 6 个测试与新增回归；未跑完整 pipeline 产物核对与多版本矩阵 | NV-30（限定升级）、NV-31
+EGA 99 提及/4539 vs 4543 冲突的本仓重扫 | 第三阶段未重跑 EGA 审计脚本（旧脚本随沙箱丢失）；结论仍为第二阶段报告转录 | NV-04、登记册 §2.6
+临床敏感性/特异性、效用、阈值、伦理批件/IRB/DUA、受控数据访问 | 无前瞻设计、无终点、无审批；未申请/下载受控数据；不伪造 | NV-40/41/42
+任何 external/upstream 仓的运行时正确性、许可法律意见、再分发权 | 18 仓仅浅克隆与文本许可粗分类；external/ 不入库不进备份 | E03、NV-42
+
+------------------------------------------------------------------------------
+6. 提交、推送与远端回读
+本阶段工作在 /workspace/ctdna-modeling（main 分支）分提交入库：任务 1 为 37a38e2（已先于本报告提交）；Stan 诊断、可辨识性实验、报告与台账分别精确 git add 对应路径（不含 Stan 二进制 two_clone_diagnostic_v2、*.hpp、__pycache__，.gitignore 已补规则）。推送使用一次性 per-command credential helper 从环境变量读取 GH_TOKEN，remote URL 保持不含令牌的干净 HTTPS；令牌不写入 URL、.git/config、日志、台账或 commit message。推送后的 git ls-remote 与 GitHub commit API 回读 SHA、recursive tree 文件核对结果由台账 R08 与 README §7 追加段携带；最终 main SHA 以远端回读为准。
+ctDNA 建模仓 · 第三阶段报告 · 2026-12-17（实验执行 UTC 2026-12-16 晚）｜所有合成数字来自固定种子真实运行并逐 replicate 落盘；说不清的结论一律 NOT_VERIFIED，不以「初步显示/有望」表述。配套：去标签纯文本版 · README · NOT_VERIFIED 登记册 · R 台账 · E 台账
