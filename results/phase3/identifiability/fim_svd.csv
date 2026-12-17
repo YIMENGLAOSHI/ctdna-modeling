@@ -1,0 +1,4 @@
+scenario,n_parameters,rank,condition,singular_values,null_vector_log_params,note
+S1_golden_concentration,4,4,9.7804965100006,26.76;8.49688;6.6342;2.73605,,充分时间窗+扰动切换，满秩
+S2_real4_full3,3,2,14700855512.678642,11.9813;4.06816;8.15007e-10,0.577350;0.577350;0.577350,"零奇异值对应尺度脊方向≈(1,1,1): 同乘 k,rS,rR 不改变任何预测"
+S3_golden_two_clone,3,3,9.64937019998548,83.3564;12.9121;8.63854,,衰减段提供 k 曲率，浓度振幅+标记比例分离 rS/rR

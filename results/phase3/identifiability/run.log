@@ -1,0 +1,34 @@
+[identifiability] seed=20261217 n_rep=200 out=/workspace/ctdna-modeling/results/phase3/identifiability
+[identifiability] S1 done
+[identifiability] S2 done
+[identifiability] S3 done
+
+===== scenario_summary =====
+               scenario         parameter      truth  n_rep  n_finite_est  mean_estimate  median_estimate  rel_bias  median_abs_rel_error  coverage_95  median_ci_low  median_ci_high  median_ci_width_ratio  bias_gate_pass  coverage_gate_pass  width_gate_pass                           verdict
+S1_golden_concentration           k_per_h   0.350000    200           200       0.361717         0.363427  0.033476              0.106196        0.940       0.273127        0.481217               1.794689            True                True             True                                能估
+S1_golden_concentration                C0 100.000000    200           200     103.201843       102.886191  0.032018              0.105234        0.960      77.109194      137.280281               1.775556            True               False             True                      边缘(偏差/覆盖门失败)
+S1_golden_concentration             r_pre  35.000000    200           200      37.315944        37.251249  0.066170              0.174071        0.945      23.508972       59.998469               2.556248            True                True             True                                能估
+S1_golden_concentration            r_post   3.500000    200           200       3.680773         3.637934  0.051650              0.184029        0.955       2.145260        6.085661               2.789407            True               False             True                      边缘(偏差/覆盖门失败)
+         S2_real4_full3           k_per_h   0.350000    200           200       1.000160         1.000148  1.857599              1.857566        1.000       0.000000             inf                    inf           False               False            False 估不出来(精确尺度脊: k/rS/rR 绝对值不可识别，剖面无界)
+         S2_real4_full3                rS  24.500000    200           200      75.834596        72.451341  2.095290              1.957198        1.000       0.000000             inf                    inf           False               False            False 估不出来(精确尺度脊: k/rS/rR 绝对值不可识别，剖面无界)
+         S2_real4_full3                rR  10.500000    200           200      32.278115        31.466622  2.074106              1.996821        1.000       0.000000             inf                    inf           False               False            False 估不出来(精确尺度脊: k/rS/rR 绝对值不可识别，剖面无界)
+    S2_reduced2_sig0.15 fR_clone_fraction   0.300000    200           200       0.299268         0.296814 -0.002440              0.058431        0.955       0.250804        0.348345               1.387817            True               False             True                      边缘(偏差/覆盖门失败)
+    S2_reduced2_sig0.15  Q_release_over_k 100.000000    200           200     100.227657        98.582791  0.002277              0.105242        0.945      73.471437      132.276802               1.800384            True                True             True                                能估
+    S2_reduced2_sig0.15  ratio_rR_over_rS   0.428571    200           200       0.429016         0.422099  0.001037              0.084789        0.955       0.334764        0.534555               1.594319            True               False             True                      边缘(偏差/覆盖门失败)
+    S2_reduced2_sig0.30 fR_clone_fraction   0.300000    200           200       0.299268         0.296814 -0.002440              0.058431        0.955       0.250804        0.348345               1.387817            True               False             True                      边缘(偏差/覆盖门失败)
+    S2_reduced2_sig0.30  Q_release_over_k 100.000000    200           200     105.146951        98.046947  0.051470              0.178998        0.950      54.458907      176.522159               3.241383            True                True            False                     估不出来(CI宽度门失败)
+    S2_reduced2_sig0.30  ratio_rR_over_rS   0.428571    200           200       0.429016         0.422099  0.001037              0.084789        0.955       0.334764        0.534555               1.594319            True               False             True                      边缘(偏差/覆盖门失败)
+    S2_reduced2_sig0.50 fR_clone_fraction   0.300000    200           200       0.299268         0.296814 -0.002440              0.058431        0.955       0.250804        0.348345               1.387817            True               False             True                      边缘(偏差/覆盖门失败)
+    S2_reduced2_sig0.50  Q_release_over_k 100.000000    200           200     114.516640        98.047720  0.145166              0.377458        0.935      36.798398      261.243861               7.099327            True                True            False                     估不出来(CI宽度门失败)
+    S2_reduced2_sig0.50  ratio_rR_over_rS   0.428571    200           200       0.429016         0.422099  0.001037              0.084789        0.955       0.334764        0.534555               1.594319            True               False             True                      边缘(偏差/覆盖门失败)
+    S3_golden_two_clone           k_per_h   0.350000    200           200       0.349488         0.349545 -0.001462              0.013469        0.930       0.337284        0.362266               1.074178            True                True             True                                能估
+    S3_golden_two_clone                rS  24.500000    200           200      24.498992        24.297027 -0.000041              0.056444        0.950      20.886485       28.190987               1.352613            True                True             True                                能估
+    S3_golden_two_clone                rR  10.500000    200           200      10.435145        10.426323 -0.006177              0.076807        0.950       8.299856       13.074169               1.574780            True                True             True                                能估
+
+===== fim_svd =====
+               scenario  rank    condition              singular_values
+S1_golden_concentration     4 9.780497e+00 26.76;8.49688;6.6342;2.73605
+         S2_real4_full3     2 1.470086e+10  11.9813;4.06816;8.15007e-10
+    S3_golden_two_clone     3 9.649370e+00      83.3564;12.9121;8.63854
+
+[identifiability] outputs in /workspace/ctdna-modeling/results/phase3/identifiability

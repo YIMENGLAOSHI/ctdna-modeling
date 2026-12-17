@@ -1,0 +1,97 @@
+{
+  "synthetic_experiment": true,
+  "seed": 20261217,
+  "n_rep": 200,
+  "generated_utc": "2026-12-16T23:48:43.596433+00:00",
+  "command": "methods/phase3/identifiability_experiment.py --n-rep 200",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.5-x86_64-with-glibc2.41",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "inputs": {
+    "variants_csv": "/workspace/ctdna-modeling/data/raw/attachments/M1/ctdna_cancer_project/data/raw/variants.csv",
+    "variants_csv_sha256": "3717f154f73ab7d7cd4fdf6d3f6221524bf941344116307a92e36e9690e5acd2",
+    "demo_stan_json": "/workspace/ctdna-modeling/data/raw/attachments/M1/ctdna_cancer_project/results/demo/stan_data.json",
+    "demo_stan_json_sha256": "07425152e8e61218e5f469059220ad310fc8153ec321892af2e32a7f2a139107"
+  },
+  "gates": {
+    "rel_bias_abs_max": 0.2,
+    "coverage_range": [
+      0.85,
+      0.95
+    ],
+    "ci_width_ratio_max": 3.0
+  },
+  "truths": {
+    "k_per_h": 0.35,
+    "S1": {
+      "C0": 100.0,
+      "r_pre": 35.0,
+      "r_post": 3.5,
+      "switch_h": 6.0,
+      "sigma_log": 0.15,
+      "times_h": [
+        0,
+        3,
+        6,
+        7,
+        8,
+        10,
+        14,
+        24
+      ]
+    },
+    "S2": {
+      "rS": 24.5,
+      "rR": 10.5,
+      "fR": 0.3,
+      "Q": 100.0,
+      "days": [
+        0,
+        59
+      ],
+      "hours_between_samples": 1416,
+      "depths": [
+        10000,
+        10000,
+        20000,
+        10000
+      ],
+      "tf": {
+        "day0": 0.16,
+        "day59": 0.01
+      },
+      "sigma_log_conc": 0.3
+    },
+    "S3": {
+      "rS": 24.5,
+      "rR": 10.5,
+      "concentration_times_h": [
+        0.0,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        12.0,
+        24.0
+      ],
+      "marker_times_h": [
+        0.0,
+        2.0,
+        8.0,
+        24.0
+      ],
+      "depth_per_marker": 2000,
+      "normal_concentration_assumed": 525.0,
+      "sigma_log_conc": 0.15
+    }
+  },
+  "outputs": [
+    "scenario_summary.csv",
+    "fim_svd.csv",
+    "real_data_fit.json",
+    "replicates/"
+  ]
+}
