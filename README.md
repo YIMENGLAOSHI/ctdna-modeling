@@ -173,6 +173,27 @@ remote URL、`.git/config` 之外的凭据、任何文件、日志或 commit mes
 仓库 URL：<https://github.com/yimeng2026/ctdna-modeling>。不换仓名、不用其他仓顶替；
 对话中出现过的明文令牌字符串按用户要求从未使用。
 
+**第三阶段推送与回读（2026-12-17 08:03–08:06 +0800）**：第三阶段四个提交
+`37a38e2`（M1 复现，先于报告提交）、`e4be391`（Stan D1–D5 诊断）、
+`1e8c5ad`（可辨识性 n=200 实验）、`f415000`（第三阶段报告/README/NV/台账）
+精确暂存后 `git push origin main` 成功，区间 `3fd68a7..f415000`（PUSH_RC=0，
+推送前 `git status --porcelain` 为 0）。推送后 `git ls-remote origin refs/heads/main`
+与 `gh api repos/yimeng2026/ctdna-modeling/branches/main` 均回读
+`f415000a72724c9da9772eace2e3d814c50aa522`，与本地 `git rev-parse HEAD`、
+commit API（committer date `2026-12-17T00:03:43Z`，首行标题一致）三方一致；
+recursive tree `truncated=false`、**100 个条目、blob 字节合计 1,164,965**，
+`repro/m1_prototype/`（9 文件）、`repro/stan_diagnosis/`（5 源/日志 + 14 结果）、
+`methods/phase3/`、`results/phase3/{stan,identifiability}` 全部条目在列，
+Stan 二进制、`*.hpp`、`__pycache__` 确认未入库；MCP `get_file_contents`（ref=该 SHA）
+抽查第三阶段 HTML 报告可正常下载（远端 blob SHA
+`c08243b18e48ec3e62be7643d76d7adb2512e8a3`，47.7 KB 内容完整）。凭据仍只用一次性
+per-command credential helper 从环境变量 `GH_TOKEN` 读取，remote URL 保持无令牌干净
+HTTPS，令牌未写入 URL/`.git/config`/文件/日志/commit message。本次推送与回读的命令、
+计数与哈希记入台账 R08；**R08 与本段所在的审计提交在随后第二次推送产生新的 main SHA，
+最终远端 main SHA 以 `git ls-remote origin refs/heads/main` 实时回读为准**（即本段之后
+最新审计提交，答复父 Agent 时给出该最终 SHA 与回读输出）。GitHub 仓库 `size` 字段可能
+因异步计费长期显示 0/滞后，远端体积以 recursive tree 的 blob size 合计为准。
+
 ## 8. 临床与声明边界
 
 本仓为方法学与测量学研究材料，不构成临床建议，不支持仅凭 VAF 换药的自动处方；
