@@ -18,6 +18,16 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 > 干净模拟仍 491/500 发散），缩减模型 v2 仅在合成黄金设计有效；真实 4 行/2 采样日结构下
 > `k` 与 `rS/rR` 绝对值估不出来，仅克隆比值（和可靠浓度通道下的组合 Q）可估。
 
+> **第四阶段更新（2026-12-17 compact 180 完整重跑）**：按审阅修正重建 SBC driver、
+> 两个联合 Stan 模型、自检（109 项）、报告生成器与网格包装器，**代码先提交推送
+> （`ccb63bb`）后开跑**；6 批×30 replicate=180 次采样调用全部完成（158 ok / 22 个
+> Stan 默认初始化 error，原样保留未补跑）。六格诊断门**全部失败**，三态判定均为
+> `not_interpretable_sampling_failure`：不能报告「SBC 通过/模型已校准」，表面覆盖率
+> （多在 0.83–1.00）因低 ESS/高 Rhat 与强后验相关脊而不可解释。详见
+> [第四阶段 HTML 报告](docs/reports/ctDNA_第四阶段报告_2026-12-17.html)
+> （[去标签 TXT](docs/reports/ctDNA_第四阶段报告_2026-12-17.txt)）与本文 §9；
+> 等级上限 `machine_checked`，边界见 NV-46–NV-53。
+
 ## 1. 当前状态（2026-12-17 重建日）
 
 | 板块 | 状态 | 可声称等级 | 锚点 |
@@ -31,6 +41,7 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 | M1 pandas3 兼容复现 | **第三阶段已重跑**：pristine 5 passed/1 failed → 0001 补丁后原 6 测试 6/6 → 加新回归 7/7；回归在原版确定性 TypeError 失败；提交 `37a38e2` | `machine_checked`（限 Python 3.13.5/pandas 3.0.5/numpy 2.5.3/pytest 9.1.1；跨版本未测） | `repro/m1_prototype/logs/05_summary.txt` |
 | Stan 两克隆模型诊断 | **第三阶段已实跑 D1–D5**：原件保留字 rc=1（0002 可修，编译 rc=0）；D3 115/150、D4 491/500 发散，Rhat 2.05/3.61、ESS_bulk 低至 1.41/2.34、4 个无先验尺度参数爆炸至 1e308；判原模型在本设计下采样无效/不可辨识。诊断 v2 仅在合成黄金设计 0 发散、Rhat 1.003、ESS≥1764、真值全覆盖 | 诊断事实 `machine_checked`；D5 为**合成**恢复，非原模型/真实数据验证，非外部验证 | `results/phase3/stan/stan_diagnosis_report.json`；`repro/stan_diagnosis/` |
 | 4 行结构可辨识性实验 | **第三阶段 n=200 已跑完**（seed 20261217）：S2 全参数 FIM 秩 2/3、零空间 ≈(1,1,1) 尺度脊，k/rS/rR 绝对值估不出来；仅 fR/rR:rS 可估（偏差<1%，覆盖 0.955 被双侧 gate 机械判边缘）；Q 在 σlog=.15 可估、.30/.50 宽度门失败；S1/S3 正对照能估；真实数据单次拟合 NOT_VERIFIED（P≈9.6e-102 不相容诊断） | 合成实验 `machine_checked`；真实患者参数与 `abs_copies` 单位 `NOT_VERIFIED` | `results/phase3/identifiability/scenario_summary.csv`；`methods/phase3/identifiability_experiment.py` |
+| 第四阶段 compact SBC 完整重跑 | **180/180 分片完成（158 ok / 22 error 保留）**；六格诊断门全失败、三态全 `not_interpretable_sampling_failure`（坏诊断 rep 比例 .643–1.0；max Rhat 至 2.234；min ESS 至 2.55；37 target 与 10 相变事件全 sampling_failure）；覆盖率/收缩率/相关仅作描述；22 个默认初始化失败未补跑；本地/共享 180 分片 SHA 全一致 | 执行+聚合 `machine_checked`；SBC 通过/校准结论 `NOT_VERIFIED`；非外部验证（NV-46–53） | `results/phase4/sbc_compact/run_manifest.json`、`grid_verdict.csv`；§9；R09/E09 |
 | EGA 99 提及审计 | 旧脚本/台账随沙箱丢失，第三阶段未重扫；冲突明细仍为第二阶段报告转录 | NOT_VERIFIED（不得用报告转述冒充本次复跑） | `docs/reports/ctDNA_第二阶段报告_2026-12-17.html` |
 | 任何参数估计 / 临床性能 / 伦理批准 | 无数据、无 IRB/DUA；不伪造 | NOT_VERIFIED | `docs/NOT_VERIFIED_REGISTER.md` |
 
@@ -62,7 +73,12 @@ methods/
   clone_upstreams.sh               # 18 仓浅克隆（产物 external/，gitignored）
   build_upstream_manifest.py       # commit/license 清单
   build_public_control_tables.py   # SEQC2 ESM4/6 -> 6 张派生表（离线确定性）
+  run_sbc_validation.py            # 第四阶段：compact SBC 驱动（6 批/断点续跑/严格校验/共享同步）
   phase3/identifiability_experiment.py  # 第三阶段：S1/S2/S3 可辨识性合成实验 + 真实数据单次演示
+  phase4/                          # 第四阶段：selftest_phase4.py(109 项)、run_compact_grid.sh、build_phase4_report.py
+models/stan/
+  ctdna_joint_kinetics_ratio.stan  # 第四阶段联合比率模型（delta_S=1、跨时间 z_j、逐观测删失、VAF≤.5）
+  ctdna_joint_kinetics_ridge.stan  # 第四阶段 ridge 探针模型（TF×beta 收缩相关）
 repro/
   m1_prototype/                    # 任务1：0001 pandas3 补丁、确定性回归、一键脚本与 5 段实跑日志
   stan_diagnosis/                  # 任务2：0002 改名补丁、v2 诊断模型、D1–D5 驱动与运行日志
@@ -74,11 +90,13 @@ data/
 evidence/
   attachments/                     # 附件与 zip 条目清单
   github/                          # 建仓失败脱敏留痕
-  reproduction_log.csv             # 重建后新台账 R01+（9 列，QUOTE_ALL；第三阶段 R05–R08）
-  evidence_ledger.csv              # 重建后新台账 E01+（6 列；第三阶段 E06–E08）
+  reproduction_log.csv             # 重建后新台账 R01+（9 列，QUOTE_ALL；第三阶段 R05–R08、第四阶段 R09）
+  evidence_ledger.csv              # 重建后新台账 E01+（6 列；第三阶段 E06–E08、第四阶段 E09）
 results/
   phase3/stan/                     # D1–D5 结构化诊断 JSON/CSV + cmdstanpy 控制台日志
   phase3/identifiability/          # 汇总/FIM/真实拟合/manifest + replicates/ 逐 replicate 长表
+  phase4/sbc_compact/              # 180 分片、聚合 CSV、run_manifest/config、shards_manifest、error_console/
+  phase4/selftest/                 # 109 项自检报告
 external/upstream/                 # 18 个浅克隆（gitignored，约 1.3 GB，不进备份 tar）
 ```
 
@@ -110,13 +128,29 @@ python3 repro/stan_diagnosis/scripts/run_stan_diagnosis.py \
 # 6) 第三阶段任务3：可辨识性合成实验（n=200，约 1 分钟，纯 numpy/scipy/pandas）
 python3 methods/phase3/identifiability_experiment.py --n-rep 200 --seed 20261217 \
   --outdir results/phase3/identifiability
+
+# 7) 第四阶段 compact SBC 完整重跑（180 次采样调用；需 CmdStan 2.40.0 + g++/make）
+# 7a) 开跑前自检：109 项静态/数值检查 + 两个 Stan 模型编译
+python3 methods/phase4/selftest_phase4.py
+# 7b) 代码必须先冻结提交；按批次顺序执行（每批 30 rep，断点校验，逐 rep 同步共享盘）
+PHASE4_CODE_COMMIT=ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6 \
+  bash methods/phase4/run_compact_grid.sh 0 1 2 3 4 5
+# 7c) 严格只读校验（种子/代码哈希/配置/路径；期望 valid_existing_shards=180/180, rc=0）
+python3 methods/run_sbc_validation.py --verify-only \
+  --code-commit ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6
+# 7d) 由冻结聚合 CSV 重新生成 HTML/TXT 报告（不重跑采样）
+python3 methods/phase4/build_phase4_report.py
 ```
 
 重建日环境：Python 3.13.5、openpyxl 3.1.5（表格脚本仅需标准库 + openpyxl）。
 第三阶段复跑环境：pandas 3.0.5 / numpy 2.5.3 / scipy 1.18.0 / pytest 9.1.1 /
 cmdstanpy 1.3.0 / CmdStan 2.40.0（stanc3 v2.40.0）/ g++ 14.2.0 / GNU Make 4.4.1。
+第四阶段 compact 网格在同一 Python/CmdStan 环境完成（5 CPU/9 GB 沙箱）；
+采样配置固定 2 chains×(500 warmup+500 sampling)、adapt_delta=.95、max_treedepth=10。
 M1 补丁与 7/7 结果已在本仓重跑（提交 `37a38e2`，日志 `repro/m1_prototype/logs/`）；
 该结论仅在上述固定版本下验证，pandas 2.x 等跨版本矩阵未实测。
+第四阶段 180 分片的复现必须使用开跑前冻结代码 `ccb63bb` 与同一 seed 公式；
+在更新代码上重跑属于**新运行**，不得与本分片集合混算（见 §9 与 NV-51/NV-53）。
 
 ## 5. 公开对照数据的口径边界
 
@@ -204,4 +238,111 @@ NOT_VERIFIED 细化为有锚点的结论：原 `two_clone_ctdna.stan` 在本设�
 经 D3/D4 实测采样无效、结构不可辨识（合成与诊断级 `machine_checked` 证据）；4 行/两点
 真实结构下 k 与 rS/rR 绝对值不可辨识，仅克隆比值（及限定噪声的组合 Q）可由合成实验支持；
 诊断模型 v2 与 S1/S3 正对照的有效性仅限合成黄金设计，**不构成外部验证或患者证据**。
+第四阶段 compact SBC 完整重跑同样只产出 `machine_checked` 的执行/聚合证据，且六格采样
+诊断门全部失败，**不得表述为 SBC 已通过或模型已校准**（详见 §9 与 NV-46–NV-53）。
 未执行的计划与未获取的数据不以「初步显示/有望」等措辞表述。
+
+## 9. 第四阶段：compact 180 SBC 完整重跑（2026-12-17）
+
+> 本节数字全部来自 `results/phase4/sbc_compact/` 冻结产物（manifest/CSV/180 分片）与
+> `docs/reports/ctDNA_第四阶段报告_2026-12-17.{html,txt}`，可用 §4 第 7c/7d 步只读复算。
+> 这是新代码 `ccb63bb` 下的**完整重跑**，不是已丢失旧 480 网格的续跑（NV-51）。
+
+### 9.1 设计冻结与精度取舍
+
+- **网格**：6 批×30 replicate = **180 次 sample 调用**（≤约 200 硬约束）：4 个
+  密度×深度主单元（dense `0/2/4/8h` 与 sparse `0/14/28/42d` × depth 500/3000，
+  ratio 模型）+ 1 个 sparse_d500 ridge 探针 + 1 个 dense_d3000 `prior_strength=1000`
+  敏感性单元（基准 `prior_strength=100`）。每 replicate 2 chains×(500 warmup+500 sampling)，
+  `adapt_delta=.95`、`max_treedepth=10`。
+- **种子（未改）**：`SEED_BASE=20261217 + rep*1_000_000 + batch_idx*1000 + prior_strength`，
+  逐分片写入并由 `--verify-only` 严格校验。
+- **精度取舍**：`n_rep=30` 下覆盖率是二项 replicate 统计，p=.5 时 MC SE≈0.091，
+  Wilson 95% 区间偏宽；因此 SBC 证据**不只看秩直方图**，同时报告收缩率、联合后验相关、
+  Wilson 覆盖率与 Rhat/ESS/发散/treedepth 诊断。
+- **审阅修正落地**：`delta_S=1`（脱落权重吸收进 `A_S0`）；`z_j` 跨时间恒定，每位点累加
+  全部时间点 R/S 对数似然后一次 `log_sum_exp`；删失使用逐观测 `censor_upper` 与
+  `binomial_lcdf`（实际观测 reads 上界，不使用虚构阈值）；VAF 上限 0.5；
+  `prior_strength` 做 100 vs 1000 敏感性；片段组学似然默认关闭。
+- **诊断门（预注册冻结于 driver）**：核心 q0/d_r `Rhat≤1.01`、`ESS_bulk≥200`，
+  单元坏诊断 rep 比例阈值 0.10；覆盖率参考窗 [0.8,1.0]；收缩可估计 ≥.5、无信息 ≤.2；
+  ridge 强脊门 `|r|≥.95` 且强脊 rep 比例 ≥.5。
+
+### 9.2 执行、共享盘底本与 22 个 error 的处置
+
+- 顺序遵守「代码先提交推送，再开跑」：开跑前提交 `ccb63bb`（8 文件 +2835 行，含 driver、
+  两个 stan、selftest、报告生成器、网格包装器），三方 SHA 核对一致后才启动 B0。
+- 每个 replicate 原子写本地 JSON 后立即复制到共享盘
+  `/trae/shared/agv2_f8fee50c07279afdc14ecafa104ee87305107ad9/ctdna-phase4/`
+  （用户指定的 `f8fee…` 路径），每批重建聚合 CSV/清单并同步，随后增量提交推送：
+  B0 `f7b19f5`、B1 `56d8238`、B2 `9528dd8`、B3 `2ed3cf5`、B4 `9d56e77`、B5 `9dd0db0`；
+  报告增强与失败控制台归档 `2b5da96`。
+- 最终 `run_manifest.json`：`completion_complete=true`，
+  `expected=180/json=180/ok=158/error=22/remaining=0`。
+- **22 个 error 全部是 Stan 默认 `(-2,2)` 初始化失败**（`Initialization ... failed after
+  100 attempts`、`Log probability evaluates to log(0)`；逐观测删失在极端初值下
+  `binomial_lcdf=-∞`）：B1 2 个为单链失败（retcode `1,0`/`0,1`），B3 18 个与 B5 2 个为
+  双链 `[1,1]`。44 个失败链 stdout + `INDEX.csv` 归档于
+  `results/phase4/sbc_compact/error_console/`（并同步共享盘）。按硬性要求：**不删分片、
+  不改种子、不挑收敛 rep 补跑、不放宽门限**；冻结代码哈希后任何「修复后重跑」都会被
+  `--verify-only` 判为哈希漂移。本次运行期间**未发生沙箱重置**；旧 480 丢失是历史事故
+  （NV-51）。
+- 收尾只读校验：`--verify-only` rc=0、`valid_existing_shards=180/180`；本地
+  `replicates/` 180 JSON 与共享盘 180 JSON 逐文件 SHA-256 比对
+  `missing_shared=0 / sha_mismatch=0`；共享目录共 238 文件（180 分片 + 13 聚合/清单/配置
+  + `error_console/` 45）。
+
+### 9.3 结果：六格全部采样失败，SBC 结论不可解释
+
+| 批 | 单元 | ok/err | 坏诊断 rep 比例 | 发散 rep（总发散） | td 打满 rep | 核心 Rhat 中位/最大 | ESS_bulk 最小/中位 | 三态判定 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| B0 | dense_d500_ratio | 30/0 | .767 | 0（0） | 0 | 1.008 / 1.836 | 2.95 / 252.8 | not_interpretable_sampling_failure |
+| B1 | dense_d3000_ratio | 28/2 | .643 | 6（195） | 1 | 1.049 / 1.894 | 2.91 / 116.9 | not_interpretable_sampling_failure |
+| B2 | sparse_d500_ratio | 30/0 | .900 | 22（5048） | 12 | 1.006 / 1.060 | 39.70 / 228.2 | not_interpretable_sampling_failure |
+| B3 | sparse_d3000_ratio | 12/18 | 1.000 | 11（2553） | 10 | 1.069 / 1.928 | 2.81 / 31.3 | not_interpretable_sampling_failure |
+| B4 | sparse_d500_ridge_probe | 30/0 | 1.000 | 25（8136） | 17 | 1.009 / 1.847 | 2.94 / 228.6 | not_interpretable_sampling_failure |
+| B5 | dense_d3000_strength1000 | 28/2 | .643 | 4（555） | 1 | 1.017 / **2.234** | 2.55 / 136.6 | not_interpretable_sampling_failure |
+
+- `target_verdict.csv` **37 行全部 `sampling_failure`**；`phase_transition_events.csv`
+  **10 个事件全部 `sampling_failure -> sampling_failure`**（density/depth/prior_strength
+  三类对比均未产生可解释的校准转变）。
+- **覆盖率（仅描述性）**：表面经验覆盖率多在 0.83–1.00，例如 B0 q0/d_r=0.933
+  （Wilson 95% `[0.787,0.982]`）、B5 q0=0.964/d_r=0.929；但这些单元同时有高 Rhat/低 ESS，
+  覆盖率不能作为校准通过证据。
+- **收缩率漂移**：`d_r` 中位收缩 B0=.699、B1=.959、B2=.146、B3=**−.040**、B5=.954；
+  `q0` 为 .656/.953/.810/.714/.962（B4 ridge 探针 q0=.808、d_r=.109）。跨单元不稳定且
+  部分为负，符合采样退化/强相关下的不可解释特征。
+- **联合后验相关（`correlations.csv` 2550 行）**：ratio 单元 `q0×A_R0` 中位 |r|≈
+  .80–.87（最强脊 |r|≥.95 的 rep 比例最高 .333），`d_r×r_R`≈.67–.87；ridge 单元
+  `TF0_R×beta_RS` 中位 signed Pearson=**−.558**、`|r|≥.95` 强脊 rep 比例 0.0
+  （`ridge_median_abs_product_corr=0.5584`，门 .95 未达），但 B4 坏诊断比例为 1.0，
+  不能据此声称分量可独立估计。
+- **结论定性**：这是一次真实执行、机器聚合的**阴性/受限结果**——在冻结采样配置与严格
+  诊断门下，compact 网格未产生可数值验证的 SBC 通过结论；模型校准与参数恢复能力
+  **NOT_VERIFIED**，失败链退化 draws 禁止引用。改进初始化/数值稳定化、增大 `n_rep` 与
+  采样密度属于未来新代码下的新运行（NV-49/NV-53），不得与本次 180 分片混算。
+
+### 9.4 复现与只读校验
+
+```bash
+# 自检（109 项 + 双模型编译）
+python3 methods/phase4/selftest_phase4.py
+# 完整重跑（代码须为 ccb63bb；六批顺序执行）
+PHASE4_CODE_COMMIT=ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6 \
+  bash methods/phase4/run_compact_grid.sh 0 1 2 3 4 5
+# 严格校验与报告再生成（不重跑采样）
+python3 methods/run_sbc_validation.py --verify-only \
+  --code-commit ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6   # rc=0, 180/180
+python3 methods/phase4/build_phase4_report.py
+```
+
+### 9.5 推送链与远端 SHA 回读
+
+提交顺序：`ccb63bb`（开跑前冻结代码）→ `f7b19f5` B0 → `56d8238` B1 → `9528dd8` B2 →
+`2ed3cf5` B3 → `9d56e77` B4 → `9dd0db0` B5+网格完成 → `2b5da96`（报告增强 + HTML/TXT +
+error_console 归档）→ 收尾文档提交（R09/E09、NV-46–53、本节）→ R10/E10 审计提交。
+每次推送后均按本地 `git rev-parse HEAD`、`git ls-remote origin refs/heads/main`、
+`gh api repos/yimeng2026/ctdna-modeling/branches/main` 三方核对；最终 main SHA 以最后一次
+推送后的实时回读为准并在 R10 与父 Agent 汇报中给出（沿用 §7 的审计约定：审计提交自身的
+SHA 由提交后回读确认）。凭据仅经一次性 per-command helper 从环境变量 `GH_TOKEN` 读取，
+未写入 remote URL、文件、日志或 commit message。

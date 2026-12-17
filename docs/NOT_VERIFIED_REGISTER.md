@@ -121,3 +121,52 @@ HTML 报告中，本重建册**不推断、不补写**；完整 43 条表只能�
   该概率是模型条件诊断而非患者级统计推断，原因归类 NOT_VERIFIED。
 - **维持不变**：NV-01–21、NV-23–24、NV-27–29、NV-31、NV-33–43 的旧状态；EGA 编号
   冲突（NV-04）第三阶段未重扫；临床效用/伦理（NV-40/41）与受控数据（NV-42）无变化。
+
+## 5. 第四阶段更新（2026-12-17 compact 180 完整重跑，追加不覆盖旧表）
+
+> 证据锚点：`docs/reports/ctDNA_第四阶段报告_2026-12-17.html`（+ `.txt`）、
+> `results/phase4/sbc_compact/`（`run_manifest.json`、`grid_verdict.csv`、
+> `cell_diagnostics_summary.csv`、`target_verdict.csv`、`correlations.csv`、
+> `phase_transition_events.csv`、`error_console/INDEX.csv`、180 个 replicate JSON）、
+> `methods/run_sbc_validation.py`、`models/stan/ctdna_joint_kinetics_{ratio,ridge}.stan`、
+> 台账 R09/E09。本次是**新代码（开跑前冻结提交 `ccb63bb`）下的完整重跑**，不是旧
+> 480 网格的续跑；六格诊断门全部失败，以下条目在此前提下登记。
+
+- **新增 NV-46（证据等级上限）**：第四阶段 180 次拟合全部使用合成模拟数据（固定种子
+  公式），实际执行、机器聚合与逐片 SHA 校验只支持 `machine_checked`；**不是**对患者、
+  临床终点、公开对照或任何外部数据集的验证，不声称 `numerically_reproduced`（无第二方
+  独立复算）或 `externally_validated`。
+- **新增 NV-47（SBC 标签与秩校准前提）**：设计固定前 4 个 R 侧位点（`j_r_clone_fixed=4`），
+  位点标签不是可交换的随机排列，经典 SBC 的先验预测标签均匀性/秩均匀前提不严格成立；
+  模型含 `d_r≥0` 排序约束，标签交换、排序截断与残余多峰未被完全排除。因此
+  `rank_histograms.csv`/卡方仅作描述性诊断，秩直方图形状不能单独作为校准通过或失败的
+  严格推断；本次按审阅要求同时报告收缩率、联合后验相关、Wilson 覆盖率与采样诊断。
+- **新增 NV-48（单位、时间轴与机制适用域）**：dense 单元时间轴为小时（0/2/4/8h），
+  sparse 单元为天（0/14/28/42d，即 0/336/672/1008h），速率参数的物理单位与真实 ctDNA
+  清除/脱落尺度之间的锚定 NOT_VERIFIED；允许负率差 `d_r` 与非单调轨迹，模型对治疗切换、
+  克隆扫荡、脱落率/清除率时变等域外机制不适用；合成真值的生物学实在性不因此次拟合而提升。
+- **新增 NV-49（压缩网格精度与诊断失败）**：每单元 `n_rep=30`、2 chains×(500 warmup +
+  500 sampling) 是总量 ≤约 200 次拟合硬约束下的压缩取舍：覆盖率为 replicate 级二项统计，
+  p=.5 时 MC 标准误约 0.091，Wilson 区间偏宽；单元级坏诊断 rep 比例门限 0.10，实测
+  0.643–1.000，核心参数最大 Rhat 达 2.234、最小 ESS_bulk 低至 2.55。所有覆盖率、收缩率
+  与相关系数在诊断失败单元中只作描述性诊断，不得解读为 SBC 通过/不通过的确定性结论；
+  加大 `n_rep`、增加链数与采样长度后的结果 NOT_VERIFIED（本次未跑，也不以补跑掩盖）。
+- **新增 NV-50（未启用与未对接模块）**：片段组学（fragmentomics）似然按设计默认关闭，
+  其信息增益、权重与误设影响 NOT_VERIFIED；本阶段未对接 PhysiCell/CompuCell3D 空间/
+  基于智能体模型，也未接入 scverse 生态；这些集成项均无本次运行证据。
+- **新增 NV-51（旧 480 工作区丢失事故与本次重跑性质）**：早前第四阶段 480-replicate
+  网格工作区及未提交的 phase4 改动随沙箱重置丢失（历史事故），其分片/日志不在本仓、
+  共享盘亦无完整底本，无法核验，台账不把旧网格数字当作本次证据。本次 compact 180 是在
+  重建并冻结的新代码 `ccb63bb` 下**从零完整重跑**（`run_kind=new_complete_compact_rerun_not_resume_of_lost_480`），
+  不是旧运行的续跑；本次运行期间未发生沙箱重置，每个 replicate 落盘后立即同步共享盘、
+  每批聚合后增量提交推送。
+- **新增 NV-52（未重建的公开审计组件与连接口径）**：公开对照审计脚本与 context noise
+  prior builder 不在第四阶段重建范围内，其状态沿用第三阶段；数据许可不清的资源仍保持
+  NOT_VERIFIED、不下载不再分发；窗口 GC 含量、重复序列、可映射性（mappability）连接及
+  hg19/hg38 坐标一致性在第四阶段未重新审计。
+- **新增 NV-53（删失初始化失败与数值稳定性）**：22/180 个 error 分片全部为 Stan 默认
+  `(-2,2)` 初始化在逐观测 `binomial_lcdf` 删失似然极端初值下 `log probability evaluates
+  to log(0)`、100 次尝试失败（B1 2 个单链、B3 18 个双链、B5 2 个双链）；这暴露默认初始化
+  分布/初值尺度与删失似然数值稳定性问题。按用户硬性要求，22 个 error 原样保留、未删分片、
+  未改种子、未在冻结代码上修复后补跑（代码哈希漂移会使 `--verify-only` 拒绝旧分片）；
+  先验内初始化、初值缩放或 lcdf 数值稳定化属于**未来新代码下的新运行**，本次不声称已解决。
