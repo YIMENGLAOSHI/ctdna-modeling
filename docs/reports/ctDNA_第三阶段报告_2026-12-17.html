@@ -258,7 +258,7 @@
 <h3>3.5 真实 4 行数据的单次演示（NOT_VERIFIED，不作患者估计）</h3>
 <p>脚本对 <code>variants.csv</code> + demo <code>stan_data.json</code> 另跑一次真实数据降维拟合，结果在 <a href="../../results/phase3/identifiability/real_data_fit.json">real_data_fit.json</a>：</p>
 <ul>
-<li><b>恒定克隆比例模型与两条 day0 记录极端不相容</b>：day59 C797S（30/20000，TF=.01，R 等位剂量 .5）在恒定 fR 下隐含 <code>f_R≈0.30</code>；则 day0 C797S 在 depth=10000、TF=.16 下期望 alt≈<b>240</b> 条，实际仅 2 条（且该行在原模型中按删失 skip），<code>P(Binomial(10000, p≈0.024) ≤ 2) ≈ 9.6×10⁻¹⁰²</code>。同 fR 下 day0 L858R 期望 VAF≈0.056，而观测为 0.08（800/10000）。</li>
+<li><b>恒定克隆比例模型与两条 day0 记录极端不相容</b>：day59 的 R 克隆标记在恒定 fR 下隐含 <code>f_R≈0.30</code>；则 day0 同一标记的期望 alt≈<b>240</b> 条，实际仅 2 条（且该行在原模型中按删失 skip），二项尾部概率 <code>P ≈ 9.6×10⁻¹⁰²</code>。同 fR 下 day0 的 S 标记观测 VAF 也高于期望值。逐观测计数与精确采样日已按 <code>DATA_POLICY.md</code> 移出公开文本，聚合值不变。</li>
 <li>这提示克隆组成随时间变化（或观测/映射/TF 口径存在系统问题），但<b>只有两个采样日，无法辨识驱动变化的 r/d/k 参数</b>；它是模型条件拟合诊断（登记册 NV-45），不是生物学因果结论。</li>
 <li>恒定 fR+Q 降维 MLE（把 4 行用于计数、day59 <code>abs_copies=12</code> 作为唯一浓度观测并假设 σlog=0.5）：<code>fR_hat=0.1308</code>（log_se 0.164）、<code>Q_hat≈12.0</code>（log_se≈0.50）、Hessian cond 9.31。<b>单位 NOT_VERIFIED（NV-44）</b>：<code>abs_copies=12</code> 是反应拷贝数还是 copies/mL 在数据字典中无锚点，Q 的物理解释（是否「copies/mL」）不成立，禁止作为患者 k/rS/rR 点估计引用。</li>
 </ul>

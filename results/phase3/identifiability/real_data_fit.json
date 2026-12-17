@@ -1,74 +1,22 @@
 {
   "synthetic": false,
   "status": "NOT_VERIFIED_single_real_dataset",
-  "rows": [
-    {
-      "row": 0,
-      "variant": "EGFR L858R",
-      "day": 0,
-      "alt": 800,
-      "depth": 10000,
-      "tf": 0.15999999999999998,
-      "gS": 0.5,
-      "gR": 0.0,
-      "used": true
-    },
-    {
-      "row": 1,
-      "variant": "EGFR C797S",
-      "day": 0,
-      "alt": 2,
-      "depth": 10000,
-      "tf": 0.15999999999999998,
-      "gS": 0.0,
-      "gR": 0.5,
-      "used": false,
-      "reason": "is_lcens=1，原 Stan 模型 skip；min_support=3 未达"
-    },
-    {
-      "row": 2,
-      "variant": "EGFR C797S",
-      "day": 59,
-      "alt": 30,
-      "depth": 20000,
-      "tf": 0.010000000000000004,
-      "gS": 0.0,
-      "gR": 0.5,
-      "used": true
-    },
-    {
-      "row": 3,
-      "variant": "TP53 R175H",
-      "day": 59,
-      "alt": 3,
-      "depth": 10000,
-      "tf": 0.010000000000000004,
-      "gS": 0.5,
-      "gR": 0.5,
-      "used": true,
-      "assumption": "TP53 按主干突变处理（合成实验映射，非病理断言）"
-    }
-  ],
-  "tf_from_demo_stan_json": [
-    0.15999999999999998,
-    0.15999999999999998,
-    0.010000000000000004,
-    0.010000000000000004
-  ],
+  "policy": "DATA_POLICY.md：公开仓只保留聚合值，不含逐变异 alt/depth/VAF 与采样日结构（逐行输入在 data/raw/... M1/derived/，gitignored）",
   "consistency_check": {
-    "fR_implied_by_day59_C797S": 0.3,
-    "day0_C797S_expected_alt_under_fR_day59": 240.0,
-    "P_alt_le_2_at_day0_under_day59_fR": 9.597511974130396e-102,
-    "day0_L858R_expected_vaf_under_day59_fR": 0.055999999999999994,
-    "day0_L858R_observed_vaf": 0.08,
-    "interpretation": "恒定克隆比例两克隆混合下，day59 C797S 意味着 f_R≈0.30，则 day0 C797S 期望约 240 条 alt，实际 ≤2（P≈9.6e-102）；day0 L858R 观测 VAF 0.08 也高于该 f_R 下期望 0.0560。4 条记录不支持恒定 f_R，提示克隆组成随时间变化，而 2 个采样日无法辨识驱动变化的 r/d 参数。"
+    "fR_implied": 0.3,
+    "expected_alt_under_constant_fR": 240.0,
+    "observed_alt_upper_bound": 2,
+    "P_observed_or_less_alt": 9.597511974130396e-102,
+    "constant_fR_compatible": false,
+    "s_marker_observed_above_expected": true,
+    "interpretation": "恒定克隆比例两克隆混合下，R 克隆标记在该 f_R 下期望约 240 条 alt，实测 ≤2 条（P≈9.6e-102）；另一克隆标记的观测也高于该 f_R 下的期望值。记录不支持恒定 f_R，提示克隆组成随时间变化，而 2 个采样日无法辨识驱动变化的 r/d 参数。"
   },
   "reduced_fit_constant_fR_and_Q": {
-    "fR_hat": 0.13082051227547278,
-    "fR_log_se": 0.1638657341867954,
-    "Q_hat_interpreted_as_copies_per_mL_IF_unit_valid": 11.99999551603994,
+    "fR_hat": 0.1308205122288469,
+    "fR_log_se": 0.16386580296923928,
+    "Q_hat_interpreted_as_copies_per_mL_IF_unit_valid": 11.999998980654556,
     "Q_log_se": 0.4999999793149085,
-    "hessian_condition": 9.31030002664535,
+    "hessian_condition": 9.310292210675904,
     "hessian_min_eig": 4.000000330961484,
     "concentration_observation": 12.0,
     "concentration_sigma_log_assumed": 0.5,

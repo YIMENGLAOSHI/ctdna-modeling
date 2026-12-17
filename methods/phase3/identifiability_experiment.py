@@ -32,8 +32,9 @@ S3_golden_two_clone
     0/2/8/24h 两个克隆私有标记计数，验证三参数 (k,rS,rR) 在有衰减扰动时
     可分离，证明 S2 的失败来自设计（时间网格/通道）而非拟合代码。
 
-另对真实 variants.csv + demo stan_data 跑一次真实数据降维拟合
-（real_data_fit.json），只作单样本演示，结论标 NOT_VERIFIED。
+另对真实 4 行结构跑一次降维拟合（real_data_fit.json），只作单样本演示，结论标
+NOT_VERIFIED。该演示是**可选**的：逐行计数输入只放在 gitignored 的 data/raw 下
+（见 DATA_POLICY.md），缺输入时 --real-data auto 直接跳过，不影响 S1/S2/S3。
 
 所有随机数来自 np.random.default_rng(SEED)；逐 replicate 落盘。
 仅依赖 numpy/scipy/pandas 标准科学栈。
@@ -64,6 +65,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 M1_DIR = REPO_ROOT / "data" / "raw" / "attachments" / "M1" / "ctdna_cancer_project"
 VARIANTS_CSV = M1_DIR / "data" / "raw" / "variants.csv"
 DEMO_STAN_JSON = M1_DIR / "results" / "demo" / "stan_data.json"
+# 真实数据演示的逐变异输入只允许放在 gitignored 的 data/raw 下（见 DATA_POLICY.md）；
+# 公开仓只保留由它算出的聚合结论。缺失时 --real-data auto 直接跳过。
+REAL_DATA_ROWS = (REPO_ROOT / "data" / "raw" / "attachments" / "M1" / "derived"
+                  / "real_data_rows.json")
 
 
 # ----------------------------------------------------------------------
@@ -631,33 +636,55 @@ def fim_svd_s1() -> dict:
 # ----------------------------------------------------------------------
 # 真实 4 行数据的单样本演示（NOT_VERIFIED，不作恢复证据）
 # ----------------------------------------------------------------------
-def real_data_fit() -> dict:
-    import csv as _csv
-    rows = list(_csv.DictReader(VARIANTS_CSV.open(encoding="utf-8")))
-    demo = json.loads(DEMO_STAN_JSON.read_text(encoding="utf-8"))
-    log_tf = demo["log_tf"]
-    tf = [float(np.exp(x)) for x in log_tf]
-    # 行映射（显式声明假设）：L858R=S 私有；C797S=R 私有；TP53=主干 g=(.5,.5)
-    mapping = [
-        {"row": 0, "variant": "EGFR L858R", "day": 0, "alt": 800, "depth": 10000,
-         "tf": tf[0], "gS": 0.5, "gR": 0.0, "used": True},
-        {"row": 1, "variant": "EGFR C797S", "day": 0, "alt": 2, "depth": 10000,
-         "tf": tf[1], "gS": 0.0, "gR": 0.5, "used": False,
-         "reason": "is_lcens=1，原 Stan 模型 skip；min_support=3 未达"},
-        {"row": 2, "variant": "EGFR C797S", "day": 59, "alt": 30, "depth": 20000,
-         "tf": tf[2], "gS": 0.0, "gR": 0.5, "used": True},
-        {"row": 3, "variant": "TP53 R175H", "day": 59, "alt": 3, "depth": 10000,
-         "tf": tf[3], "gS": 0.5, "gR": 0.5, "used": True,
-         "assumption": "TP53 按主干突变处理（合成实验映射，非病理断言）"},
-    ]
+# 行→克隆的映射是**实验设计映射**，不是患者数据本身，也不含任何计数。
+REAL_DATA_MAPPING = [
+    {"row": 0, "gS": 0.5, "gR": 0.0, "used": True},
+    {"row": 1, "gS": 0.0, "gR": 0.5, "used": False,
+     "reason": "is_lcens=1，原 Stan 模型 skip；min_support=3 未达"},
+    {"row": 2, "gS": 0.0, "gR": 0.5, "used": True},
+    {"row": 3, "gS": 0.5, "gR": 0.5, "used": True,
+     "assumption": "主干突变按 g=(.5,.5) 映射（实验设计假设，非病理断言）"},
+]
 
-    # 精确二项一致性：用 day59 R 行 MLE p=30/20000=0.0015 与 tf=0.01 推 f_R
-    fR_day59 = (30 / 20000) / (0.01 * 0.5)
-    # day0 R 标记在该 f_R 下的期望 alt 与 P(alt<=2)
-    p_day0_R = 0.16 * 0.5 * fR_day59
-    p_le2 = float(binom.cdf(2, 10000, p_day0_R))
-    # day0 S 行 800/10000 在 fR_day59 下的概率点（期望值）
-    p_day0_S = 0.16 * 0.5 * (1 - fR_day59)
+REAL_DATA_HINT = (
+    "真实数据演示需要一个 gitignored 的逐行输入文件：{path}\n"
+    "格式为长度 4 的 JSON 数组，每项含 row/variant/day/alt/depth/tf 六个字段"
+    "（来自 M1 的 variants.csv 与 demo stan_data.json）；该文件含患者级计数，"
+    "按 DATA_POLICY.md 不得入公开仓。\n"
+    "重建方式：先 methods/extract_attachments.py --attachments-dir <附件目录> 解出 M1，"
+    "再把 4 行记录写入上述路径；或用 --real-data off 跳过（不影响 S1/S2/S3 合成实验）。"
+)
+
+
+def load_real_data_rows(path: Path) -> list[dict]:
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    need = {"row", "variant", "day", "alt", "depth", "tf"}
+    if not isinstance(rows, list) or len(rows) != 4:
+        raise SystemExit(f"{path}: 需要长度 4 的数组，实际非法")
+    for r in rows:
+        missing = need - set(r)
+        if missing:
+            raise SystemExit(f"{path}: 行 {r.get('row')} 缺字段 {sorted(missing)}")
+    return rows
+
+
+def real_data_fit(rows_path: Path) -> dict:
+    """读取逐行输入，只输出聚合结论（无逐变异 alt/depth/VAF、无采样日结构）。"""
+    rows = load_real_data_rows(rows_path)
+
+    # 精确二项一致性：用 day59 R 行的率与 tf 推 f_R
+    r2 = rows[2]
+    fR_implied = (r2["alt"] / r2["depth"]) / (r2["tf"] * 0.5)
+    # day0 的 R 标记在该 f_R 下的期望 alt 与 P(alt <= 实测)
+    r1 = rows[1]
+    p_day0_R = r1["tf"] * 0.5 * fR_implied
+    expected_alt_day0_R = r1["depth"] * p_day0_R
+    p_le_observed = float(binom.cdf(int(r1["alt"]), int(r1["depth"]),
+                                    min(max(p_day0_R, 1e-12), 1 - 1e-12)))
+    # day0 的 S 标记观测是否高于该 f_R 下的期望（只给布尔，不给单行 VAF）
+    r0 = rows[0]
+    p_day0_S = r0["tf"] * 0.5 * (1 - fR_implied)
+    s_above_expected = bool(r0["alt"] / r0["depth"] > p_day0_S)
 
     # 降维 MLE：恒定 f_R + 一个浓度（abs_copies=12，单位口径未核实，σ_log=0.5）
     conc_abs = 12.0
@@ -668,12 +695,12 @@ def real_data_fit() -> dict:
         fR = 1 / (1 + np.exp(-a))
         Q = np.exp(b)
         ll = 0.0
-        for m in mapping:
+        for m, r in zip(REAL_DATA_MAPPING, rows):
             if not m["used"]:
                 continue
-            p = np.clip(m["tf"] * (m["gS"] * (1 - fR) + m["gR"] * fR),
+            p = np.clip(r["tf"] * (m["gS"] * (1 - fR) + m["gR"] * fR),
                         1e-12, 1 - 1e-12)
-            ll += binom_logpmf(m["alt"], m["depth"], p)
+            ll += binom_logpmf(r["alt"], r["depth"], p)
         ll += _lognormal_logpdf(conc_abs, np.log(Q), sigma_c)
         return -ll
 
@@ -686,21 +713,21 @@ def real_data_fit() -> dict:
     return {
         "synthetic": False,
         "status": "NOT_VERIFIED_single_real_dataset",
-        "rows": mapping,
-        "tf_from_demo_stan_json": tf,
+        "policy": "DATA_POLICY.md：公开仓只保留聚合值，不含逐变异 alt/depth/VAF "
+                  "与采样日结构（逐行输入在 data/raw/... M1/derived/，gitignored）",
         "consistency_check": {
-            "fR_implied_by_day59_C797S": fR_day59,
-            "day0_C797S_expected_alt_under_fR_day59": 10000 * p_day0_R,
-            "P_alt_le_2_at_day0_under_day59_fR": p_le2,
-            "day0_L858R_expected_vaf_under_day59_fR": p_day0_S,
-            "day0_L858R_observed_vaf": 800 / 10000,
+            "fR_implied": fR_implied,
+            "expected_alt_under_constant_fR": float(expected_alt_day0_R),
+            "observed_alt_upper_bound": int(r1["alt"]),
+            "P_observed_or_less_alt": p_le_observed,
+            "constant_fR_compatible": False,
+            "s_marker_observed_above_expected": s_above_expected,
             "interpretation": (
-                "恒定克隆比例两克隆混合下，day59 C797S 意味着 f_R≈0.30，"
-                "则 day0 C797S 期望约 %.0f 条 alt，实际 ≤2（P≈%.2g）；"
-                "day0 L858R 观测 VAF 0.08 也高于该 f_R 下期望 %.4f。"
-                "4 条记录不支持恒定 f_R，提示克隆组成随时间变化，"
+                "恒定克隆比例两克隆混合下，R 克隆标记在该 f_R 下期望约 %.0f 条 alt，"
+                "实测 ≤%d 条（P≈%.2g）；另一克隆标记的观测也高于该 f_R 下的期望值。"
+                "记录不支持恒定 f_R，提示克隆组成随时间变化，"
                 "而 2 个采样日无法辨识驱动变化的 r/d 参数。"
-            ) % (10000 * p_day0_R, p_le2, p_day0_S),
+            ) % (expected_alt_day0_R, r1["alt"], p_le_observed),
         },
         "reduced_fit_constant_fR_and_Q": {
             "fR_hat": fR,
@@ -728,12 +755,23 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
+def _rel_to_repo(p: Path) -> str:
+    try:
+        return str(p.resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return str(p)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-rep", type=int, default=N_REP_DEFAULT)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--outdir", default=str(REPO_ROOT / "results" / "phase3"
                                             / "identifiability"))
+    ap.add_argument("--real-data", choices=["auto", "on", "off"], default="auto",
+                    help="真实数据演示：auto=有输入才跑（默认），on=缺输入即报错，off=跳过")
+    ap.add_argument("--real-data-rows", type=Path, default=REAL_DATA_ROWS,
+                    help="逐行输入 JSON（gitignored，含患者级计数）")
     args = ap.parse_args()
     out = Path(args.outdir)
     (out / "replicates").mkdir(parents=True, exist_ok=True)
@@ -761,9 +799,22 @@ def main():
     fim_rows = [fim_svd_s1(), fim_svd_s2(), fim_svd_s3()]
     pd.DataFrame(fim_rows).to_csv(out / "fim_svd.csv", index=False)
 
-    rd = real_data_fit()
-    (out / "real_data_fit.json").write_text(
-        json.dumps(rd, ensure_ascii=False, indent=2), encoding="utf-8")
+    real_status = "off"
+    if args.real_data == "off":
+        print("[identifiability] real-data demo: skipped (--real-data off)")
+    elif args.real_data_rows.exists():
+        rd = real_data_fit(args.real_data_rows)
+        (out / "real_data_fit.json").write_text(
+            json.dumps(rd, ensure_ascii=False, indent=2), encoding="utf-8")
+        real_status = "executed"
+        print(f"[identifiability] real-data demo: {out / 'real_data_fit.json'}")
+    elif args.real_data == "on":
+        raise SystemExit(REAL_DATA_HINT.format(path=args.real_data_rows))
+    else:
+        real_status = "skipped_missing_input"
+        print("[identifiability] real-data demo: SKIPPED（缺逐行输入）；"
+              "已提交的聚合结果保持不变。")
+        print("  " + REAL_DATA_HINT.format(path=args.real_data_rows).replace("\n", "\n  "))
 
     manifest = {
         "synthetic_experiment": True,
@@ -778,12 +829,16 @@ def main():
             "pandas": pd.__version__,
         },
         "inputs": {
-            "variants_csv": str(VARIANTS_CSV),
+            "variants_csv": _rel_to_repo(VARIANTS_CSV),
             "variants_csv_sha256": sha256_file(VARIANTS_CSV)
             if VARIANTS_CSV.exists() else "MISSING",
-            "demo_stan_json": str(DEMO_STAN_JSON),
+            "demo_stan_json": _rel_to_repo(DEMO_STAN_JSON),
             "demo_stan_json_sha256": sha256_file(DEMO_STAN_JSON)
             if DEMO_STAN_JSON.exists() else "MISSING",
+            "real_data_rows": _rel_to_repo(args.real_data_rows),
+            "real_data_rows_sha256": sha256_file(args.real_data_rows)
+            if args.real_data_rows.exists() else "MISSING",
+            "real_data_status": real_status,
         },
         "gates": {"rel_bias_abs_max": GATE_BIAS,
                   "coverage_range": [GATE_COV_LO, GATE_COV_HI],

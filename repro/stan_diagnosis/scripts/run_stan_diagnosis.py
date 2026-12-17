@@ -4,8 +4,9 @@
 阶段：
   D1  pristine 原件 stanc 解析      预期 rc!=0（var 为 Stan 保留字）
   D2  0002 改名补丁后 CmdStan 编译  预期 rc=0（仅证明可编译，不证明可采样）
-  D3  复刻退化条件：1 chain / 150+150 / seed=12345 的最小合成数据采样，
-      统计 NaN draws、尺度参数极值与诊断
+  D3  复刻退化条件：1 chain / 150+150 / seed=12345 的最小 2 观测采样，
+      统计 NaN draws、尺度参数极值与诊断。输入为患者级派生计数，按
+      DATA_POLICY.md 不入公开仓；缺失时该阶段记 SKIPPED_NO_INPUT 并跳过。
   D4  用与原模型 Euler 方程同构的已知真值模拟 6 条干净数据，跑原模型
       （改名版）多 chain，验证「即使数据来自模型自身，先验/参数化仍退化」
   D5  诊断性缩减模型 two_clone_diagnostic_v2.stan 在充分黄金设计合成数据上
@@ -16,6 +17,7 @@ results/phase3/stan/。原件 data/raw 只读，绝不就地修改。
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import logging
@@ -38,6 +40,8 @@ PATCH_0002 = REPO / "repro/stan_diagnosis/patches/0002-rename-var.patch"
 V2_STAN = REPO / "repro/stan_diagnosis/models/two_clone_diagnostic_v2.stan"
 OUT = REPO / "results/phase3/stan"
 OUT.mkdir(parents=True, exist_ok=True)
+# D3 输入（患者级计数派生）只放在 gitignored 的 data/raw 下，见 DATA_POLICY.md
+D3_DATA = REPO / "data/raw/attachments/M1/derived/d3_minimal_data.json"
 
 CMDSTAN = Path.home() / ".cmdstan" / "cmdstan-2.40.0"
 STANC = CMDSTAN / "bin" / "stanc"
@@ -159,27 +163,25 @@ def draws_diagnostics(fit, label: str) -> dict:
     }
 
 
-def minimal_data() -> dict:
-    """D3：最小 2 观测合成数据（旧沙箱 2 观测 JSON 已丢失，这是新构造的
-    同结构最小集；采样设置复刻旧记录 150+150/seed12345）。"""
-    return {
-        "N_obs": 2, "N_pat": 1, "N_var": 2, "N_lcens": 0,
-        "pat": [1, 1],
-        "var_idx": [0, 1],
-        "day": [0, 10],
-        "is_lcens": [0, 0],
-        "alt_reads": [800.0, 30.0],
-        "depth": [10000.0, 20000.0],
-        "lod": [1e-4, 1e-4],
-        "logit_vaf_obs": [float(np.log(0.08 / 0.92)),
-                          float(np.log(0.0015 / 0.9985))],
-        "log_tf": [float(np.log(0.16)), float(np.log(0.01))],
-        "tf_sd": [0.15, 0.15],
-        "T_max": [10],
-        "T_grid": 11,
-        "u_grid": [[1.0] * 11],
-        "c0": 1.0, "lambda": 100.0, "w": [1.0, 1.0],
-    }
+def minimal_data(path: Path | None = None) -> dict | None:
+    """D3：2 观测最小设计输入。
+
+    该输入是从单例患者记录派生的逐观测计数，按 DATA_POLICY.md 不得入公开仓，
+    因此改为从 gitignored 的 --d3-data 读取（默认
+    data/raw/attachments/M1/derived/d3_minimal_data.json）。
+    缺失时返回 None，由调用方记 SKIPPED_NO_INPUT，不伪造替代数据。
+    """
+    p = path or (REPO / "data/raw/attachments/M1/derived/d3_minimal_data.json")
+    if not p.exists():
+        return None
+    data = json.loads(p.read_text(encoding="utf-8"))
+    required = {"N_obs", "N_pat", "N_var", "N_lcens", "pat", "var_idx", "day",
+                "is_lcens", "alt_reads", "depth", "lod", "logit_vaf_obs",
+                "log_tf", "T_max", "T_grid", "u_grid", "c0", "lambda", "w"}
+    missing = required - set(data)
+    if missing:
+        raise SystemExit(f"{p}: 缺少 D3 输入字段 {sorted(missing)}")
+    return data
 
 
 def simulate_original_truth() -> tuple[dict, dict]:
@@ -273,6 +275,13 @@ def v2_golden_data() -> dict:
 
 
 def main():
+    global D3_DATA
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--d3-data", type=Path, default=D3_DATA,
+                    help="D3 的 2 观测输入 JSON（gitignored；缺失则跳过 D3）")
+    args = ap.parse_args()
+    D3_DATA = args.d3_data
+
     report = {"stage_utc": datetime.now(timezone.utc).isoformat(),
               "cmdstan_path": str(CMDSTAN),
               "orig_stan_sha256": sha256(ORIG_STAN),
@@ -301,29 +310,35 @@ def main():
         model_renamed = cmdstanpy.CmdStanModel(stan_file=str(patched_stan))
 
         # ---------- D3 degenerate minimal run ----------
-        d3_data = minimal_data()
-        (OUT / "D3_minimal_data.json").write_text(
-            json.dumps(d3_data, indent=2), encoding="utf-8")
-        try:
-            fit3 = model_renamed.sample(
-                data=d3_data, chains=1, parallel_chains=1,
-                iter_warmup=150, iter_sampling=150, seed=12345,
-                show_console=True)
-            d3diag = draws_diagnostics(fit3, "D3_degenerate")
-            d3diag["sampling_completed"] = True
-        except Exception as e:  # noqa: BLE001
-            d3diag = {"sampling_completed": False, "error": repr(e),
-                      "traceback": traceback.format_exc()[-3000:]}
-            # 尝试从 runset 残留 CSV 统计 NaN
+        d3_data = minimal_data(D3_DATA)
+        if d3_data is None:
+            d3diag = {
+                "sampling_completed": False,
+                "status": "SKIPPED_NO_INPUT",
+                "reason": "D3 输入为患者级逐观测计数，已按 DATA_POLICY.md 移出公开仓",
+                "how_to_run": (
+                    "从 M1 归档派生 2 观测输入并写入 "
+                    f"{D3_DATA}（gitignored），或用 --d3-data 指定；"
+                    "历史 D3 结果见 D3_diagnostics.json / D3_degenerate_summary.csv"
+                ),
+            }
+            print("[D3] SKIPPED_NO_INPUT")
+            report["D3_degenerate_minimal"] = d3diag
+        else:
             try:
-                # cmdstanpy 异常对象可能带 fit；保守起见仅记录
-                pass
-            except Exception:  # noqa: BLE001
-                pass
-        report["D3_degenerate_minimal"] = d3diag
-        write_json("D3_diagnostics.json", d3diag)
-        print("[D3]", json.dumps({k: v for k, v in d3diag.items()
-                                  if k != "scale_extremes"}, default=str)[:800])
+                fit3 = model_renamed.sample(
+                    data=d3_data, chains=1, parallel_chains=1,
+                    iter_warmup=150, iter_sampling=150, seed=12345,
+                    show_console=True)
+                d3diag = draws_diagnostics(fit3, "D3_degenerate")
+                d3diag["sampling_completed"] = True
+            except Exception as e:  # noqa: BLE001
+                d3diag = {"sampling_completed": False, "error": repr(e),
+                          "traceback": traceback.format_exc()[-3000:], "status": "ERROR"}
+            report["D3_degenerate_minimal"] = d3diag
+            write_json("D3_diagnostics.json", d3diag)
+            print("[D3]", json.dumps({k: v for k, v in d3diag.items()
+                                      if k != "scale_extremes"}, default=str)[:800])
 
         # ---------- D4 clean simulated truth on original model ----------
         d4_data, d4_truth = simulate_original_truth()
@@ -402,6 +417,7 @@ def main():
                and all(r["covered"] for r in d5_recovery))
     report["verdict"] = {
         "original_model_samplable_on_minimal_sim": bool(d3_ok),
+        "d3_status": d3.get("status", "EXECUTED"),
         "diagnostic_v2_valid_on_golden_synthetic": bool(d5_good),
         "statement": (
             "原 two_clone_ctdna.stan 存在保留字编译错误（0002 可修）；改名后"

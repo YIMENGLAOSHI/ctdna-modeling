@@ -1,71 +1,26 @@
 {
-  "N_obs": 2,
-  "N_pat": 1,
-  "N_var": 2,
-  "N_lcens": 0,
-  "pat": [
-    1,
-    1
+  "redacted": true,
+  "policy": "DATA_POLICY.md",
+  "redacted_date": "2026-12-17",
+  "reason": "原文件为单例患者的逐观测 alt_reads / depth / VAF / 采样日字段，按 DATA_POLICY.md 不得留在公开仓。",
+  "structure": {
+    "N_obs": 2,
+    "N_pat": 1,
+    "N_var": 2,
+    "N_lcens": 0
+  },
+  "withheld_fields": [
+    "pat",
+    "var_idx",
+    "day",
+    "is_lcens",
+    "alt_reads",
+    "depth",
+    "lod",
+    "logit_vaf_obs",
+    "log_tf",
+    "tf_sd",
+    "u_grid"
   ],
-  "var_idx": [
-    0,
-    1
-  ],
-  "day": [
-    0,
-    10
-  ],
-  "is_lcens": [
-    0,
-    0
-  ],
-  "alt_reads": [
-    800.0,
-    30.0
-  ],
-  "depth": [
-    10000.0,
-    20000.0
-  ],
-  "lod": [
-    0.0001,
-    0.0001
-  ],
-  "logit_vaf_obs": [
-    -2.4423470353692043,
-    -6.500789044747705
-  ],
-  "log_tf": [
-    -1.8325814637483102,
-    -4.605170185988091
-  ],
-  "tf_sd": [
-    0.15,
-    0.15
-  ],
-  "T_max": [
-    10
-  ],
-  "T_grid": 11,
-  "u_grid": [
-    [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ]
-  ],
-  "c0": 1.0,
-  "lambda": 100.0,
-  "w": [
-    1.0,
-    1.0
-  ]
+  "note": "D3 的采样诊断结论保留在 D3_diagnostics.json、D3_degenerate_summary.csv 与第三阶段报告中，数值未改写。需要重跑 D3 时，从 M1 归档派生 2 观测输入并写到 data/raw/attachments/M1/derived/d3_minimal_data.json（gitignored），或用 --d3-data 指定。"
 }
