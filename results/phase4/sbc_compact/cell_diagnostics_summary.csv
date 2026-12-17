@@ -3,5 +3,5 @@ batch_idx,batch,model,density,depth,prior_strength,jobs_expected,json_total,ok,e
 1,dense_d3000_ratio,ratio,dense_0_2_4_8h,3000,100,30,30,28,2,18,0.6428571428571429,False,6,1,195,1.049115,1.89383,2.91329,116.926
 2,sparse_d500_ratio,ratio,sparse_0_14_28_42d,500,100,30,30,30,0,27,0.9,False,22,12,5048,1.0058,1.06002,39.6973,228.1745
 3,sparse_d3000_ratio,ratio,sparse_0_14_28_42d,3000,100,30,30,12,18,12,1.0,False,11,10,2553,1.068555,1.9282,2.81069,31.29645
-4,sparse_d500_ridge_probe,ridge,sparse_0_14_28_42d,500,100,30,0,0,0,0,0.0,True,0,0,0,,,,
+4,sparse_d500_ridge_probe,ridge,sparse_0_14_28_42d,500,100,30,30,30,0,30,1.0,False,25,17,8136,1.008915,1.84724,2.94268,228.60750000000002
 5,dense_d3000_ratio_strength1000,ratio,dense_0_2_4_8h,3000,1000,30,0,0,0,0,0.0,True,0,0,0,,,,

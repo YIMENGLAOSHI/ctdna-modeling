@@ -2,7 +2,7 @@
   "schema_version": "ctdna_phase4_compact_run_config_v1",
   "run_id": "phase4_compact_180_20261217",
   "run_kind": "new_complete_compact_rerun_not_resume_of_lost_480",
-  "created_utc": "2026-12-17T03:54:04Z",
+  "created_utc": "2026-12-17T04:04:01Z",
   "seed_base": 20261217,
   "seed_formula": "SEED_BASE + rep*1_000_000 + batch_idx*1000 + prior_strength",
   "sampling": {

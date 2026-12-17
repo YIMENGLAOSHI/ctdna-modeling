@@ -1,0 +1,394 @@
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+[phase4] batch B4 start utc=2026-12-17T04:02:49Z code_commit=ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_000 seed=20265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:04:15 - cmdstanpy - INFO - CmdStan start processing
+12:04:15 - cmdstanpy - INFO - Chain [1] start processing
+12:04:15 - cmdstanpy - INFO - Chain [2] start processing
+12:04:29 - cmdstanpy - INFO - Chain [1] done processing
+12:04:29 - cmdstanpy - INFO - Chain [2] done processing
+12:04:29 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[2] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:04:29 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 499 iterations at max treedepth (99.8%)
+	Chain 2 had 499 iterations at max treedepth (99.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_000 status=ok counts=121/180 ok=101 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_001 seed=21265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:04:35 - cmdstanpy - INFO - CmdStan start processing
+12:04:35 - cmdstanpy - INFO - Chain [1] start processing
+12:04:35 - cmdstanpy - INFO - Chain [2] start processing
+12:04:37 - cmdstanpy - INFO - Chain [1] done processing
+12:04:38 - cmdstanpy - INFO - Chain [2] done processing
+12:04:38 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 237 divergent transitions (47.4%)
+	Chain 2 had 297 divergent transitions (59.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_001 status=ok counts=122/180 ok=102 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_002 seed=22265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:04:44 - cmdstanpy - INFO - CmdStan start processing
+12:04:44 - cmdstanpy - INFO - Chain [1] start processing
+12:04:44 - cmdstanpy - INFO - Chain [2] start processing
+12:04:47 - cmdstanpy - INFO - Chain [2] done processing
+12:04:47 - cmdstanpy - INFO - Chain [1] done processing
+12:04:47 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:04:47 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 254 divergent transitions (50.8%)
+	Chain 2 had 271 divergent transitions (54.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_002 status=ok counts=123/180 ok=103 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_003 seed=23265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:04:53 - cmdstanpy - INFO - CmdStan start processing
+12:04:53 - cmdstanpy - INFO - Chain [1] start processing
+12:04:53 - cmdstanpy - INFO - Chain [2] start processing
+12:04:55 - cmdstanpy - INFO - Chain [1] done processing
+12:04:55 - cmdstanpy - INFO - Chain [2] done processing
+12:04:55 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:04:55 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 284 divergent transitions (56.8%)
+	Chain 2 had 262 divergent transitions (52.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_003 status=ok counts=124/180 ok=104 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_004 seed=24265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:05:02 - cmdstanpy - INFO - CmdStan start processing
+12:05:02 - cmdstanpy - INFO - Chain [1] start processing
+12:05:02 - cmdstanpy - INFO - Chain [2] start processing
+12:05:15 - cmdstanpy - INFO - Chain [2] done processing
+12:05:21 - cmdstanpy - INFO - Chain [1] done processing
+12:05:21 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[2] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:05:21 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 386 iterations at max treedepth (77.2%)
+	Chain 2 had 1 divergent transitions (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_004 status=ok counts=125/180 ok=105 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_005 seed=25265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:05:27 - cmdstanpy - INFO - CmdStan start processing
+12:05:27 - cmdstanpy - INFO - Chain [1] start processing
+12:05:27 - cmdstanpy - INFO - Chain [2] start processing
+12:05:29 - cmdstanpy - INFO - Chain [2] done processing
+12:05:30 - cmdstanpy - INFO - Chain [1] done processing
+12:05:30 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 230 divergent transitions (46.0%)
+	Chain 2 had 292 divergent transitions (58.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_005 status=ok counts=126/180 ok=106 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_006 seed=26265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:05:37 - cmdstanpy - INFO - CmdStan start processing
+12:05:37 - cmdstanpy - INFO - Chain [1] start processing
+12:05:37 - cmdstanpy - INFO - Chain [2] start processing
+12:05:46 - cmdstanpy - INFO - Chain [2] done processing
+12:05:48 - cmdstanpy - INFO - Chain [1] done processing
+12:05:48 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:05:48 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 142 divergent transitions (28.4%)
+	Chain 1 had 203 iterations at max treedepth (40.6%)
+	Chain 2 had 167 divergent transitions (33.4%)
+	Chain 2 had 1 iterations at max treedepth (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_006 status=ok counts=127/180 ok=107 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_007 seed=27265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:05:55 - cmdstanpy - INFO - CmdStan start processing
+12:05:55 - cmdstanpy - INFO - Chain [1] start processing
+12:05:55 - cmdstanpy - INFO - Chain [2] start processing
+12:06:06 - cmdstanpy - INFO - Chain [2] done processing
+12:06:08 - cmdstanpy - INFO - Chain [1] done processing
+12:06:08 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 2 had 1 iterations at max treedepth (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_007 status=ok counts=128/180 ok=108 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_008 seed=28265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:06:15 - cmdstanpy - INFO - CmdStan start processing
+12:06:15 - cmdstanpy - INFO - Chain [1] start processing
+12:06:15 - cmdstanpy - INFO - Chain [2] start processing
+12:06:17 - cmdstanpy - INFO - Chain [1] done processing
+12:06:18 - cmdstanpy - INFO - Chain [2] done processing
+12:06:18 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:06:18 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 213 divergent transitions (42.6%)
+	Chain 2 had 268 divergent transitions (53.6%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_008 status=ok counts=129/180 ok=109 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_009 seed=29265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:06:25 - cmdstanpy - INFO - CmdStan start processing
+12:06:25 - cmdstanpy - INFO - Chain [1] start processing
+12:06:25 - cmdstanpy - INFO - Chain [2] start processing
+12:06:27 - cmdstanpy - INFO - Chain [1] done processing
+12:06:35 - cmdstanpy - INFO - Chain [2] done processing
+12:06:35 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:06:35 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 284 divergent transitions (56.8%)
+	Chain 2 had 52 divergent transitions (10.4%)
+	Chain 2 had 399 iterations at max treedepth (79.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_009 status=ok counts=130/180 ok=110 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_010 seed=30265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:06:42 - cmdstanpy - INFO - CmdStan start processing
+12:06:42 - cmdstanpy - INFO - Chain [1] start processing
+12:06:42 - cmdstanpy - INFO - Chain [2] start processing
+12:06:49 - cmdstanpy - INFO - Chain [2] done processing
+12:06:52 - cmdstanpy - INFO - Chain [1] done processing
+12:06:52 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:06:52 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 3 divergent transitions (0.6%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_010 status=ok counts=131/180 ok=111 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_011 seed=31265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:06:58 - cmdstanpy - INFO - CmdStan start processing
+12:06:58 - cmdstanpy - INFO - Chain [1] start processing
+12:06:58 - cmdstanpy - INFO - Chain [2] start processing
+12:07:00 - cmdstanpy - INFO - Chain [2] done processing
+12:07:01 - cmdstanpy - INFO - Chain [1] done processing
+12:07:01 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 253 divergent transitions (50.6%)
+	Chain 2 had 253 divergent transitions (50.6%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_011 status=ok counts=132/180 ok=112 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_012 seed=32265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:07:07 - cmdstanpy - INFO - CmdStan start processing
+12:07:07 - cmdstanpy - INFO - Chain [1] start processing
+12:07:07 - cmdstanpy - INFO - Chain [2] start processing
+12:07:10 - cmdstanpy - INFO - Chain [2] done processing
+12:07:11 - cmdstanpy - INFO - Chain [1] done processing
+12:07:11 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 265 divergent transitions (53.0%)
+	Chain 2 had 279 divergent transitions (55.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_012 status=ok counts=133/180 ok=113 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_013 seed=33265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:07:17 - cmdstanpy - INFO - CmdStan start processing
+12:07:17 - cmdstanpy - INFO - Chain [1] start processing
+12:07:17 - cmdstanpy - INFO - Chain [2] start processing
+12:07:20 - cmdstanpy - INFO - Chain [2] done processing
+12:07:31 - cmdstanpy - INFO - Chain [1] done processing
+12:07:31 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:07:31 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 12 divergent transitions (2.4%)
+	Chain 1 had 480 iterations at max treedepth (96.0%)
+	Chain 2 had 227 divergent transitions (45.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_013 status=ok counts=134/180 ok=114 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_014 seed=34265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:07:38 - cmdstanpy - INFO - CmdStan start processing
+12:07:38 - cmdstanpy - INFO - Chain [1] start processing
+12:07:38 - cmdstanpy - INFO - Chain [2] start processing
+12:07:45 - cmdstanpy - INFO - Chain [1] done processing
+12:07:52 - cmdstanpy - INFO - Chain [2] done processing
+12:07:52 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 298 divergent transitions (59.6%)
+	Chain 2 had 498 iterations at max treedepth (99.6%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_014 status=ok counts=135/180 ok=115 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_015 seed=35265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:07:59 - cmdstanpy - INFO - CmdStan start processing
+12:07:59 - cmdstanpy - INFO - Chain [1] start processing
+12:07:59 - cmdstanpy - INFO - Chain [2] start processing
+12:08:03 - cmdstanpy - INFO - Chain [1] done processing
+12:08:04 - cmdstanpy - INFO - Chain [2] done processing
+12:08:04 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 295 divergent transitions (59.0%)
+	Chain 2 had 291 divergent transitions (58.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_015 status=ok counts=136/180 ok=116 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_016 seed=36265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:08:11 - cmdstanpy - INFO - CmdStan start processing
+12:08:11 - cmdstanpy - INFO - Chain [1] start processing
+12:08:11 - cmdstanpy - INFO - Chain [2] start processing
+12:08:13 - cmdstanpy - INFO - Chain [1] done processing
+12:08:13 - cmdstanpy - INFO - Chain [2] done processing
+12:08:13 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[2] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:08:13 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 233 divergent transitions (46.6%)
+	Chain 2 had 235 divergent transitions (47.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_016 status=ok counts=137/180 ok=117 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_017 seed=37265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:08:20 - cmdstanpy - INFO - CmdStan start processing
+12:08:20 - cmdstanpy - INFO - Chain [1] start processing
+12:08:20 - cmdstanpy - INFO - Chain [2] start processing
+12:08:31 - cmdstanpy - INFO - Chain [1] done processing
+12:08:33 - cmdstanpy - INFO - Chain [2] done processing
+12:08:33 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 71 iterations at max treedepth (14.2%)
+	Chain 2 had 151 iterations at max treedepth (30.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_017 status=ok counts=138/180 ok=118 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_018 seed=38265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:08:39 - cmdstanpy - INFO - CmdStan start processing
+12:08:39 - cmdstanpy - INFO - Chain [1] start processing
+12:08:39 - cmdstanpy - INFO - Chain [2] start processing
+12:08:43 - cmdstanpy - INFO - Chain [1] done processing
+12:08:48 - cmdstanpy - INFO - Chain [2] done processing
+12:08:48 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:08:48 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 287 divergent transitions (57.4%)
+	Chain 2 had 94 divergent transitions (18.8%)
+	Chain 2 had 73 iterations at max treedepth (14.6%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_018 status=ok counts=139/180 ok=119 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_019 seed=39265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:08:55 - cmdstanpy - INFO - CmdStan start processing
+12:08:55 - cmdstanpy - INFO - Chain [1] start processing
+12:08:55 - cmdstanpy - INFO - Chain [2] start processing
+12:09:04 - cmdstanpy - INFO - Chain [1] done processing
+12:09:05 - cmdstanpy - INFO - Chain [2] done processing
+12:09:05 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:09:05 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 276 divergent transitions (55.2%)
+	Chain 2 had 40 divergent transitions (8.0%)
+	Chain 2 had 347 iterations at max treedepth (69.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_019 status=ok counts=140/180 ok=120 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_020 seed=40265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:09:12 - cmdstanpy - INFO - CmdStan start processing
+12:09:12 - cmdstanpy - INFO - Chain [1] start processing
+12:09:12 - cmdstanpy - INFO - Chain [2] start processing
+12:09:24 - cmdstanpy - INFO - Chain [1] done processing
+12:09:26 - cmdstanpy - INFO - Chain [2] done processing
+12:09:26 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 46 divergent transitions (9.2%)
+	Chain 1 had 321 iterations at max treedepth (64.2%)
+	Chain 2 had 10 divergent transitions (2.0%)
+	Chain 2 had 477 iterations at max treedepth (95.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_020 status=ok counts=141/180 ok=121 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_021 seed=41265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:09:33 - cmdstanpy - INFO - CmdStan start processing
+12:09:33 - cmdstanpy - INFO - Chain [1] start processing
+12:09:33 - cmdstanpy - INFO - Chain [2] start processing
+12:09:48 - cmdstanpy - INFO - Chain [2] done processing
+12:09:50 - cmdstanpy - INFO - Chain [1] done processing
+12:09:50 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 474 iterations at max treedepth (94.8%)
+	Chain 2 had 67 iterations at max treedepth (13.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_021 status=ok counts=142/180 ok=122 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_022 seed=42265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:09:57 - cmdstanpy - INFO - CmdStan start processing
+12:09:57 - cmdstanpy - INFO - Chain [1] start processing
+12:09:57 - cmdstanpy - INFO - Chain [2] start processing
+12:09:58 - cmdstanpy - INFO - Chain [2] done processing
+12:10:00 - cmdstanpy - INFO - Chain [1] done processing
+12:10:00 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 257 divergent transitions (51.4%)
+	Chain 2 had 256 divergent transitions (51.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_022 status=ok counts=143/180 ok=123 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_023 seed=43265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:10:08 - cmdstanpy - INFO - CmdStan start processing
+12:10:08 - cmdstanpy - INFO - Chain [1] start processing
+12:10:08 - cmdstanpy - INFO - Chain [2] start processing
+12:10:23 - cmdstanpy - INFO - Chain [1] done processing
+12:10:23 - cmdstanpy - INFO - Chain [2] done processing
+12:10:23 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:10:23 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 498 iterations at max treedepth (99.6%)
+	Chain 2 had 494 iterations at max treedepth (98.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_023 status=ok counts=144/180 ok=124 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_024 seed=44265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:10:30 - cmdstanpy - INFO - CmdStan start processing
+12:10:30 - cmdstanpy - INFO - Chain [1] start processing
+12:10:30 - cmdstanpy - INFO - Chain [2] start processing
+12:10:35 - cmdstanpy - INFO - Chain [2] done processing
+12:10:43 - cmdstanpy - INFO - Chain [1] done processing
+12:10:43 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 63 divergent transitions (12.6%)
+	Chain 1 had 336 iterations at max treedepth (67.2%)
+	Chain 2 had 251 divergent transitions (50.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_024 status=ok counts=145/180 ok=125 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_025 seed=45265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:10:50 - cmdstanpy - INFO - CmdStan start processing
+12:10:50 - cmdstanpy - INFO - Chain [1] start processing
+12:10:50 - cmdstanpy - INFO - Chain [2] start processing
+12:10:59 - cmdstanpy - INFO - Chain [2] done processing
+12:11:04 - cmdstanpy - INFO - Chain [1] done processing
+12:11:04 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 499 iterations at max treedepth (99.8%)
+	Chain 2 had 107 divergent transitions (21.4%)
+	Chain 2 had 1 iterations at max treedepth (0.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_025 status=ok counts=146/180 ok=126 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_026 seed=46265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:11:11 - cmdstanpy - INFO - CmdStan start processing
+12:11:11 - cmdstanpy - INFO - Chain [1] start processing
+12:11:11 - cmdstanpy - INFO - Chain [2] start processing
+12:11:13 - cmdstanpy - INFO - Chain [1] done processing
+12:11:15 - cmdstanpy - INFO - Chain [2] done processing
+12:11:15 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[3] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:11:15 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 243 divergent transitions (48.6%)
+	Chain 2 had 231 divergent transitions (46.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_026 status=ok counts=147/180 ok=127 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_027 seed=47265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:11:22 - cmdstanpy - INFO - CmdStan start processing
+12:11:22 - cmdstanpy - INFO - Chain [1] start processing
+12:11:22 - cmdstanpy - INFO - Chain [2] start processing
+12:11:32 - cmdstanpy - INFO - Chain [1] done processing
+12:11:33 - cmdstanpy - INFO - Chain [2] done processing
+12:11:33 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 2 had 2 divergent transitions (0.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_027 status=ok counts=148/180 ok=128 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_028 seed=48265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:11:40 - cmdstanpy - INFO - CmdStan start processing
+12:11:40 - cmdstanpy - INFO - Chain [1] start processing
+12:11:40 - cmdstanpy - INFO - Chain [2] start processing
+12:11:54 - cmdstanpy - INFO - Chain [1] done processing
+12:11:54 - cmdstanpy - INFO - Chain [2] done processing
+12:11:54 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[2] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:11:54 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 1 divergent transitions (0.2%)
+	Chain 1 had 350 iterations at max treedepth (70.0%)
+	Chain 2 had 499 iterations at max treedepth (99.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_028 status=ok counts=149/180 ok=129 error=20
+RUN B4_sparse_d500_ridge_probe/ridge_s100/rep_029 seed=49265317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+12:12:02 - cmdstanpy - INFO - CmdStan start processing
+12:12:02 - cmdstanpy - INFO - Chain [1] start processing
+12:12:02 - cmdstanpy - INFO - Chain [2] start processing
+12:12:15 - cmdstanpy - INFO - Chain [2] done processing
+12:12:15 - cmdstanpy - INFO - Chain [1] done processing
+12:12:15 - cmdstanpy - WARNING - Non-fatal error during sampling:
+Exception: ctdna_joint_kinetics_ridge_model_namespace::log_prob: q_t[1] is -nan, but must be greater than or equal to 0.000000 (in 'ctdna_joint_kinetics_ridge.stan', line 57, column 2 to column 25)
+Consider re-running with show_console=True if the above output is unclear!
+12:12:15 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 19 divergent transitions (3.8%)
+	Chain 1 had 444 iterations at max treedepth (88.8%)
+	Chain 2 had 39 divergent transitions (7.8%)
+	Chain 2 had 425 iterations at max treedepth (85.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B4_sparse_d500_ridge_probe/ridge_s100/rep_029 status=ok counts=150/180 ok=130 error=20
+FINAL_CHECKPOINT {"expected": 180, "json": 150, "ok": 130, "error": 20, "remaining": 30}
+[phase4] batch B4 finish utc=2026-12-17T04:12:30Z
