@@ -8,22 +8,28 @@
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
+import os
 import pathlib
 import shutil
 import zipfile
 
-PARENT_ATT = pathlib.Path(
-    "/workspace/evidence-schema-0ex7hzu4/.attachments"
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+# 原始附件不在公开仓内（含患者级数据，见 DATA_POLICY.md）。放入本机目录后用
+# --attachments-dir 或环境变量 CTDNA_ATTACHMENTS_DIR 指定。
+DEFAULT_ATTACH_BASE = pathlib.Path(
+    os.environ.get("CTDNA_ATTACHMENTS_DIR", ROOT / ".attachments")
 )
-ROOT = pathlib.Path("/workspace/ctdna-modeling")
+PARENT_ATT = DEFAULT_ATTACH_BASE
 OUT_BASE = ROOT / "data" / "raw" / "attachments"
 EVID = ROOT / "evidence" / "attachments"
 
 ATTACHMENTS = [
     {
         "id": "M1",
+        "match": "ctDNA癌症建模项目包",
         "path": PARENT_ATT
         / "file_-0t_-qrefftmlo-fbad8068"
         / "file_-0t_-qrefftmlo_ctDNA癌症建模项目包.zip",
@@ -32,6 +38,7 @@ ATTACHMENTS = [
     },
     {
         "id": "M2",
+        "match": "新建 DOCX 文档",
         "path": PARENT_ATT
         / "file_nq0to7e49-e1v5-765c26de"
         / "file_nq0to7e49-e1v5_新建 DOCX 文档.docx",
@@ -40,6 +47,7 @@ ATTACHMENTS = [
     },
     {
         "id": "M3",
+        "match": "可复现研究全量交付包",
         "path": PARENT_ATT
         / "file_3wv8u2h27ozwkq-cee73d2e"
         / "file_3wv8u2h27ozwkq_ctDNA_%E5%85%A8%E9%9D%A2%E6%8E%A8%E8%BF%9B_%E5%8F%AF%E5%A4%8D%E7%8E%B0%E7%A0%94%E7%A9%B6%E5%85%A8%E9%87%8F%E4%BA%A4%E4%BB%98%E5%8C%85_2026-12-17.zip",
@@ -47,6 +55,31 @@ ATTACHMENTS = [
         "kind": "zip",
     },
 ]
+
+
+def resolve_source(att: dict, base: pathlib.Path) -> pathlib.Path:
+    """附件以「散列目录 + 原始文件名」形式投递，目录名随会话变化；
+    因此先试固定路径，再按关键字在附件根目录下递归匹配。"""
+    exact: pathlib.Path = att["path"]
+    if exact.is_file():
+        return exact
+    for cand in base.rglob("*"):
+        if cand.is_file() and att["match"] in cand.name:
+            return cand
+    raise SystemExit(
+        f"找不到附件 {att['id']}（关键字「{att['match']}」，"
+        f"SHA-256 {att['sha256']}）。\n"
+        f"请把三份原始材料放到 {base} 下，或用 "
+        f"--attachments-dir / CTDNA_ATTACHMENTS_DIR 指定所在目录；"
+        f"清单见 README §2 与 evidence/attachments/attachment_manifest.csv。"
+    )
+
+
+def _rel(p: pathlib.Path) -> str:
+    try:
+        return str(p.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(p)
 
 
 def sha256_file(p: pathlib.Path) -> str:
@@ -86,16 +119,32 @@ def safe_extract(zf: zipfile.ZipFile, dest: pathlib.Path) -> list[tuple[str, int
 
 
 def main() -> None:
-    OUT_BASE.mkdir(parents=True, exist_ok=True)
+    global PARENT_ATT
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--attachments-dir", type=pathlib.Path, default=PARENT_ATT,
+                    help="三份原始附件所在目录（默认 CTDNA_ATTACHMENTS_DIR 或仓内 .attachments）")
+    ap.add_argument("--out-base", type=pathlib.Path, default=OUT_BASE,
+                    help="解压输出根目录（默认 data/raw/attachments，gitignored）")
+    args = ap.parse_args()
+    PARENT_ATT = args.attachments_dir
+    out_base = args.out_base
+
+    if not PARENT_ATT.exists():
+        raise SystemExit(
+            f"附件目录不存在：{PARENT_ATT}\n"
+            f"三份原始材料不入公开仓（见 DATA_POLICY.md）；请放到本机目录后用 "
+            f"--attachments-dir 指定，或设置 CTDNA_ATTACHMENTS_DIR。"
+        )
+    out_base.mkdir(parents=True, exist_ok=True)
     EVID.mkdir(parents=True, exist_ok=True)
     manifest_rows = []
     entry_rows = []
 
     for att in ATTACHMENTS:
-        p: pathlib.Path = att["path"]
+        p: pathlib.Path = resolve_source(att, PARENT_ATT)
         actual = sha256_file(p)
         match = actual == att["sha256"]
-        dest = OUT_BASE / att["id"]
+        dest = out_base / att["id"]
         n_entries = 0
         if att["kind"] == "zip":
             dest.mkdir(parents=True, exist_ok=True)
@@ -117,7 +166,7 @@ def main() -> None:
                 "sha256_actual": actual,
                 "hash_match": "yes" if match else "NO",
                 "kind": att["kind"],
-                "extracted_to": str(dest.relative_to(ROOT)),
+                "extracted_to": _rel(dest),
                 "entries": n_entries,
             }
         )

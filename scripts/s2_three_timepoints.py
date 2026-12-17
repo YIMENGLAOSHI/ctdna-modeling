@@ -6,14 +6,23 @@ Seed: 20261217
 """
 from __future__ import annotations
 
+import argparse
 import csv
+import sys
 from pathlib import Path
 
 import numpy as np
 
-REPO = Path("/workspace/ctdna-modeling")
-OUT = REPO / "results" / "phase3" / "identifiability" / "s2_t3"
-OUT.mkdir(parents=True, exist_ok=True)
+REPO = Path(__file__).resolve().parents[1]
+DEFAULT_OUT = REPO / "results" / "phase3" / "identifiability" / "s2_t3"
+
+_ap = argparse.ArgumentParser(description=__doc__)
+_ap.add_argument("--out", type=Path, default=DEFAULT_OUT,
+                 help="输出目录（默认 results/phase3/identifiability/s2_t3）")
+_ap.add_argument("--check", action="store_true",
+                 help="只与已提交 CSV 比对（不写文件）；不一致则退出码 1")
+_args = _ap.parse_args()
+OUT = _args.out
 
 # 真值参数
 TRUE_k, TRUE_rS, TRUE_rR = 0.35, 24.5, 10.5
@@ -152,13 +161,51 @@ print(f"  S2_t3  ΔNLL 恒零？ {'是 (精确尺度脊)' if all_zero_s2t3 else 
 
 # === 汇总 ===
 rows = [s2, s2t3, s2n3, s3]
-with (OUT / "fim_svd_s2_t3.csv").open("w", newline="", encoding="utf-8") as fh:
+target = OUT / "fim_svd_s2_t3.csv"
+
+
+def _same(cell: str, got) -> bool:
+    if isinstance(got, float):
+        try:
+            return abs(float(cell) - got) <= 1e-12 * max(1.0, abs(got))
+        except ValueError:
+            return False
+    if isinstance(got, int):
+        try:
+            return int(float(cell)) == got
+        except ValueError:
+            return False
+    return cell == str(got)
+
+
+if _args.check:
+    if not target.exists():
+        print(f"CHECK FAIL: 缺少已提交结果 {target}")
+        sys.exit(1)
+    committed = list(csv.DictReader(target.open(encoding="utf-8")))
+    bad = []
+    if len(committed) != len(rows):
+        bad.append(f"行数 {len(committed)} != 重算 {len(rows)}")
+    for old, new in zip(committed, rows):
+        for key, got in new.items():
+            if not _same(old.get(key, ""), got):
+                bad.append(f"{new['scenario']}::{key} 提交={old.get(key)!r} 重算={got!r}")
+    if bad:
+        print("CHECK FAIL: 重算与已提交结果不一致")
+        for b in bad:
+            print("  -", b)
+        sys.exit(1)
+    print(f"CHECK PASS: {target.relative_to(REPO)} 与重算逐值一致（{len(rows)} 行）")
+    sys.exit(0)
+
+OUT.mkdir(parents=True, exist_ok=True)
+with target.open("w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
     w.writeheader()
     for r in rows:
         w.writerow(r)
 
-print(f"\n已写入: {OUT / 'fim_svd_s2_t3.csv'}")
+print(f"\n已写入: {target}")
 print("\n=== 关键发现 ===")
 print(f"  原 S2 两时点:    rank={s2['rank']}/3 → 不可辨识")
 print(f"  S2_t3 月级三时点: rank={s2t3['rank']}/3 → {'不可辨识 (仍有零空间)' if s2t3['rank'] < 3 else '可辨识 (满秩)'}")

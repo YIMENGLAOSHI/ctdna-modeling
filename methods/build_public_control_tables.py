@@ -22,6 +22,7 @@ data/processed/redownload_manifest.csv）。
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import math
@@ -29,7 +30,7 @@ import pathlib
 
 import openpyxl
 
-ROOT = pathlib.Path("/workspace/ctdna-modeling")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "raw" / "public_controls" / "seqc2"
 OUT = ROOT / "data" / "processed"
 
@@ -218,9 +219,22 @@ def build_matrix_summary() -> list[list]:
 
 
 def main() -> None:
+    global SRC, OUT
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--src", type=pathlib.Path, default=SRC,
+                    help="ESM3–ESM6 xlsx 所在目录（默认 data/raw/public_controls/seqc2）")
+    ap.add_argument("--out", type=pathlib.Path, default=OUT,
+                    help="派生表输出目录（默认 data/processed）")
+    args = ap.parse_args()
+    SRC, OUT = args.src, args.out
+
     for n in (3, 4, 5, 6):
         if not (SRC / f"ESM{n}.xlsx").exists():
-            raise SystemExit(f"missing input ESM{n}.xlsx; re-download before running")
+            raise SystemExit(
+                f"缺少输入 {SRC / f'ESM{n}.xlsx'}；先按 README §2 从 Nature CDN "
+                f"重下 SEQC2 ESM3–6，或用 --src 指定目录（已提交的派生表在 "
+                f"data/processed/，本目标仅用于重算）"
+            )
 
     error_rows, pooled_rows, lod_records = build_bin_tables()
     matrix_rows = build_matrix_summary()

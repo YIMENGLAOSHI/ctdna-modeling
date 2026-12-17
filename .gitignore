@@ -15,6 +15,9 @@ __pycache__/
 .venv/
 venv/
 
+# make 的临时输出（可随时重建）
+build/
+
 # 大体积列式/中间数据（派生汇总表 data/processed/*.csv 不受影响）
 *.parquet
 

@@ -102,45 +102,81 @@ external/upstream/                 # 18 个浅克隆（gitignored，约 1.3 GB�
 
 ## 4. 复现命令
 
-```bash
-cd /workspace/ctdna-modeling
+### 4.1 一键入口（推荐）
 
-# 1) 附件：哈希校验 + 解压到 data/raw/attachments
-python3 methods/extract_attachments.py
+```bash
+git clone https://github.com/yimeng2026/ctdna-modeling.git && cd ctdna-modeling
+make setup      # 建 .venv 并按 requirements.lock 装锁定版本（numpy 2.5.3 等）
+make check      # verify + selftest + DATA_POLICY 检查（提交前跑这个）
+make phase3     # 第三阶段 S1/S2/S3 可辨识性实验（n=200，约 2 分钟）
+make figures    # 论文图 1–5（PNG+PDF）→ figures/
+make paper      # 重算论文数字并写校验 manifest → build/
+make report     # 从 results/phase4 聚合重建第四阶段报告 → build/reports/
+```
+
+| 目标 | 作用 | 依赖 |
+|---|---|---|
+| `make setup` | 建 venv、按 `requirements.lock` 安装 | Python ≥3.11 |
+| `make tables` | 由 SEQC2 ESM3–6 重算 `data/processed/` 六张表 | `data/raw/public_controls/seqc2/`（不入库） |
+| `make phase3` | 可辨识性实验；`N_REP=` / `OUTDIR=` / `REAL_DATA=` 可覆盖 | numpy/scipy/pandas |
+| `make selftest` | Phase 4 网格自检 109 项（不跑 MCMC） | numpy/pandas |
+| `make verify` | Wilson 复算 + S2 三时点复算比对 + 180 分片校验 + 数据政策 | 无 CmdStan |
+| `make figures` | 由仓内 CSV 生成论文图 1–5（PNG+PDF）到 `figures/` | matplotlib + 中文字体 |
+| `make paper` | 重算论文 31 行数字并输出校验 manifest（`generate_paper.py`） | 无 |
+| `make report` | 第四阶段 HTML/TXT 重建（输出到 `build/`，不改已提交报告） | 无 |
+| `make check` | = `verify` + `paper` + `selftest` | 无 |
+
+`make verify` 中分片校验默认带 `--allow-code-drift`：分片里记录了产出它时的 driver
+sha256，本仓代码一旦改动该字段必然不一致（参数/种子/Stan 哈希仍逐项严格校验）。
+要逐位严格，用 `make verify VERIFY_SBC_FLAGS=`。
+
+### 4.2 分步命令（等价于上表，含需要外部工具的步骤）
+
+```bash
+# 0) 环境（若不用 make）
+python3 -m venv .venv && .venv/bin/pip install -r requirements.lock
+PY=.venv/bin/python
+
+# 1) 附件：哈希校验 + 解压到 data/raw/attachments（附件不入库，见 DATA_POLICY.md）
+$PY methods/extract_attachments.py --attachments-dir <放三份原始材料的目录>
 
 # 2) 18 个上游仓浅克隆（可选；约 1.3 GB，输出在 external/upstream）
 bash methods/clone_upstreams.sh
-python3 methods/build_upstream_manifest.py
+$PY methods/build_upstream_manifest.py
 
 # 3) SEQC2 公开对照表：需要 data/raw/public_controls/seqc2/ESM{3,4,5,6}.xlsx
 #    （重下 URL 与哈希见 data/processed/redownload_manifest.csv）
-python3 methods/build_public_control_tables.py
+$PY methods/build_public_control_tables.py
 
 # 4) 第三阶段任务1：M1 pandas3 补丁 + 原 6 测试 + 确定性回归（临时副本，不动 data/raw）
 bash repro/m1_prototype/scripts/apply_and_test.sh   # 预期 ALL_CHECKS_PASS；6/6 与 7/7
 
 # 5) 第三阶段任务2：Stan D1–D5 诊断（需 g++/make；沙箱重置后先装 CmdStan）
+#    D3 的 2 观测输入是患者级派生数据，默认不在仓内：缺 --d3-data 时 D3 记 SKIPPED_NO_INPUT
 python3 -m cmdstanpy.install_cmdstan --version 2.40.0 --cores 4
-python3 repro/stan_diagnosis/scripts/run_stan_diagnosis.py \
+$PY repro/stan_diagnosis/scripts/run_stan_diagnosis.py \
   2>&1 | tee repro/stan_diagnosis/logs/run_stan_diagnosis.log
-# 预期 DRIVER_RC=0；verdict original_model_samplable=false、diagnostic_v2_valid=true
 
-# 6) 第三阶段任务3：可辨识性合成实验（n=200，约 1 分钟，纯 numpy/scipy/pandas）
-python3 methods/phase3/identifiability_experiment.py --n-rep 200 --seed 20261217 \
+# 6) 第三阶段任务3：可辨识性合成实验（n=200，约 2 分钟，纯 numpy/scipy/pandas）
+$PY methods/phase3/identifiability_experiment.py --n-rep 200 --seed 20261217 \
   --outdir results/phase3/identifiability
+#    真实数据演示是可选步骤：缺 data/raw/.../M1/derived/real_data_rows.json 时
+#    自动跳过（--real-data auto），不影响 S1/S2/S3，也不覆盖已提交的聚合结果
 
 # 7) 第四阶段 compact SBC 完整重跑（180 次采样调用；需 CmdStan 2.40.0 + g++/make）
 # 7a) 开跑前自检：109 项静态/数值检查 + 两个 Stan 模型编译
-python3 methods/phase4/selftest_phase4.py
-# 7b) 代码必须先冻结提交；按批次顺序执行（每批 30 rep，断点校验，逐 rep 同步共享盘）
-PHASE4_CODE_COMMIT=ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6 \
-  bash methods/phase4/run_compact_grid.sh 0 1 2 3 4 5
-# 7c) 严格只读校验（种子/代码哈希/配置/路径；期望 valid_existing_shards=180/180, rc=0）
-python3 methods/run_sbc_validation.py --verify-only \
-  --code-commit ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6
-# 7d) 由冻结聚合 CSV 重新生成 HTML/TXT 报告（不重跑采样）
-python3 methods/phase4/build_phase4_report.py
+$PY methods/phase4/selftest_phase4.py
+# 7b) 代码必须先冻结提交；按批次顺序执行（每批 30 rep，断点校验）
+#     --shared-dir 是可选的仓外备份，默认不写任何仓外路径
+PHASE4_CODE_COMMIT=<40hex> bash methods/phase4/run_compact_grid.sh 0 1 2 3 4 5
+# 7c) 只读校验（种子/代码哈希/配置/路径；期望 valid_existing_shards=180/180）
+$PY methods/run_sbc_validation.py --verify-only --allow-code-drift
+# 7d) 由冻结聚合 CSV 重新生成 HTML/TXT 报告（不重跑采样；输出到 build/reports）
+$PY methods/phase4/build_phase4_report.py --out-dir build/reports
 ```
+
+数据边界见 [DATA_POLICY.md](DATA_POLICY.md)：公开仓只放 schema、代码、聚合结果与
+公开参考品；患者级逐观测计数、原始读数与本地路径不入库。
 
 重建日环境：Python 3.13.5、openpyxl 3.1.5（表格脚本仅需标准库 + openpyxl）。
 第三阶段复跑环境：pandas 3.0.5 / numpy 2.5.3 / scipy 1.18.0 / pytest 9.1.1 /
@@ -272,9 +308,8 @@ NOT_VERIFIED 细化为有锚点的结论：原 `two_clone_ctdna.stan` 在本设�
 
 - 顺序遵守「代码先提交推送，再开跑」：开跑前提交 `ccb63bb`（8 文件 +2835 行，含 driver、
   两个 stan、selftest、报告生成器、网格包装器），三方 SHA 核对一致后才启动 B0。
-- 每个 replicate 原子写本地 JSON 后立即复制到共享盘
-  `/trae/shared/agv2_f8fee50c07279afdc14ecafa104ee87305107ad9/ctdna-phase4/`
-  （用户指定的 `f8fee…` 路径），每批重建聚合 CSV/清单并同步，随后增量提交推送：
+- 每个 replicate 原子写本地 JSON 后立即复制到当时指定的外部共享盘（`--shared-dir`，
+  本分支已改为默认不写任何仓外路径，仅保留事实记录），每批重建聚合 CSV/清单并同步，随后增量提交推送：
   B0 `f7b19f5`、B1 `56d8238`、B2 `9528dd8`、B3 `2ed3cf5`、B4 `9d56e77`、B5 `9dd0db0`；
   报告增强与失败控制台归档 `2b5da96`。
 - 最终 `run_manifest.json`：`completion_complete=true`，

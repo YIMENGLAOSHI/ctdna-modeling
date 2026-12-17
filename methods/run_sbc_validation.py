@@ -9,9 +9,9 @@ formal design has 180 CmdStan sample calls:
 * B4: ridge/probe model on sparse/depth-500 x 30;
 * B5: ratio model, dense/depth-3000, prior_strength=1000 x 30.
 
-Every completed replicate JSON is the local source record and is immediately
-copied to the shared directory.  Flat CSV tables are rebuilt from all JSON
-records after every replicate, avoiding append/duplicate drift.
+Every completed replicate JSON is the local source record; if an external shared
+directory is configured it is also copied there.  Flat CSV tables are rebuilt
+from all JSON records after every replicate, avoiding append/duplicate drift.
 """
 
 from __future__ import annotations
@@ -37,8 +37,10 @@ import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTDIR = REPO_ROOT / "results" / "phase4" / "sbc_compact"
-DEFAULT_SHARED_DIR = Path(
-    "/trae/shared/agv2_f8fee50c07279afdc14ecafa104ee87305107ad9/ctdna-phase4"
+# 共享盘是可选的外部备份，不属于本仓产物；默认不写任何仓外路径。
+# 需要时用 --shared-dir 显式指定，或设 CTDNA_SHARED_DIR。
+DEFAULT_SHARED_DIR = (
+    Path(os.environ["CTDNA_SHARED_DIR"]) if os.environ.get("CTDNA_SHARED_DIR") else None
 )
 STAN_DIR = REPO_ROOT / "models" / "stan"
 
@@ -685,9 +687,15 @@ def execute_job(spec: BatchSpec, rep: int, outdir: Path) -> dict[str, Any]:
         return err
 
 
-def validate_existing(outdir: Path) -> dict[str, dict[str, Any]]:
+def validate_existing(outdir: Path, allow_driver_drift: bool = False) -> dict[str, dict[str, Any]]:
+    """严格校验既有分片。
+
+    allow_driver_drift 仅供「代码改动后清点旧分片」使用：只放行 driver_hash
+    一项不一致（分片本身与其参数/种子/Stan 哈希仍逐项校验），默认关闭。
+    """
     expected = all_expected_jobs()
     found: dict[str, dict[str, Any]] = {}
+    driver_drift = 0
     rep_root = outdir / "replicates"
     if not rep_root.exists():
         return found
@@ -725,9 +733,14 @@ def validate_existing(outdir: Path) -> dict[str, dict[str, Any]]:
                   else CODE_HASHES["ridge_stan"]),
         }
         failed = [k for k, ok in checks.items() if not ok]
-        if failed:
+        if failed and not (allow_driver_drift and failed == ["driver_hash"]):
             raise DriftError(f"parameter/code drift in existing shard {key}: {failed}")
+        if failed:
+            driver_drift += 1
         found[key] = obj
+    if driver_drift:
+        print(f"WARN: {driver_drift} 个分片的 driver_hash 与当前脚本不一致"
+              f"（--allow-code-drift 放行；其余字段逐项一致）", file=sys.stderr)
     return found
 
 
@@ -1294,21 +1307,40 @@ def check_shared_writable(shared_dir: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outdir", type=Path, default=DEFAULT_OUTDIR)
-    parser.add_argument("--shared-dir", type=Path, default=DEFAULT_SHARED_DIR)
+    parser.add_argument("--shared-dir", type=Path, default=DEFAULT_SHARED_DIR,
+                        help="可选：额外备份分片的外部目录（默认 None，不写仓外路径）")
     parser.add_argument("--batch-index", type=int, choices=[s.idx for s in BATCHES])
     parser.add_argument("--all", action="store_true", help="run all six batches in one process")
     parser.add_argument("--resume", action="store_true",
                         help="skip existing valid JSON shards after strict drift validation")
     parser.add_argument("--aggregate-only", action="store_true")
-    parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--verify-only", action="store_true",
+                        help="只校验既有分片数/哈希，不采样、不写共享盘、不改任何文件")
+    parser.add_argument("--allow-code-drift", action="store_true",
+                        help="配合 --verify-only：仅放行 driver_hash 一项不一致（代码改动后清点旧分片），"
+                             "分片的参数/种子/Stan 哈希仍逐项校验")
     parser.add_argument("--code-commit", default=None)
     parser.add_argument("--no-shared", action="store_true",
-                        help="local testing only; formal orchestration must not use this")
+                        help="强制不写共享盘（与默认行为等价，保留兼容）")
     args = parser.parse_args(argv)
 
     outdir: Path = args.outdir
+    shared_dir = None if (args.no_shared or args.verify_only) else args.shared_dir
+
+    if args.verify_only:
+        existing = validate_existing(outdir, allow_driver_drift=args.allow_code_drift)
+        ok_all = len(existing) == len(all_expected_jobs())
+        print(json.dumps({
+            "valid_existing_shards": len(existing),
+            "expected": len(all_expected_jobs()),
+            "outdir": str(outdir),
+            "shared_dir": None,
+            "allow_code_drift": args.allow_code_drift,
+            "wrote_files": False,
+        }, ensure_ascii=False, indent=2))
+        return 0 if ok_all else 1
+
     outdir.mkdir(parents=True, exist_ok=True)
-    shared_dir = None if args.no_shared else args.shared_dir
 
     if args.aggregate_only:
         aggregate(outdir)
@@ -1324,14 +1356,6 @@ def main(argv: list[str] | None = None) -> int:
             print(f"RESTORED_FROM_SHARED={restored}")
 
     existing = validate_existing(outdir)
-    if args.verify_only:
-        print(json.dumps({
-            "valid_existing_shards": len(existing),
-            "expected": len(all_expected_jobs()),
-            "outdir": str(outdir),
-            "shared_dir": str(shared_dir) if shared_dir else None,
-        }, ensure_ascii=False, indent=2))
-        return 0
 
     if args.batch_index is None and not args.all:
         parser.error("choose --batch-index N or --all")
