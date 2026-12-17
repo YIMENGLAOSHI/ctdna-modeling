@@ -1,0 +1,329 @@
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+[phase4] batch B3 start utc=2026-12-17T03:52:55Z code_commit=ccb63bb9937ef7ed19b15bcb71918687aaa1c1a6
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_000 seed=20264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:54:12 - cmdstanpy - INFO - CmdStan start processing
+11:54:12 - cmdstanpy - INFO - Chain [1] start processing
+11:54:12 - cmdstanpy - INFO - Chain [2] start processing
+11:54:23 - cmdstanpy - INFO - Chain [1] done processing
+11:54:26 - cmdstanpy - INFO - Chain [2] done processing
+11:54:26 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 25 divergent transitions (5.0%)
+	Chain 1 had 403 iterations at max treedepth (80.6%)
+	Chain 2 had 499 iterations at max treedepth (99.8%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_000 status=ok counts=91/180 ok=89 error=2
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_001 seed=21264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:54:31 - cmdstanpy - INFO - CmdStan start processing
+11:54:31 - cmdstanpy - INFO - Chain [1] start processing
+11:54:31 - cmdstanpy - INFO - Chain [2] start processing
+11:54:40 - cmdstanpy - INFO - Chain [1] done processing
+11:54:45 - cmdstanpy - INFO - Chain [2] done processing
+11:54:45 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 259 divergent transitions (51.8%)
+	Chain 1 had 1 iterations at max treedepth (0.2%)
+	Chain 2 had 19 divergent transitions (3.8%)
+	Chain 2 had 377 iterations at max treedepth (75.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_001 status=ok counts=92/180 ok=90 error=2
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_002 seed=22264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:54:50 - cmdstanpy - INFO - CmdStan start processing
+11:54:50 - cmdstanpy - INFO - Chain [1] start processing
+11:54:50 - cmdstanpy - INFO - Chain [2] start processing
+11:54:50 - cmdstanpy - INFO - Chain [1] done processing
+11:54:50 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:54:50 - cmdstanpy - INFO - Chain [2] done processing
+11:54:50 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_002 status=error counts=93/180 ok=90 error=3
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_002: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=22264317', 'data', 'file=/tmp/tmpyw6ah02v/5s4_pw1_.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_002/ctdna_joint_kinetics_ratio-20261217115450_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_002/ctdna_joint_kinetics_ratio-20261217115450_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_002/ctdna_joint_kinetics_ratio-20261217115450_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_003 seed=23264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:54:55 - cmdstanpy - INFO - CmdStan start processing
+11:54:55 - cmdstanpy - INFO - Chain [1] start processing
+11:54:55 - cmdstanpy - INFO - Chain [2] start processing
+11:54:55 - cmdstanpy - INFO - Chain [1] done processing
+11:54:55 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:54:55 - cmdstanpy - INFO - Chain [2] done processing
+11:54:55 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_003 status=error counts=94/180 ok=90 error=4
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_003: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=23264317', 'data', 'file=/tmp/tmpyw6ah02v/rzs9pwot.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_003/ctdna_joint_kinetics_ratio-20261217115455_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_003/ctdna_joint_kinetics_ratio-20261217115455_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_003/ctdna_joint_kinetics_ratio-20261217115455_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_004 seed=24264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:00 - cmdstanpy - INFO - CmdStan start processing
+11:55:00 - cmdstanpy - INFO - Chain [1] start processing
+11:55:00 - cmdstanpy - INFO - Chain [2] start processing
+11:55:00 - cmdstanpy - INFO - Chain [1] done processing
+11:55:00 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:55:00 - cmdstanpy - INFO - Chain [2] done processing
+11:55:00 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_004 status=error counts=95/180 ok=90 error=5
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_004: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=24264317', 'data', 'file=/tmp/tmpyw6ah02v/1k8lfzew.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_004/ctdna_joint_kinetics_ratio-20261217115500_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_004/ctdna_joint_kinetics_ratio-20261217115500_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_004/ctdna_joint_kinetics_ratio-20261217115500_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_005 seed=25264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:05 - cmdstanpy - INFO - CmdStan start processing
+11:55:05 - cmdstanpy - INFO - Chain [1] start processing
+11:55:05 - cmdstanpy - INFO - Chain [2] start processing
+11:55:05 - cmdstanpy - INFO - Chain [1] done processing
+11:55:05 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:55:05 - cmdstanpy - INFO - Chain [2] done processing
+11:55:05 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_005 status=error counts=96/180 ok=90 error=6
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_005: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=25264317', 'data', 'file=/tmp/tmpyw6ah02v/0u9_rchm.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_006 seed=26264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:10 - cmdstanpy - INFO - CmdStan start processing
+11:55:10 - cmdstanpy - INFO - Chain [1] start processing
+11:55:10 - cmdstanpy - INFO - Chain [2] start processing
+11:55:10 - cmdstanpy - INFO - Chain [1] done processing
+11:55:10 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:55:10 - cmdstanpy - INFO - Chain [2] done processing
+11:55:10 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_006 status=error counts=97/180 ok=90 error=7
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_006: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=26264317', 'data', 'file=/tmp/tmpyw6ah02v/v4n02m47.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_006/ctdna_joint_kinetics_ratio-20261217115510_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_006/ctdna_joint_kinetics_ratio-20261217115510_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_006/ctdna_joint_kinetics_ratio-20261217115510_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_007 seed=27264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:15 - cmdstanpy - INFO - CmdStan start processing
+11:55:15 - cmdstanpy - INFO - Chain [1] start processing
+11:55:15 - cmdstanpy - INFO - Chain [2] start processing
+11:55:15 - cmdstanpy - INFO - Chain [1] done processing
+11:55:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:55:15 - cmdstanpy - INFO - Chain [2] done processing
+11:55:15 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_007 status=error counts=98/180 ok=90 error=8
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_007: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=27264317', 'data', 'file=/tmp/tmpyw6ah02v/8c01cf7t.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_007/ctdna_joint_kinetics_ratio-20261217115515_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_007/ctdna_joint_kinetics_ratio-20261217115515_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_007/ctdna_joint_kinetics_ratio-20261217115515_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_008 seed=28264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:20 - cmdstanpy - INFO - CmdStan start processing
+11:55:20 - cmdstanpy - INFO - Chain [1] start processing
+11:55:20 - cmdstanpy - INFO - Chain [2] start processing
+11:55:20 - cmdstanpy - INFO - Chain [1] done processing
+11:55:20 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:55:20 - cmdstanpy - INFO - Chain [2] done processing
+11:55:20 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_008 status=error counts=99/180 ok=90 error=9
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_008: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=28264317', 'data', 'file=/tmp/tmpyw6ah02v/21m1ndrz.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_008/ctdna_joint_kinetics_ratio-20261217115520_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_008/ctdna_joint_kinetics_ratio-20261217115520_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_008/ctdna_joint_kinetics_ratio-20261217115520_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_009 seed=29264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:25 - cmdstanpy - INFO - CmdStan start processing
+11:55:25 - cmdstanpy - INFO - Chain [1] start processing
+11:55:25 - cmdstanpy - INFO - Chain [2] start processing
+11:55:37 - cmdstanpy - INFO - Chain [1] done processing
+11:55:39 - cmdstanpy - INFO - Chain [2] done processing
+11:55:39 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 466 iterations at max treedepth (93.2%)
+	Chain 2 had 23 divergent transitions (4.6%)
+	Chain 2 had 447 iterations at max treedepth (89.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_009 status=ok counts=100/180 ok=91 error=9
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_010 seed=30264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:44 - cmdstanpy - INFO - CmdStan start processing
+11:55:44 - cmdstanpy - INFO - Chain [1] start processing
+11:55:44 - cmdstanpy - INFO - Chain [2] start processing
+11:55:44 - cmdstanpy - INFO - Chain [1] done processing
+11:55:44 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:55:44 - cmdstanpy - INFO - Chain [2] done processing
+11:55:44 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_010 status=error counts=101/180 ok=91 error=10
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_010: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=30264317', 'data', 'file=/tmp/tmpyw6ah02v/c56_aoc3.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_010/ctdna_joint_kinetics_ratio-20261217115544_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_010/ctdna_joint_kinetics_ratio-20261217115544_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_010/ctdna_joint_kinetics_ratio-20261217115544_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_011 seed=31264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:49 - cmdstanpy - INFO - CmdStan start processing
+11:55:49 - cmdstanpy - INFO - Chain [1] start processing
+11:55:49 - cmdstanpy - INFO - Chain [2] start processing
+11:55:49 - cmdstanpy - INFO - Chain [1] done processing
+11:55:49 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:55:49 - cmdstanpy - INFO - Chain [2] done processing
+11:55:49 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_011 status=error counts=102/180 ok=91 error=11
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_011: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=31264317', 'data', 'file=/tmp/tmpyw6ah02v/4vcvlynv.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_011/ctdna_joint_kinetics_ratio-20261217115549_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_011/ctdna_joint_kinetics_ratio-20261217115549_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_011/ctdna_joint_kinetics_ratio-20261217115549_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_012 seed=32264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:55:55 - cmdstanpy - INFO - CmdStan start processing
+11:55:55 - cmdstanpy - INFO - Chain [1] start processing
+11:55:55 - cmdstanpy - INFO - Chain [2] start processing
+11:55:55 - cmdstanpy - INFO - Chain [1] done processing
+11:55:55 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:55:55 - cmdstanpy - INFO - Chain [2] done processing
+11:55:55 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_012 status=error counts=103/180 ok=91 error=12
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_012: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=32264317', 'data', 'file=/tmp/tmpyw6ah02v/isw2dly7.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_012/ctdna_joint_kinetics_ratio-20261217115555_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_012/ctdna_joint_kinetics_ratio-20261217115555_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_012/ctdna_joint_kinetics_ratio-20261217115555_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_013 seed=33264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:56:00 - cmdstanpy - INFO - CmdStan start processing
+11:56:00 - cmdstanpy - INFO - Chain [1] start processing
+11:56:00 - cmdstanpy - INFO - Chain [2] start processing
+11:56:00 - cmdstanpy - INFO - Chain [2] done processing
+11:56:00 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+11:56:00 - cmdstanpy - INFO - Chain [1] done processing
+11:56:00 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_013 status=error counts=104/180 ok=91 error=13
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_013: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=33264317', 'data', 'file=/tmp/tmpyw6ah02v/1x4qngp2.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_013/ctdna_joint_kinetics_ratio-20261217115600_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_013/ctdna_joint_kinetics_ratio-20261217115600_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_013/ctdna_joint_kinetics_ratio-20261217115600_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_014 seed=34264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:56:05 - cmdstanpy - INFO - CmdStan start processing
+11:56:05 - cmdstanpy - INFO - Chain [1] start processing
+11:56:05 - cmdstanpy - INFO - Chain [2] start processing
+11:56:06 - cmdstanpy - INFO - Chain [1] done processing
+11:56:06 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:56:06 - cmdstanpy - INFO - Chain [2] done processing
+11:56:06 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_014 status=error counts=105/180 ok=91 error=14
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_014: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=34264317', 'data', 'file=/tmp/tmpyw6ah02v/e_xckcfv.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_014/ctdna_joint_kinetics_ratio-20261217115605_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_014/ctdna_joint_kinetics_ratio-20261217115605_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_014/ctdna_joint_kinetics_ratio-20261217115605_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_015 seed=35264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:56:11 - cmdstanpy - INFO - CmdStan start processing
+11:56:11 - cmdstanpy - INFO - Chain [1] start processing
+11:56:11 - cmdstanpy - INFO - Chain [2] start processing
+11:56:22 - cmdstanpy - INFO - Chain [1] done processing
+11:56:25 - cmdstanpy - INFO - Chain [2] done processing
+11:56:25 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 326 iterations at max treedepth (65.2%)
+	Chain 2 had 491 iterations at max treedepth (98.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_015 status=ok counts=106/180 ok=92 error=14
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_016 seed=36264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:56:30 - cmdstanpy - INFO - CmdStan start processing
+11:56:30 - cmdstanpy - INFO - Chain [1] start processing
+11:56:30 - cmdstanpy - INFO - Chain [2] start processing
+11:56:30 - cmdstanpy - INFO - Chain [1] done processing
+11:56:30 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:56:30 - cmdstanpy - INFO - Chain [2] done processing
+11:56:30 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_016 status=error counts=107/180 ok=92 error=15
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_016: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=36264317', 'data', 'file=/tmp/tmpyw6ah02v/e2j4wamw.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_016/ctdna_joint_kinetics_ratio-20261217115630_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_016/ctdna_joint_kinetics_ratio-20261217115630_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_016/ctdna_joint_kinetics_ratio-20261217115630_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_017 seed=37264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:56:36 - cmdstanpy - INFO - CmdStan start processing
+11:56:36 - cmdstanpy - INFO - Chain [1] start processing
+11:56:36 - cmdstanpy - INFO - Chain [2] start processing
+11:56:47 - cmdstanpy - INFO - Chain [1] done processing
+11:56:49 - cmdstanpy - INFO - Chain [2] done processing
+11:56:49 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 113 divergent transitions (22.6%)
+	Chain 1 had 301 iterations at max treedepth (60.2%)
+	Chain 2 had 477 iterations at max treedepth (95.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_017 status=ok counts=108/180 ok=93 error=15
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_018 seed=38264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:56:54 - cmdstanpy - INFO - CmdStan start processing
+11:56:54 - cmdstanpy - INFO - Chain [1] start processing
+11:56:54 - cmdstanpy - INFO - Chain [2] start processing
+11:56:55 - cmdstanpy - INFO - Chain [2] done processing
+11:56:56 - cmdstanpy - INFO - Chain [1] done processing
+11:56:56 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 325 divergent transitions (65.0%)
+	Chain 2 had 370 divergent transitions (74.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_018 status=ok counts=109/180 ok=94 error=15
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_019 seed=39264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:57:02 - cmdstanpy - INFO - CmdStan start processing
+11:57:02 - cmdstanpy - INFO - Chain [1] start processing
+11:57:02 - cmdstanpy - INFO - Chain [2] start processing
+11:57:02 - cmdstanpy - INFO - Chain [1] done processing
+11:57:02 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:57:02 - cmdstanpy - INFO - Chain [2] done processing
+11:57:02 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_019 status=error counts=110/180 ok=94 error=16
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_019: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=39264317', 'data', 'file=/tmp/tmpyw6ah02v/qs841dpy.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_019/ctdna_joint_kinetics_ratio-20261217115702_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_019/ctdna_joint_kinetics_ratio-20261217115702_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_019/ctdna_joint_kinetics_ratio-20261217115702_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_020 seed=40264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:57:07 - cmdstanpy - INFO - CmdStan start processing
+11:57:07 - cmdstanpy - INFO - Chain [1] start processing
+11:57:07 - cmdstanpy - INFO - Chain [2] start processing
+11:57:20 - cmdstanpy - INFO - Chain [2] done processing
+11:57:20 - cmdstanpy - INFO - Chain [1] done processing
+11:57:20 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 28 divergent transitions (5.6%)
+	Chain 1 had 451 iterations at max treedepth (90.2%)
+	Chain 2 had 15 divergent transitions (3.0%)
+	Chain 2 had 461 iterations at max treedepth (92.2%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_020 status=ok counts=111/180 ok=95 error=16
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_021 seed=41264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:57:26 - cmdstanpy - INFO - CmdStan start processing
+11:57:26 - cmdstanpy - INFO - Chain [1] start processing
+11:57:26 - cmdstanpy - INFO - Chain [2] start processing
+11:57:36 - cmdstanpy - INFO - Chain [2] done processing
+11:57:38 - cmdstanpy - INFO - Chain [1] done processing
+11:57:38 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 34 divergent transitions (6.8%)
+	Chain 1 had 337 iterations at max treedepth (67.4%)
+	Chain 2 had 120 divergent transitions (24.0%)
+	Chain 2 had 68 iterations at max treedepth (13.6%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_021 status=ok counts=112/180 ok=96 error=16
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_022 seed=42264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:57:44 - cmdstanpy - INFO - CmdStan start processing
+11:57:44 - cmdstanpy - INFO - Chain [1] start processing
+11:57:44 - cmdstanpy - INFO - Chain [2] start processing
+11:57:45 - cmdstanpy - INFO - Chain [2] done processing
+11:57:46 - cmdstanpy - INFO - Chain [1] done processing
+11:57:46 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 320 divergent transitions (64.0%)
+	Chain 2 had 278 divergent transitions (55.6%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_022 status=ok counts=113/180 ok=97 error=16
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_023 seed=43264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:57:52 - cmdstanpy - INFO - CmdStan start processing
+11:57:52 - cmdstanpy - INFO - Chain [1] start processing
+11:57:52 - cmdstanpy - INFO - Chain [2] start processing
+11:58:04 - cmdstanpy - INFO - Chain [2] done processing
+11:58:05 - cmdstanpy - INFO - Chain [1] done processing
+11:58:05 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 1 divergent transitions (0.2%)
+	Chain 1 had 498 iterations at max treedepth (99.6%)
+	Chain 2 had 64 divergent transitions (12.8%)
+	Chain 2 had 280 iterations at max treedepth (56.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_023 status=ok counts=114/180 ok=98 error=16
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_024 seed=44264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:58:11 - cmdstanpy - INFO - CmdStan start processing
+11:58:11 - cmdstanpy - INFO - Chain [1] start processing
+11:58:11 - cmdstanpy - INFO - Chain [2] start processing
+11:58:24 - cmdstanpy - INFO - Chain [1] done processing
+11:58:24 - cmdstanpy - INFO - Chain [2] done processing
+11:58:24 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 14 divergent transitions (2.8%)
+	Chain 1 had 477 iterations at max treedepth (95.4%)
+	Chain 2 had 487 iterations at max treedepth (97.4%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_024 status=ok counts=115/180 ok=99 error=16
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_025 seed=45264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:58:30 - cmdstanpy - INFO - CmdStan start processing
+11:58:30 - cmdstanpy - INFO - Chain [1] start processing
+11:58:30 - cmdstanpy - INFO - Chain [2] start processing
+11:58:30 - cmdstanpy - INFO - Chain [1] done processing
+11:58:30 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:58:30 - cmdstanpy - INFO - Chain [2] done processing
+11:58:30 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_025 status=error counts=116/180 ok=99 error=17
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_025: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=45264317', 'data', 'file=/tmp/tmpyw6ah02v/5pddja5m.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_025/ctdna_joint_kinetics_ratio-20261217115830_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_025/ctdna_joint_kinetics_ratio-20261217115830_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_025/ctdna_joint_kinetics_ratio-20261217115830_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_026 seed=46264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:58:36 - cmdstanpy - INFO - CmdStan start processing
+11:58:36 - cmdstanpy - INFO - Chain [1] start processing
+11:58:36 - cmdstanpy - INFO - Chain [2] start processing
+11:58:36 - cmdstanpy - INFO - Chain [1] done processing
+11:58:36 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:58:36 - cmdstanpy - INFO - Chain [2] done processing
+11:58:36 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_026 status=error counts=117/180 ok=99 error=18
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_026: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=46264317', 'data', 'file=/tmp/tmpyw6ah02v/ystoz0v2.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_026/ctdna_joint_kinetics_ratio-20261217115836_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_026/ctdna_joint_kinetics_ratio-20261217115836_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_026/ctdna_joint_kinetics_ratio-20261217115836_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_027 seed=47264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:58:42 - cmdstanpy - INFO - CmdStan start processing
+11:58:42 - cmdstanpy - INFO - Chain [1] start processing
+11:58:42 - cmdstanpy - INFO - Chain [2] start processing
+11:58:42 - cmdstanpy - INFO - Chain [1] done processing
+11:58:42 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+11:58:42 - cmdstanpy - INFO - Chain [2] done processing
+11:58:42 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_027 status=error counts=118/180 ok=99 error=19
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_027: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=47264317', 'data', 'file=/tmp/tmpyw6ah02v/722v013_.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_027/ctdna_joint_kinetics_ratio-20261217115842_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_027/ctdna_joint_kinetics_ratio-20261217115842_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_027/ctdna_joint_kinetics_ratio-20261217115842_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_028 seed=48264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:58:48 - cmdstanpy - INFO - CmdStan start processing
+11:58:48 - cmdstanpy - INFO - Chain [1] start processing
+11:58:48 - cmdstanpy - INFO - Chain [2] start processing
+11:58:54 - cmdstanpy - INFO - Chain [1] done processing
+11:58:58 - cmdstanpy - INFO - Chain [2] done processing
+11:58:58 - cmdstanpy - WARNING - Some chains may have failed to converge.
+	Chain 1 had 326 divergent transitions (65.2%)
+	Chain 2 had 215 divergent transitions (43.0%)
+	Chain 2 had 55 iterations at max treedepth (11.0%)
+	Use the "diagnose()" method on the CmdStanMCMC object to see further information.
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_028 status=ok counts=119/180 ok=100 error=19
+RUN B3_sparse_d3000_ratio/ratio_s100/rep_029 seed=49264317 config={'chains': 2, 'iter_warmup': 500, 'iter_sampling': 500, 'adapt_delta': 0.95, 'max_treedepth': 10, 'parallel_chains': 2}
+11:59:04 - cmdstanpy - INFO - CmdStan start processing
+11:59:04 - cmdstanpy - INFO - Chain [1] start processing
+11:59:04 - cmdstanpy - INFO - Chain [2] start processing
+11:59:04 - cmdstanpy - INFO - Chain [2] done processing
+11:59:04 - cmdstanpy - ERROR - Chain [2] error: code '1' Operation not permitted
+11:59:04 - cmdstanpy - INFO - Chain [1] done processing
+11:59:04 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+DONE B3_sparse_d3000_ratio/ratio_s100/rep_029 status=error counts=120/180 ok=100 error=20
+ERROR_SHARD B3_sparse_d3000_ratio/ratio_s100/rep_029: RuntimeError("Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=49264317', 'data', 'file=/tmp/tmpyw6ah02v/4y33h3yk.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_029/ctdna_joint_kinetics_ratio-20261217115904_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_029/ctdna_joint_kinetics_ratio-20261217115904_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_029/ctdna_joint_kinetics_ratio-20261217115904_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!")
+FINAL_CHECKPOINT {"expected": 180, "json": 120, "ok": 100, "error": 20, "remaining": 60}
+[phase4] batch B3 finish utc=2026-12-17T03:59:17Z

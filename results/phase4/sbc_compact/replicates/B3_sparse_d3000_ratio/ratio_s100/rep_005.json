@@ -1,0 +1,448 @@
+{
+  "schema_version": "ctdna_phase4_compact_replicate_v1",
+  "run_id": "phase4_compact_180_20261217",
+  "run_kind": "new_complete_compact_rerun_not_resume_of_lost_480",
+  "status": "error",
+  "created_utc": "2026-12-17T03:55:05Z",
+  "duration_sec": 0.10097837448120117,
+  "job": {
+    "batch_idx": 3,
+    "batch": "sparse_d3000_ratio",
+    "role": "primary",
+    "rep": 5,
+    "job_key": "B3_sparse_d3000_ratio/ratio_s100/rep_005",
+    "relpath": "replicates/B3_sparse_d3000_ratio/ratio_s100/rep_005.json",
+    "model": "ratio",
+    "density": "sparse_0_14_28_42d",
+    "hours": [
+      0.0,
+      336.0,
+      672.0,
+      1008.0
+    ],
+    "depth": 3000,
+    "prior_strength": 100,
+    "n_rep": 30,
+    "censor_k": 5,
+    "seed": 25264317
+  },
+  "config": {
+    "chains": 2,
+    "iter_warmup": 500,
+    "iter_sampling": 500,
+    "adapt_delta": 0.95,
+    "max_treedepth": 10,
+    "parallel_chains": 2
+  },
+  "gate": {
+    "max_rhat": 1.01,
+    "core_target_min_ess_bulk": 200.0,
+    "coverage_lo": 0.8,
+    "coverage_hi": 1.0,
+    "shrink_estimable": 0.5,
+    "shrink_uninformative": 0.2,
+    "max_bad_diag_rep_frac": 0.1,
+    "ridge_abs_corr": 0.95,
+    "ridge_strong_rep_frac": 0.5
+  },
+  "code_hashes": {
+    "driver": "b1b9b213de689e12d1589456b47294a005e56ba83ebf28c3e95f9644e2473518",
+    "ratio_stan": "2e58cde12cef57ca59fdea5fa7784426af9e64a0775e2f21d96b0efbb0e4b0c5",
+    "ridge_stan": "caff63c396c396b06dfbf7055a670ea6b8a225d6c2c155dad41e3211f7edc093"
+  },
+  "error": "RuntimeError(\"Error during sampling:\\n\\nCommand and output files:\\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\\n cmd (chain 1):\\n\\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=25264317', 'data', 'file=/tmp/tmpyw6ah02v/0u9_rchm.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\\n retcodes=[1, 1]\\n per-chain output files (showing chain 1 only):\\n csv_file:\\n\\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_1.csv\\n console_msgs (if any):\\n\\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_0-stdout.txt\\nConsider re-running with show_console=True if the above output is unclear!\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/methods/run_sbc_validation.py\", line 662, in execute_job\n    fit = model.sample(\n        data=stan_data,\n    ...<10 lines>...\n        output_dir=str(csv_dir),\n    )\n  File \"/home/trae/.local/lib/python3.13/site-packages/cmdstanpy/model.py\", line 1180, in sample\n    raise RuntimeError(msg)\nRuntimeError: Error during sampling:\n\nCommand and output files:\nRunSet: chains=2, chain_ids=[1, 2], num_processes=2\n cmd (chain 1):\n\t['/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio', 'id=1', 'random', 'seed=25264317', 'data', 'file=/tmp/tmpyw6ah02v/0u9_rchm.json', 'output', 'file=/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_1.csv', 'refresh=1000', 'method=sample', 'num_samples=500', 'num_warmup=500', 'algorithm=hmc', 'engine=nuts', 'max_depth=10', 'adapt', 'engaged=1', 'delta=0.95']\n retcodes=[1, 1]\n per-chain output files (showing chain 1 only):\n csv_file:\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_1.csv\n console_msgs (if any):\n\t/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/results/phase4/sbc_compact/cmdstan_csv/B3_sparse_d3000_ratio/ratio_s100/rep_005/ctdna_joint_kinetics_ratio-20261217115505_0-stdout.txt\nConsider re-running with show_console=True if the above output is unclear!\n",
+  "truth": {
+    "A_S0": 0.044063052236441046,
+    "log_q0": 0.5103985407153157,
+    "q0": 1.6659550135605152,
+    "A_R0": 0.07340706278607784,
+    "r_S": -0.1981966133248459,
+    "d_r": 0.22595636905067046,
+    "r_R": 0.027759755725824564,
+    "pi": 0.13757045278049068,
+    "eps_tech": [
+      0.0006938828100469596,
+      0.019796608210079003,
+      0.003126225844468633,
+      0.0029682696409786815,
+      0.018051701253336945,
+      6.556543980094099e-05,
+      0.00044555682487161275,
+      0.004339689109343139,
+      0.003299348799394739,
+      7.026734735259087e-07,
+      0.004251273893170624,
+      0.0002975530188231278
+    ],
+    "alpha_tech": 0.5,
+    "beta_tech": 99.8,
+    "z_R_loci": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fixed_design_note": "First four loci are R by design; pi is not the clone-label draw."
+  },
+  "sim_diagnostics": {
+    "n_censored_obs": 12,
+    "frac_censored_obs": 0.25,
+    "n_zero_obs": 7,
+    "y_min": 0,
+    "y_max": 1537,
+    "p_min": 7.026739735259087e-07,
+    "p_max": 0.5,
+    "clone_tf_min": 1.000000000000001e-12,
+    "clone_tf_max": 0.999999999999,
+    "depth_constant": 3000,
+    "censor_rule": "cens=1 iff Y <= k=5; censor_upper=k per observation"
+  },
+  "stan_data": {
+    "T": 4,
+    "hours": [
+      0.0,
+      336.0,
+      672.0,
+      1008.0
+    ],
+    "J": 12,
+    "D": [
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      [
+        3000,
+        3000,
+        3000,
+        3000
+      ]
+    ],
+    "Y": [
+      [
+        126,
+        1512,
+        1535,
+        1496
+      ],
+      [
+        191,
+        1451,
+        1458,
+        1537
+      ],
+      [
+        118,
+        1474,
+        1498,
+        1505
+      ],
+      [
+        115,
+        1507,
+        1449,
+        1511
+      ],
+      [
+        126,
+        43,
+        50,
+        54
+      ],
+      [
+        76,
+        0,
+        0,
+        0
+      ],
+      [
+        72,
+        1,
+        2,
+        1
+      ],
+      [
+        82,
+        15,
+        13,
+        10
+      ],
+      [
+        81,
+        12,
+        11,
+        7
+      ],
+      [
+        58,
+        0,
+        0,
+        0
+      ],
+      [
+        84,
+        18,
+        11,
+        14
+      ],
+      [
+        72,
+        0,
+        2,
+        1
+      ]
+    ],
+    "cens": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "censor_upper": [
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ]
+    ],
+    "alpha_tech": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "beta_tech": [
+      99.8,
+      99.8,
+      99.8,
+      99.8,
+      99.8,
+      99.8,
+      99.8,
+      99.8,
+      99.8,
+      99.8,
+      99.8,
+      99.8
+    ],
+    "use_frag_lik": 0,
+    "tf_frag_obs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tf_frag_se": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}
