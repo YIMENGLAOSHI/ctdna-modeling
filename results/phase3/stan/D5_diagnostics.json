@@ -1,0 +1,47 @@
+{
+  "n_draws": 4000,
+  "nan_rows_any_param": 0,
+  "nan_cells": 0,
+  "nan_by_column": {},
+  "divergent_transitions": 0,
+  "max_treedepth_observed": 4,
+  "iterations_at_max_treedepth_10": 0,
+  "rhat_max": 1.00323,
+  "rhat_over_1_01": 0,
+  "ess_bulk_min": 1764.46,
+  "ess_tail_min": 1959.4,
+  "scale_extremes": {},
+  "recovery": [
+    {
+      "parameter": "k",
+      "truth": 0.35,
+      "posterior_median": 0.349293035,
+      "rel_bias_median": -0.002019900000000011,
+      "crI95_low": 0.3371124175,
+      "crI95_high": 0.361648887,
+      "covered": true,
+      "width_ratio_high_over_low": 1.0727842352469854
+    },
+    {
+      "parameter": "rS",
+      "truth": 24.5,
+      "posterior_median": 24.143909,
+      "rel_bias_median": -0.014534326530612216,
+      "crI95_low": 20.727317475,
+      "crI95_high": 28.035150150000003,
+      "covered": true,
+      "width_ratio_high_over_low": 1.3525701135139294
+    },
+    {
+      "parameter": "rR",
+      "truth": 10.5,
+      "posterior_median": 9.8119994,
+      "rel_bias_median": -0.06552386666666672,
+      "crI95_low": 7.6926648725,
+      "crI95_high": 12.212025125,
+      "covered": true,
+      "width_ratio_high_over_low": 1.5874895536728713
+    }
+  ],
+  "sampling_completed": true
+}

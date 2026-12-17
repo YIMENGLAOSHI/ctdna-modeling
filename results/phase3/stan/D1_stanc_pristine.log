@@ -1,0 +1,17 @@
+$ /home/trae/.cmdstan/cmdstan-2.40.0/bin/stanc --warn-uninitialized /tmp/stan_diag_a34ew63r/pristine.stan
+exit_code=1
+--- stdout ---
+
+--- stderr ---
+Semantic error in '/tmp/stan_diag_a34ew63r/pristine.stan', line 38, column 19 to column 22:
+   -------------------------------------------------
+    36:    int<lower=0> N_lcens;       // 左删失条数
+    37:    array[N_obs] int pat;
+    38:    array[N_obs] int var;       // 1=R突变, 0=S背景
+                            ^
+    39:    array[N_obs] int day;
+    40:    array[N_obs] int is_lcens;
+   -------------------------------------------------
+
+Identifier "var" clashes with reserved keyword.
+

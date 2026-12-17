@@ -1,0 +1,199 @@
+{
+  "stage_utc": "2026-12-16T23:53:51.439044+00:00",
+  "cmdstan_path": "/home/trae/.cmdstan/cmdstan-2.40.0",
+  "orig_stan_sha256": "ee86d284c46987e72fdf12c79824b4293adab8e9d7756aa21151cf97ef97210f",
+  "patch_0002_sha256": "b9550749ea9c791d98fb75fc94924e68dc577211178b4f318e4fd975ef1cd174",
+  "v2_stan_sha256": "ac7109809eb7fa1a4ad9c681fb9643a153eca5a08fe4dae365695ee5987f5192",
+  "D1_pristine_stanc": {
+    "exit_code": 1,
+    "stdout_tail": "",
+    "stderr_tail": "Semantic error in '/tmp/stan_diag_a34ew63r/pristine.stan', line 38, column 19 to column 22:\n   -------------------------------------------------\n    36:    int<lower=0> N_lcens;       // 左删失条数\n    37:    array[N_obs] int pat;\n    38:    array[N_obs] int var;       // 1=R突变, 0=S背景\n                            ^\n    39:    array[N_obs] int day;\n    40:    array[N_obs] int is_lcens;\n   -------------------------------------------------\n\nIdentifier \"var\" clashes with reserved keyword.\n"
+  },
+  "D2_renamed_compile": {
+    "compile_exit": 0,
+    "compile_utc": "2026-12-16T23:53:51.479595+00:00",
+    "stan_sha256_patched": "5289dc9bc16a895d61c2e6e6b668aaeeeb65556ede86a80d50b74a09350f2391",
+    "binary_path_in_temp": "/tmp/stan_diag_a34ew63r/p2/code/stan/two_clone_ctdna",
+    "binary_size_bytes": 2748224,
+    "cmdstan_version": "/home/trae/.cmdstan/cmdstan-2.40.0",
+    "stanc_version": "stanc3 v2.40.0 (Unix)"
+  },
+  "D3_degenerate_minimal": {
+    "n_draws": 150,
+    "nan_rows_any_param": 0,
+    "nan_cells": 0,
+    "nan_by_column": {},
+    "divergent_transitions": 115,
+    "max_treedepth_observed": 10,
+    "iterations_at_max_treedepth_10": 8,
+    "rhat_max": 2.05459,
+    "rhat_over_1_01": 27,
+    "ess_bulk_min": 1.41476,
+    "ess_tail_min": 19.5298,
+    "scale_extremes": {
+      "sig_dS": {
+        "max_abs": 183.00453,
+        "median": 36.211175499999996,
+        "nan_draws": 0
+      },
+      "sig_dR": {
+        "max_abs": 3.2767576e+22,
+        "median": 3.78764225e+17,
+        "nan_draws": 0
+      },
+      "sig_db": {
+        "max_abs": 5346.8192,
+        "median": 894.75444,
+        "nan_draws": 0
+      },
+      "sig_fR0": {
+        "max_abs": 30.830364,
+        "median": 9.21479555,
+        "nan_draws": 0
+      },
+      "sig_rS": {
+        "max_abs": 0.94997794,
+        "median": 0.39771314,
+        "nan_draws": 0
+      },
+      "sig_eta": {
+        "max_abs": 0.65076893,
+        "median": 0.140273135,
+        "nan_draws": 0
+      }
+    },
+    "sampling_completed": true
+  },
+  "D4_original_model_clean_sim": {
+    "n_draws": 500,
+    "nan_rows_any_param": 0,
+    "nan_cells": 0,
+    "nan_by_column": {},
+    "divergent_transitions": 491,
+    "max_treedepth_observed": 9,
+    "iterations_at_max_treedepth_10": 0,
+    "rhat_max": 3.61045,
+    "rhat_over_1_01": 25,
+    "ess_bulk_min": 2.33739,
+    "ess_tail_min": 250.0,
+    "scale_extremes": {
+      "sig_dS": {
+        "max_abs": 1239447600000000.0,
+        "median": 95987920058229.22,
+        "nan_draws": 0
+      },
+      "sig_dR": {
+        "max_abs": 1.7830817e+308,
+        "median": 3.6941862e+306,
+        "nan_draws": 0
+      },
+      "sig_db": {
+        "max_abs": 1.6721669e+308,
+        "median": 2.8394313e+95,
+        "nan_draws": 0
+      },
+      "sig_fR0": {
+        "max_abs": 3.9807297e+210,
+        "median": 4.3002246e+63,
+        "nan_draws": 0
+      },
+      "sig_rS": {
+        "max_abs": 0.46774432,
+        "median": 0.314229275,
+        "nan_draws": 0
+      },
+      "sig_eta": {
+        "max_abs": 0.36191879,
+        "median": 0.19171152000000002,
+        "nan_draws": 0
+      }
+    },
+    "sampling_completed": true
+  },
+  "D4_truth": {
+    "rS": 0.02,
+    "rR": 0.017,
+    "dS": 0.09,
+    "dR": 0.009000000000000001,
+    "db": 0.002,
+    "fR0": 0.0001,
+    "days": [
+      0,
+      5,
+      10,
+      20,
+      40,
+      59
+    ],
+    "tf_schedule": {
+      "0": 0.16,
+      "5": 0.12,
+      "10": 0.08,
+      "20": 0.05,
+      "40": 0.02,
+      "59": 0.01
+    },
+    "trajectory_first_last": {
+      "day0": [
+        0.9999,
+        0.0001
+      ],
+      "day59": [
+        0.009369152160460342,
+        0.00011596419662676877
+      ]
+    }
+  },
+  "D5_v2_golden": {
+    "n_draws": 4000,
+    "nan_rows_any_param": 0,
+    "nan_cells": 0,
+    "nan_by_column": {},
+    "divergent_transitions": 0,
+    "max_treedepth_observed": 4,
+    "iterations_at_max_treedepth_10": 0,
+    "rhat_max": 1.00323,
+    "rhat_over_1_01": 0,
+    "ess_bulk_min": 1764.46,
+    "ess_tail_min": 1959.4,
+    "scale_extremes": {},
+    "recovery": [
+      {
+        "parameter": "k",
+        "truth": 0.35,
+        "posterior_median": 0.349293035,
+        "rel_bias_median": -0.002019900000000011,
+        "crI95_low": 0.3371124175,
+        "crI95_high": 0.361648887,
+        "covered": true,
+        "width_ratio_high_over_low": 1.0727842352469854
+      },
+      {
+        "parameter": "rS",
+        "truth": 24.5,
+        "posterior_median": 24.143909,
+        "rel_bias_median": -0.014534326530612216,
+        "crI95_low": 20.727317475,
+        "crI95_high": 28.035150150000003,
+        "covered": true,
+        "width_ratio_high_over_low": 1.3525701135139294
+      },
+      {
+        "parameter": "rR",
+        "truth": 10.5,
+        "posterior_median": 9.8119994,
+        "rel_bias_median": -0.06552386666666672,
+        "crI95_low": 7.6926648725,
+        "crI95_high": 12.212025125,
+        "covered": true,
+        "width_ratio_high_over_low": 1.5874895536728713
+      }
+    ],
+    "sampling_completed": true
+  },
+  "verdict": {
+    "original_model_samplable_on_minimal_sim": false,
+    "diagnostic_v2_valid_on_golden_synthetic": true,
+    "statement": "原 two_clone_ctdna.stan 存在保留字编译错误（0002 可修）；改名后在最小/干净模拟数据上仍出现 NaN 与尺度爆炸，根因是 4 个尺度参数无先验、N_pat=1 下 20+ 参数不可分离、似然未使用 var 分支。诊断缩减模型 v2 仅在充分黄金窗口合成设计上通过 Rhat/ESS/发散与真值覆盖；这不构成对原模型或真实 4 行患者数据的科学验证。"
+  }
+}

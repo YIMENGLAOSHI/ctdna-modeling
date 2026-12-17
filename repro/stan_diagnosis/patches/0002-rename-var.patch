@@ -1,0 +1,12 @@
+diff --git a/code/stan/two_clone_ctdna.stan b/code/stan/two_clone_ctdna.stan
+--- a/code/stan/two_clone_ctdna.stan
++++ b/code/stan/two_clone_ctdna.stan
+@@ -35,7 +35,7 @@
+   int<lower=1> N_var;         // 唯一突变数 (这里 R 突变=1)
+   int<lower=0> N_lcens;       // 左删失条数
+   array[N_obs] int pat;
+-  array[N_obs] int var;       // 1=R突变, 0=S背景
++  array[N_obs] int var_idx;       // 1=R突变, 0=S背景
+   array[N_obs] int day;
+   array[N_obs] int is_lcens;
+   array[N_obs] real alt_reads;

@@ -18,6 +18,11 @@ venv/
 # 大体积列式/中间数据（派生汇总表 data/processed/*.csv 不受影响）
 *.parquet
 
+# Stan 诊断就地编译产物（原模型在系统临时目录构建；v2 在仓内 models/ 编译）
+repro/stan_diagnosis/models/two_clone_diagnostic_v2
+repro/stan_diagnosis/models/*.hpp
+results/phase3/stan/draws/
+
 # 系统/编辑器
 .DS_Store
 *.swp

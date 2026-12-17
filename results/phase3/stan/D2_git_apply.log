@@ -1,0 +1,4 @@
+exit_code=0
+
+Checking patch code/stan/two_clone_ctdna.stan...
+Applied patch code/stan/two_clone_ctdna.stan cleanly.

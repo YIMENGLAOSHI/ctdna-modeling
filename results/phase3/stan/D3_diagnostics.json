@@ -1,0 +1,46 @@
+{
+  "n_draws": 150,
+  "nan_rows_any_param": 0,
+  "nan_cells": 0,
+  "nan_by_column": {},
+  "divergent_transitions": 115,
+  "max_treedepth_observed": 10,
+  "iterations_at_max_treedepth_10": 8,
+  "rhat_max": 2.05459,
+  "rhat_over_1_01": 27,
+  "ess_bulk_min": 1.41476,
+  "ess_tail_min": 19.5298,
+  "scale_extremes": {
+    "sig_dS": {
+      "max_abs": 183.00453,
+      "median": 36.211175499999996,
+      "nan_draws": 0
+    },
+    "sig_dR": {
+      "max_abs": 3.2767576e+22,
+      "median": 3.78764225e+17,
+      "nan_draws": 0
+    },
+    "sig_db": {
+      "max_abs": 5346.8192,
+      "median": 894.75444,
+      "nan_draws": 0
+    },
+    "sig_fR0": {
+      "max_abs": 30.830364,
+      "median": 9.21479555,
+      "nan_draws": 0
+    },
+    "sig_rS": {
+      "max_abs": 0.94997794,
+      "median": 0.39771314,
+      "nan_draws": 0
+    },
+    "sig_eta": {
+      "max_abs": 0.65076893,
+      "median": 0.140273135,
+      "nan_draws": 0
+    }
+  },
+  "sampling_completed": true
+}

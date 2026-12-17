@@ -1,0 +1,1586 @@
+[D1] pristine stanc rc = 1
+[D2] renamed compile OK 2748224
+Chain [1] method = sample (Default)
+Chain [1] sample
+Chain [1] num_samples = 150
+Chain [1] num_warmup = 150
+Chain [1] save_warmup = false (Default)
+Chain [1] thin = 1 (Default)
+Chain [1] adapt
+Chain [1] engaged = true (Default)
+Chain [1] gamma = 0.05 (Default)
+Chain [1] delta = 0.8 (Default)
+Chain [1] kappa = 0.75 (Default)
+Chain [1] t0 = 10 (Default)
+Chain [1] init_buffer = 75 (Default)
+Chain [1] term_buffer = 50 (Default)
+Chain [1] window = 25 (Default)
+Chain [1] save_metric = false (Default)
+Chain [1] algorithm = hmc (Default)
+Chain [1] hmc
+Chain [1] engine = nuts (Default)
+Chain [1] nuts
+Chain [1] max_depth = 10 (Default)
+Chain [1] metric = diag_e (Default)
+Chain [1] metric_file =  (Default)
+Chain [1] stepsize = 1 (Default)
+Chain [1] stepsize_jitter = 0 (Default)
+Chain [1] num_chains = 1 (Default)
+Chain [1] id = 1 (Default)
+Chain [1] data
+Chain [1] file = /tmp/tmpfxroz9qo/347ilbpk.json
+Chain [1] init = 2 (Default)
+Chain [1] random
+Chain [1] seed = 12345
+Chain [1] output
+Chain [1] file = /tmp/tmpfxroz9qo/two_clone_ctdnae3_pw01g/two_clone_ctdna-20261217075427.csv
+Chain [1] diagnostic_file =  (Default)
+Chain [1] refresh = 100 (Default)
+Chain [1] sig_figs = 8 (Default)
+Chain [1] profile_file = profile.csv (Default)
+Chain [1] save_cmdstan_config = false (Default)
+Chain [1] num_threads = 1 (Default)
+Chain [1] 
+Chain [1] 
+Chain [1] Gradient evaluation took 6.1e-05 seconds
+Chain [1] 1000 transitions using 10 leapfrog steps per transition would take 0.61 seconds.
+Chain [1] Adjust your expectations accordingly!
+Chain [1] 
+Chain [1] 
+Chain [1] Iteration:   1 / 300 [  0%]  (Warmup)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Iteration: 100 / 300 [ 33%]  (Warmup)
+Chain [1] Iteration: 151 / 300 [ 50%]  (Sampling)
+Chain [1] Iteration: 250 / 300 [ 83%]  (Sampling)
+Chain [1] Iteration: 300 / 300 [100%]  (Sampling)
+Chain [1] 
+Chain [1] Elapsed Time: 0.284 seconds (Warm-up)
+Chain [1] 0.177 seconds (Sampling)
+Chain [1] 0.461 seconds (Total)
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+[write] /workspace/ctdna-modeling/results/phase3/stan/D3_diagnostics.json
+[D3] {"n_draws": 150, "nan_rows_any_param": 0, "nan_cells": 0, "nan_by_column": {}, "divergent_transitions": 115, "max_treedepth_observed": 10, "iterations_at_max_treedepth_10": 8, "rhat_max": 2.05459, "rhat_over_1_01": 27, "ess_bulk_min": 1.41476, "ess_tail_min": 19.5298, "sampling_completed": true}
+Chain [1] method = sample (Default)
+Chain [1] sample
+Chain [1] num_samples = 250
+Chain [1] num_warmup = 250
+Chain [1] save_warmup = false (Default)
+Chain [1] thin = 1 (Default)
+Chain [1] adapt
+Chain [1] engaged = true (Default)
+Chain [2] method = sample (Default)
+Chain [2] sample
+Chain [2] num_samples = 250
+Chain [2] num_warmup = 250
+Chain [2] save_warmup = false (Default)
+Chain [2] thin = 1 (Default)
+Chain [2] adapt
+Chain [2] engaged = true (Default)
+Chain [2] gamma = 0.05 (Default)
+Chain [2] delta = 0.9
+Chain [2] kappa = 0.75 (Default)
+Chain [1] gamma = 0.05 (Default)
+Chain [1] delta = 0.9
+Chain [1] kappa = 0.75 (Default)
+Chain [1] t0 = 10 (Default)
+Chain [1] init_buffer = 75 (Default)
+Chain [1] term_buffer = 50 (Default)
+Chain [2] t0 = 10 (Default)
+Chain [2] init_buffer = 75 (Default)
+Chain [2] term_buffer = 50 (Default)
+Chain [2] window = 25 (Default)
+Chain [2] save_metric = false (Default)
+Chain [2] algorithm = hmc (Default)
+Chain [2] hmc
+Chain [2] engine = nuts (Default)
+Chain [2] nuts
+Chain [2] max_depth = 10 (Default)
+Chain [1] window = 25 (Default)
+Chain [1] save_metric = false (Default)
+Chain [1] algorithm = hmc (Default)
+Chain [1] hmc
+Chain [1] engine = nuts (Default)
+Chain [1] nuts
+Chain [1] max_depth = 10 (Default)
+Chain [1] metric = diag_e (Default)
+Chain [1] metric_file =  (Default)
+Chain [2] metric = diag_e (Default)
+Chain [2] metric_file =  (Default)
+Chain [2] stepsize = 1 (Default)
+Chain [2] stepsize_jitter = 0 (Default)
+Chain [2] num_chains = 1 (Default)
+Chain [2] id = 2
+Chain [2] data
+Chain [2] file = /tmp/tmpfxroz9qo/jhabvp6g.json
+Chain [2] init = 2 (Default)
+Chain [2] random
+Chain [2] seed = 20261217
+Chain [2] output
+Chain [1] stepsize = 1 (Default)
+Chain [1] stepsize_jitter = 0 (Default)
+Chain [1] num_chains = 1 (Default)
+Chain [1] id = 1 (Default)
+Chain [1] data
+Chain [1] file = /tmp/tmpfxroz9qo/jhabvp6g.json
+Chain [1] init = 2 (Default)
+Chain [1] random
+Chain [1] seed = 20261217
+Chain [1] output
+Chain [1] file = /tmp/tmpfxroz9qo/two_clone_ctdna3oixyx6n/two_clone_ctdna-20261217075428_1.csv
+Chain [2] file = /tmp/tmpfxroz9qo/two_clone_ctdna3oixyx6n/two_clone_ctdna-20261217075428_2.csv
+Chain [2] diagnostic_file =  (Default)
+Chain [2] refresh = 100 (Default)
+Chain [2] sig_figs = 8 (Default)
+Chain [2] profile_file = profile.csv (Default)
+Chain [2] save_cmdstan_config = false (Default)
+Chain [2] num_threads = 1 (Default)
+Chain [2] 
+Chain [1] diagnostic_file =  (Default)
+Chain [1] refresh = 100 (Default)
+Chain [1] sig_figs = 8 (Default)
+Chain [1] profile_file = profile.csv (Default)
+Chain [1] save_cmdstan_config = false (Default)
+Chain [1] num_threads = 1 (Default)
+Chain [1] 
+Chain [2] 
+Chain [2] Gradient evaluation took 0.000112 seconds
+Chain [2] 1000 transitions using 10 leapfrog steps per transition would take 1.12 seconds.
+Chain [2] Adjust your expectations accordingly!
+Chain [2] 
+Chain [2] 
+Chain [1] 
+Chain [1] Gradient evaluation took 5.2e-05 seconds
+Chain [1] 1000 transitions using 10 leapfrog steps per transition would take 0.52 seconds.
+Chain [1] Adjust your expectations accordingly!
+Chain [1] 
+Chain [1] 
+Chain [2] Iteration:   1 / 500 [  0%]  (Warmup)
+Chain [1] Iteration:   1 / 500 [  0%]  (Warmup)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dS[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 85, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Iteration: 100 / 500 [ 20%]  (Warmup)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Iteration: 100 / 500 [ 20%]  (Warmup)
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Iteration: 200 / 500 [ 40%]  (Warmup)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Iteration: 251 / 500 [ 50%]  (Sampling)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Iteration: 200 / 500 [ 40%]  (Warmup)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Iteration: 350 / 500 [ 70%]  (Sampling)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Iteration: 450 / 500 [ 90%]  (Sampling)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Iteration: 500 / 500 [100%]  (Sampling)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] 
+Chain [2] Elapsed Time: 0.087 seconds (Warm-up)
+Chain [2] 0.025 seconds (Sampling)
+Chain [2] 0.112 seconds (Total)
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Iteration: 251 / 500 [ 50%]  (Sampling)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Iteration: 350 / 500 [ 70%]  (Sampling)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Iteration: 450 / 500 [ 90%]  (Sampling)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_ctdna_model_namespace::log_prob: dR[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_ctdna.stan', line 86, column 2 to column 28)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Iteration: 500 / 500 [100%]  (Sampling)
+Chain [1] 
+Chain [1]  Elapsed Time: 0.157 seconds (Warm-up)
+Chain [1]                0.219 seconds (Sampling)
+Chain [1]                0.376 seconds (Total)
+Chain [1] 
+Chain [1] 
+[write] /workspace/ctdna-modeling/results/phase3/stan/D4_diagnostics.json
+[D4] done completed = True
+Chain [4] method = sample (Default)
+Chain [2] method = sample (Default)
+Chain [2] sample
+Chain [2] num_samples = 1000 (Default)
+Chain [2] num_warmup = 1000 (Default)
+Chain [2] save_warmup = false (Default)
+Chain [2] thin = 1 (Default)
+Chain [2] adapt
+Chain [2] engaged = true (Default)
+Chain [2] gamma = 0.05 (Default)
+Chain [2] delta = 0.95
+Chain [2] kappa = 0.75 (Default)
+Chain [2] t0 = 10 (Default)
+Chain [2] init_buffer = 75 (Default)
+Chain [2] term_buffer = 50 (Default)
+Chain [2] window = 25 (Default)
+Chain [2] save_metric = false (Default)
+Chain [2] algorithm = hmc (Default)
+Chain [2] hmc
+Chain [2] engine = nuts (Default)
+Chain [2] nuts
+Chain [2] max_depth = 10 (Default)
+Chain [2] metric = diag_e (Default)
+Chain [2] metric_file =  (Default)
+Chain [2] stepsize = 1 (Default)
+Chain [2] stepsize_jitter = 0 (Default)
+Chain [2] num_chains = 1 (Default)
+Chain [2] id = 2
+Chain [2] data
+Chain [2] file = /tmp/tmpfxroz9qo/i5h8yumi.json
+Chain [2] init = 2 (Default)
+Chain [2] random
+Chain [2] seed = 20261217
+Chain [2] output
+Chain [2] file = /tmp/tmpfxroz9qo/two_clone_diagnostic_v2k9kp55zk/two_clone_diagnostic_v2-20261217075428_2.csv
+Chain [2] diagnostic_file =  (Default)
+Chain [2] refresh = 100 (Default)
+Chain [2] sig_figs = 8 (Default)
+Chain [2] profile_file = profile.csv (Default)
+Chain [2] save_cmdstan_config = false (Default)
+Chain [2] num_threads = 1 (Default)
+Chain [2] 
+Chain [4] sample
+Chain [4] num_samples = 1000 (Default)
+Chain [4] num_warmup = 1000 (Default)
+Chain [4] save_warmup = false (Default)
+Chain [4] thin = 1 (Default)
+Chain [4] adapt
+Chain [4] engaged = true (Default)
+Chain [4] gamma = 0.05 (Default)
+Chain [4] delta = 0.95
+Chain [4] kappa = 0.75 (Default)
+Chain [4] t0 = 10 (Default)
+Chain [4] init_buffer = 75 (Default)
+Chain [4] term_buffer = 50 (Default)
+Chain [4] window = 25 (Default)
+Chain [4] save_metric = false (Default)
+Chain [4] algorithm = hmc (Default)
+Chain [4] hmc
+Chain [4] engine = nuts (Default)
+Chain [4] nuts
+Chain [4] max_depth = 10 (Default)
+Chain [4] metric = diag_e (Default)
+Chain [4] metric_file =  (Default)
+Chain [4] stepsize = 1 (Default)
+Chain [4] stepsize_jitter = 0 (Default)
+Chain [4] num_chains = 1 (Default)
+Chain [4] id = 4
+Chain [4] data
+Chain [4] file = /tmp/tmpfxroz9qo/i5h8yumi.json
+Chain [4] init = 2 (Default)
+Chain [4] random
+Chain [4] seed = 20261217
+Chain [4] output
+Chain [4] file = /tmp/tmpfxroz9qo/two_clone_diagnostic_v2k9kp55zk/two_clone_diagnostic_v2-20261217075428_4.csv
+Chain [4] diagnostic_file =  (Default)
+Chain [4] refresh = 100 (Default)
+Chain [4] sig_figs = 8 (Default)
+Chain [4] profile_file = profile.csv (Default)
+Chain [4] save_cmdstan_config = false (Default)
+Chain [4] num_threads = 1 (Default)
+Chain [4] 
+Chain [3] method = sample (Default)
+Chain [3] sample
+Chain [3] num_samples = 1000 (Default)
+Chain [3] num_warmup = 1000 (Default)
+Chain [3] save_warmup = false (Default)
+Chain [3] thin = 1 (Default)
+Chain [3] adapt
+Chain [3] engaged = true (Default)
+Chain [3] gamma = 0.05 (Default)
+Chain [3] delta = 0.95
+Chain [3] kappa = 0.75 (Default)
+Chain [3] t0 = 10 (Default)
+Chain [3] init_buffer = 75 (Default)
+Chain [3] term_buffer = 50 (Default)
+Chain [3] window = 25 (Default)
+Chain [3] save_metric = false (Default)
+Chain [3] algorithm = hmc (Default)
+Chain [3] hmc
+Chain [3] engine = nuts (Default)
+Chain [3] nuts
+Chain [3] max_depth = 10 (Default)
+Chain [3] metric = diag_e (Default)
+Chain [3] metric_file =  (Default)
+Chain [3] stepsize = 1 (Default)
+Chain [3] stepsize_jitter = 0 (Default)
+Chain [3] num_chains = 1 (Default)
+Chain [3] id = 3
+Chain [3] data
+Chain [3] file = /tmp/tmpfxroz9qo/i5h8yumi.json
+Chain [3] init = 2 (Default)
+Chain [3] random
+Chain [3] seed = 20261217
+Chain [3] output
+Chain [3] file = /tmp/tmpfxroz9qo/two_clone_diagnostic_v2k9kp55zk/two_clone_diagnostic_v2-20261217075428_3.csv
+Chain [3] diagnostic_file =  (Default)
+Chain [3] refresh = 100 (Default)
+Chain [3] sig_figs = 8 (Default)
+Chain [3] profile_file = profile.csv (Default)
+Chain [3] save_cmdstan_config = false (Default)
+Chain [3] num_threads = 1 (Default)
+Chain [3] 
+Chain [1] method = sample (Default)
+Chain [1] sample
+Chain [1] num_samples = 1000 (Default)
+Chain [1] num_warmup = 1000 (Default)
+Chain [1] save_warmup = false (Default)
+Chain [1] thin = 1 (Default)
+Chain [1] adapt
+Chain [1] engaged = true (Default)
+Chain [1] gamma = 0.05 (Default)
+Chain [1] delta = 0.95
+Chain [1] kappa = 0.75 (Default)
+Chain [1] t0 = 10 (Default)
+Chain [1] init_buffer = 75 (Default)
+Chain [1] term_buffer = 50 (Default)
+Chain [1] window = 25 (Default)
+Chain [1] save_metric = false (Default)
+Chain [1] algorithm = hmc (Default)
+Chain [1] hmc
+Chain [1] engine = nuts (Default)
+Chain [1] nuts
+Chain [1] max_depth = 10 (Default)
+Chain [1] metric = diag_e (Default)
+Chain [1] metric_file =  (Default)
+Chain [1] stepsize = 1 (Default)
+Chain [1] stepsize_jitter = 0 (Default)
+Chain [1] num_chains = 1 (Default)
+Chain [1] id = 1 (Default)
+Chain [1] data
+Chain [1] file = /tmp/tmpfxroz9qo/i5h8yumi.json
+Chain [1] init = 2 (Default)
+Chain [1] random
+Chain [1] seed = 20261217
+Chain [1] output
+Chain [1] file = /tmp/tmpfxroz9qo/two_clone_diagnostic_v2k9kp55zk/two_clone_diagnostic_v2-20261217075428_1.csv
+Chain [1] diagnostic_file =  (Default)
+Chain [1] refresh = 100 (Default)
+Chain [1] sig_figs = 8 (Default)
+Chain [1] profile_file = profile.csv (Default)
+Chain [1] save_cmdstan_config = false (Default)
+Chain [1] num_threads = 1 (Default)
+Chain [1] 
+Chain [4] 
+Chain [4] Gradient evaluation took 2.1e-05 seconds
+Chain [2] 
+Chain [2] Gradient evaluation took 1e-05 seconds
+Chain [2] 1000 transitions using 10 leapfrog steps per transition would take 0.1 seconds.
+Chain [2] Adjust your expectations accordingly!
+Chain [4] 1000 transitions using 10 leapfrog steps per transition would take 0.21 seconds.
+Chain [4] Adjust your expectations accordingly!
+Chain [4] 
+Chain [4] 
+Chain [2] 
+Chain [2] 
+Chain [4] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [4] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [4] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [4] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [4] 
+Chain [4] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [4] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [4] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [4] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [4] 
+Chain [4] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [4] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [4] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [4] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [4] 
+Chain [3] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: lognormal_lpdf: Location parameter[2] is -inf, but must be finite! (in 'two_clone_diagnostic_v2.stan', line 59, column 2 to column 50)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: lognormal_lpdf: Location parameter[2] is -inf, but must be finite! (in 'two_clone_diagnostic_v2.stan', line 59, column 2 to column 50)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: lognormal_lpdf: Location parameter[2] is -inf, but must be finite! (in 'two_clone_diagnostic_v2.stan', line 59, column 2 to column 50)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [3] Gradient evaluation took 1e-05 seconds
+Chain [3] 1000 transitions using 10 leapfrog steps per transition would take 0.1 seconds.
+Chain [3] Adjust your expectations accordingly!
+Chain [3] 
+Chain [3] 
+Chain [4] Iteration:    1 / 2000 [  0%]  (Warmup)
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: lognormal_lpdf: Location parameter[2] is -inf, but must be finite! (in 'two_clone_diagnostic_v2.stan', line 59, column 2 to column 50)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Iteration:    1 / 2000 [  0%]  (Warmup)
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.Chain [4] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [4] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [4] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [4] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [4] 
+Chain [4] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [4] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [4] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [4] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [4] 
+Chain [4] Iteration:  100 / 2000 [  5%]  (Warmup)
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: Q is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 40, column 2 to column 34)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [2] Exception: lognormal_lpdf: Location parameter[5] is -inf, but must be finite! (in 'two_clone_diagnostic_v2.stan', line 59, column 2 to column 50)
+Chain [2] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [2] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [2] 
+Chain [2] Iteration:  100 / 2000 [  5%]  (Warmup)
+
+Chain [3] 
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [3] 
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [3] 
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [3] 
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [3] 
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [3] 
+Chain [3] Iteration:    1 / 2000 [  0%]  (Warmup)
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [3] 
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [3] 
+Chain [3] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [3] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [3] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [3] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [3] 
+Chain [3] Iteration:  100 / 2000 [  5%]  (Warmup)
+Chain [1] 
+Chain [1] Gradient evaluation took 6e-06 seconds
+Chain [1] 1000 transitions using 10 leapfrog steps per transition would take 0.06 seconds.
+Chain [1] Adjust your expectations accordingly!
+Chain [1] 
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Iteration:    1 / 2000 [  0%]  (Warmup)
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: fR is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 42, column 2 to column 45)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [1] Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain [1] Exception: two_clone_diagnostic_v2_model_namespace::log_prob: p[1] is -nan, but must be greater than or equal to 0.000000 (in 'two_clone_diagnostic_v2.stan', line 43, column 2 to column 34)
+Chain [1] If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain [1] but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain [1] 
+Chain [2] Iteration:  200 / 2000 [ 10%]  (Warmup)
+Chain [4] Iteration:  200 / 2000 [ 10%]  (Warmup)
+Chain [1] Iteration:  100 / 2000 [  5%]  (Warmup)
+Chain [2] Iteration:  300 / 2000 [ 15%]  (Warmup)
+Chain [4] Iteration:  300 / 2000 [ 15%]  (Warmup)
+Chain [3] Iteration:  200 / 2000 [ 10%]  (Warmup)
+Chain [2] Iteration:  400 / 2000 [ 20%]  (Warmup)
+Chain [4] Iteration:  400 / 2000 [ 20%]  (Warmup)
+Chain [2] Iteration:  500 / 2000 [ 25%]  (Warmup)
+Chain [3] Iteration:  300 / 2000 [ 15%]  (Warmup)
+Chain [2] Iteration:  600 / 2000 [ 30%]  (Warmup)
+Chain [4] Iteration:  500 / 2000 [ 25%]  (Warmup)
+Chain [1] Iteration:  200 / 2000 [ 10%]  (Warmup)
+Chain [2] Iteration:  700 / 2000 [ 35%]  (Warmup)
+Chain [4] Iteration:  600 / 2000 [ 30%]  (Warmup)
+Chain [2] Iteration:  800 / 2000 [ 40%]  (Warmup)
+Chain [1] Iteration:  300 / 2000 [ 15%]  (Warmup)
+Chain [2] Iteration:  900 / 2000 [ 45%]  (Warmup)
+Chain [3] Iteration:  400 / 2000 [ 20%]  (Warmup)
+Chain [1] Iteration:  400 / 2000 [ 20%]  (Warmup)
+Chain [1] Iteration:  500 / 2000 [ 25%]  (Warmup)
+Chain [3] Iteration:  500 / 2000 [ 25%]  (Warmup)
+Chain [2] Iteration: 1000 / 2000 [ 50%]  (Warmup)
+Chain [2] Iteration: 1001 / 2000 [ 50%]  (Sampling)
+Chain [4] Iteration:  700 / 2000 [ 35%]  (Warmup)
+Chain [4] Iteration:  800 / 2000 [ 40%]  (Warmup)
+Chain [4] Iteration:  900 / 2000 [ 45%]  (Warmup)
+Chain [1] Iteration:  600 / 2000 [ 30%]  (Warmup)
+Chain [3] Iteration:  600 / 2000 [ 30%]  (Warmup)
+Chain [1] Iteration:  700 / 2000 [ 35%]  (Warmup)
+Chain [4] Iteration: 1000 / 2000 [ 50%]  (Warmup)
+Chain [4] Iteration: 1001 / 2000 [ 50%]  (Sampling)
+Chain [2] Iteration: 1100 / 2000 [ 55%]  (Sampling)
+Chain [3] Iteration:  700 / 2000 [ 35%]  (Warmup)
+Chain [1] Iteration:  800 / 2000 [ 40%]  (Warmup)
+Chain [3] Iteration:  800 / 2000 [ 40%]  (Warmup)
+Chain [1] Iteration:  900 / 2000 [ 45%]  (Warmup)
+Chain [2] Iteration: 1200 / 2000 [ 60%]  (Sampling)
+Chain [4] Iteration: 1100 / 2000 [ 55%]  (Sampling)
+Chain [1] Iteration: 1000 / 2000 [ 50%]  (Warmup)
+Chain [1] Iteration: 1001 / 2000 [ 50%]  (Sampling)
+Chain [3] Iteration:  900 / 2000 [ 45%]  (Warmup)
+Chain [3] Iteration: 1000 / 2000 [ 50%]  (Warmup)
+Chain [4] Iteration: 1200 / 2000 [ 60%]  (Sampling)
+Chain [3] Iteration: 1001 / 2000 [ 50%]  (Sampling)
+Chain [2] Iteration: 1300 / 2000 [ 65%]  (Sampling)
+Chain [1] Iteration: 1100 / 2000 [ 55%]  (Sampling)
+Chain [4] Iteration: 1300 / 2000 [ 65%]  (Sampling)
+Chain [3] Iteration: 1100 / 2000 [ 55%]  (Sampling)
+Chain [1] Iteration: 1200 / 2000 [ 60%]  (Sampling)
+Chain [2] Iteration: 1400 / 2000 [ 70%]  (Sampling)
+Chain [3] Iteration: 1200 / 2000 [ 60%]  (Sampling)
+Chain [4] Iteration: 1400 / 2000 [ 70%]  (Sampling)
+Chain [1] Iteration: 1300 / 2000 [ 65%]  (Sampling)
+Chain [3] Iteration: 1300 / 2000 [ 65%]  (Sampling)
+Chain [2] Iteration: 1500 / 2000 [ 75%]  (Sampling)
+Chain [4] Iteration: 1500 / 2000 [ 75%]  (Sampling)
+Chain [1] Iteration: 1400 / 2000 [ 70%]  (Sampling)
+Chain [3] Iteration: 1400 / 2000 [ 70%]  (Sampling)
+Chain [4] Iteration: 1600 / 2000 [ 80%]  (Sampling)
+Chain [1] Iteration: 1500 / 2000 [ 75%]  (Sampling)
+Chain [2] Iteration: 1600 / 2000 [ 80%]  (Sampling)
+Chain [4] Iteration: 1700 / 2000 [ 85%]  (Sampling)
+Chain [3] Iteration: 1500 / 2000 [ 75%]  (Sampling)
+Chain [1] Iteration: 1600 / 2000 [ 80%]  (Sampling)
+Chain [2] Iteration: 1700 / 2000 [ 85%]  (Sampling)
+Chain [3] Iteration: 1600 / 2000 [ 80%]  (Sampling)
+Chain [4] Iteration: 1800 / 2000 [ 90%]  (Sampling)
+Chain [1] Iteration: 1700 / 2000 [ 85%]  (Sampling)
+Chain [2] Iteration: 1800 / 2000 [ 90%]  (Sampling)
+Chain [3] Iteration: 1700 / 2000 [ 85%]  (Sampling)
+Chain [4] Iteration: 1900 / 2000 [ 95%]  (Sampling)
+Chain [1] Iteration: 1800 / 2000 [ 90%]  (Sampling)
+Chain [2] Iteration: 1900 / 2000 [ 95%]  (Sampling)
+Chain [3] Iteration: 1800 / 2000 [ 90%]  (Sampling)
+Chain [4] Iteration: 2000 / 2000 [100%]  (Sampling)
+Chain [4] 
+Chain [4] Elapsed Time: 0.023 seconds (Warm-up)
+Chain [4] 0.031 seconds (Sampling)
+Chain [4] 0.054 seconds (Total)
+Chain [4] 
+Chain [4] 
+Chain [4] 
+Chain [4] 
+Chain [4] 
+Chain [4] 
+Chain [4] 
+Chain [4] 
+Chain [4] 
+Chain [1] Iteration: 1900 / 2000 [ 95%]  (Sampling)
+Chain [2] Iteration: 2000 / 2000 [100%]  (Sampling)
+Chain [2] 
+Chain [2] Elapsed Time: 0.02 seconds (Warm-up)
+Chain [2] 0.037 seconds (Sampling)
+Chain [2] 0.057 seconds (Total)
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [3] Iteration: 1900 / 2000 [ 95%]  (Sampling)
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [2] 
+Chain [1] Iteration: 2000 / 2000 [100%]  (Sampling)
+Chain [1] 
+Chain [1] Elapsed Time: 0.023 seconds (Warm-up)
+Chain [1] 0.03 seconds (Sampling)
+Chain [1] 0.053 seconds (Total)
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [1] 
+Chain [3] Iteration: 2000 / 2000 [100%]  (Sampling)
+Chain [3] 
+Chain [3] Elapsed Time: 0.03 seconds (Warm-up)
+Chain [3] 0.029 seconds (Sampling)
+Chain [3] 0.059 seconds (Total)
+Chain [3] 
+Chain [3] 
+Chain [3] 
+[write] /workspace/ctdna-modeling/results/phase3/stan/D5_diagnostics.json
+[D5] completed = True
+[write] /workspace/ctdna-modeling/results/phase3/stan/stan_diagnosis_report.json
+
+===== VERDICT =====
+{
+  "original_model_samplable_on_minimal_sim": false,
+  "diagnostic_v2_valid_on_golden_synthetic": true,
+  "statement": "原 two_clone_ctdna.stan 存在保留字编译错误（0002 可修）；改名后在最小/干净模拟数据上仍出现 NaN 与尺度爆炸，根因是 4 个尺度参数无先验、N_pat=1 下 20+ 参数不可分离、似然未使用 var 分支。诊断缩减模型 v2 仅在充分黄金窗口合成设计上通过 Rhat/ESS/发散与真值覆盖；这不构成对原模型或真实 4 行患者数据的科学验证。"
+}
