@@ -1,0 +1,184 @@
+ctDNA 第四阶段报告：可辨识性 SBC 压缩网格（新完整重跑，2026-12-17）
+========================================================================================
+运行性质：新的压缩网格完整重跑；不是丢失旧 480-replicate 网格的断点续跑。
+run_id=phase4_compact_180_20261217
+generated_utc=2026-12-17T04:29:10+00:00
+
+KPI
+----------------------------------------------------------------------------------------
+正式拟合 job: 180
+JSON 落盘: 180
+ok / error: 158 / 22
+剩余: 0
+三态单元数: not_interpretable_sampling_failure=6
+诊断门失败单元: 6
+异常分片: 22
+
+冻结采样配置
+----------------------------------------------------------------------------------------
+chains=2 warmup=500 sampling=500 adapt_delta=0.95 max_treedepth=10
+seed_formula=SEED_BASE + rep*1_000_000 + batch_idx*1000 + prior_strength
+
+三态判定 grid_verdict.csv
+----------------------------------------------------------------------------------------
+batch                           model  density             depth  S     ok  error  bad_frac            diag_pass  three_state                         ridge_strong
+------------------------------  -----  ------------------  -----  ----  --  -----  ------------------  ---------  ----------------------------------  ------------
+dense_d500_ratio                ratio  dense_0_2_4_8h      500    100   30  0      0.7666666666666667  False      not_interpretable_sampling_failure              
+dense_d3000_ratio               ratio  dense_0_2_4_8h      3000   100   28  2      0.6428571428571429  False      not_interpretable_sampling_failure              
+sparse_d500_ratio               ratio  sparse_0_14_28_42d  500    100   30  0      0.9                 False      not_interpretable_sampling_failure              
+sparse_d3000_ratio              ratio  sparse_0_14_28_42d  3000   100   12  18     1.0                 False      not_interpretable_sampling_failure              
+sparse_d500_ridge_probe         ridge  sparse_0_14_28_42d  500    100   30  0      1.0                 False      not_interpretable_sampling_failure  0.0         
+dense_d3000_ratio_strength1000  ratio  dense_0_2_4_8h      3000   1000  28  2      0.6428571428571429  False      not_interpretable_sampling_failure              
+
+采样诊断 cell_diagnostics_summary.csv
+----------------------------------------------------------------------------------------
+batch                           ok  error  bad  div_rep  td_rep  maxRhat  minESS 
+------------------------------  --  -----  ---  -------  ------  -------  -------
+dense_d500_ratio                30  0      23   0        0       1.83589  2.94758
+dense_d3000_ratio               28  2      18   6        1       1.89383  2.91329
+sparse_d500_ratio               30  0      27   22       12      1.06002  39.6973
+sparse_d3000_ratio              12  18     12   11       10      1.9282   2.81069
+sparse_d500_ridge_probe         30  0      30   25       17      1.84724  2.94268
+dense_d3000_ratio_strength1000  28  2      18   4        1       2.23386  2.55133
+
+目标级判定 target_verdict.csv
+----------------------------------------------------------------------------------------
+batch                           target   n   coverage            lo                  hi                  shrink                 abs_z                qpass                verdict         
+------------------------------  -------  --  ------------------  ------------------  ------------------  ---------------------  -------------------  -------------------  ----------------
+dense_d500_ratio                q0       30  0.9333333333333333  0.7867618227892791  0.9815233646723066  0.6564631793646927     0.8574635398876074   0.36666666666666664  sampling_failure
+dense_d500_ratio                d_r      30  0.9333333333333333  0.7867618227892791  0.9815233646723066  0.6994688533776738     0.6335887495010386   0.5333333333333333   sampling_failure
+dense_d500_ratio                r_S      30  0.9333333333333333  0.7867618227892791  0.9815233646723066  0.8330359592054728     0.9755104199566651   0.5666666666666667   sampling_failure
+dense_d500_ratio                r_R      30  0.9                 0.7437855868473339  0.9654007400402839  0.9713303340337337     0.4855360674360899   0.5666666666666667   sampling_failure
+dense_d500_ratio                A_S0     30  0.8666666666666667  0.7031831605558306  0.9469043057578189  0.9263711041852773     0.5951102793867278   0.4                  sampling_failure
+dense_d500_ratio                A_R0     30  0.8666666666666667  0.7031831605558306  0.9469043057578189  0.9311843599369557     0.6472700416965549   0.5666666666666667   sampling_failure
+dense_d3000_ratio               q0       28  0.8928571428571429  0.7280377463234293  0.9628823079452005  0.9532836377244164     0.7055712671642359   0.35714285714285715  sampling_failure
+dense_d3000_ratio               d_r      28  0.8928571428571429  0.7280377463234293  0.9628823079452005  0.9594761026414739     0.7830034645298449   0.39285714285714285  sampling_failure
+dense_d3000_ratio               r_S      28  0.9285714285714286  0.7735426157408214  0.9801883525522292  0.9734539317727311     0.8683277369255813   0.42857142857142855  sampling_failure
+dense_d3000_ratio               r_R      28  0.9285714285714286  0.7735426157408214  0.9801883525522292  0.9908942355107064     0.8047035992133886   0.42857142857142855  sampling_failure
+dense_d3000_ratio               A_S0     28  1.0                 0.8793527963418923  1.0                 0.9936382185923047     0.7914453629748914   0.5                  sampling_failure
+dense_d3000_ratio               A_R0     28  0.8571428571428571  0.6850982695512267  0.9430108706929821  0.9868154569576761     0.9229073655765954   0.35714285714285715  sampling_failure
+sparse_d500_ratio               q0       30  0.9333333333333333  0.7867618227892791  0.9815233646723066  0.8102646434280394     0.6916583529474696   0.4666666666666667   sampling_failure
+sparse_d500_ratio               d_r      30  0.9666666666666667  0.8332924860304112  0.9940915620051425  0.14641407941687767    0.6762324894913824   0.5666666666666667   sampling_failure
+sparse_d500_ratio               r_S      30  0.9666666666666667  0.8332924860304112  0.9940915620051425  0.7055089690786719     0.7740619961916847   0.5                  sampling_failure
+sparse_d500_ratio               r_R      30  1.0                 0.8864829086095221  1.0                 0.5872345439219316     0.455043225578843    0.5                  sampling_failure
+sparse_d500_ratio               A_S0     30  0.9333333333333333  0.7867618227892791  0.9815233646723066  0.9667414289942117     0.5416353259697355   0.5                  sampling_failure
+sparse_d500_ratio               A_R0     30  0.9333333333333333  0.7867618227892791  0.9815233646723066  0.9350688652427992     0.5521557655765352   0.5666666666666667   sampling_failure
+sparse_d3000_ratio              q0       12  0.9166666666666666  0.6461140782014047  0.9851352905492264  0.7143717595431172     0.6454282137602018   0.0                  sampling_failure
+sparse_d3000_ratio              d_r      12  1.0                 0.7574992425007574  1.0                 -0.040413077582482915  0.6362519387038257   0.08333333333333333  sampling_failure
+sparse_d3000_ratio              r_S      12  1.0                 0.7574992425007574  1.0                 0.6723674693724879     0.4670141306646528   0.08333333333333333  sampling_failure
+sparse_d3000_ratio              r_R      12  1.0                 0.7574992425007574  1.0                 0.3396505865023798     0.7858741479440216   0.08333333333333333  sampling_failure
+sparse_d3000_ratio              A_S0     12  0.8333333333333334  0.5519636426153274  0.9530358523851776  0.9432086735576019     0.4207965495395049   0.08333333333333333  sampling_failure
+sparse_d3000_ratio              A_R0     12  0.8333333333333334  0.5519636426153274  0.9530358523851776  0.9455140663659902     0.7944045079477413   0.0                  sampling_failure
+sparse_d500_ridge_probe         q0       30  0.8333333333333334  0.6643529481431982  0.9266356575964831  0.8081209333038581     0.3912896331325431   0.5                  sampling_failure
+sparse_d500_ridge_probe         d_r      30  0.9                 0.7437855868473339  0.9654007400402839  0.1087424927487734     0.793956212965836    0.36666666666666664  sampling_failure
+sparse_d500_ridge_probe         r_S      30  0.9666666666666667  0.8332924860304112  0.9940915620051425  0.6910998380188229     0.48071815939980744  0.3333333333333333   sampling_failure
+sparse_d500_ridge_probe         r_R      30  0.9                 0.7437855868473339  0.9654007400402839  0.5955983658312558     0.8204617143188704   0.5                  sampling_failure
+sparse_d500_ridge_probe         TF0_S    30  0.9                 0.7437855868473339  0.9654007400402839  0.9806684551758297     0.6844927125946099   0.6                  sampling_failure
+sparse_d500_ridge_probe         TF0_R    30  0.9                 0.7437855868473339  0.9654007400402839  0.6548229293536338     0.5014587764874975   0.36666666666666664  sampling_failure
+sparse_d500_ridge_probe         beta_RS  30  0.9                 0.7437855868473339  0.9654007400402839  0.3345715146283135     0.5788514429001328   0.4666666666666667   sampling_failure
+dense_d3000_ratio_strength1000  q0       28  0.9642857142857143  0.8228742388150135  0.9936676435024582  0.9618957992273134     0.8379538298680618   0.39285714285714285  sampling_failure
+dense_d3000_ratio_strength1000  d_r      28  0.9285714285714286  0.7735426157408214  0.9801883525522292  0.954064981132267      0.8414111960324995   0.5                  sampling_failure
+dense_d3000_ratio_strength1000  r_S      28  0.9285714285714286  0.7735426157408214  0.9801883525522292  0.9761632157024971     0.5334228164582984   0.4642857142857143   sampling_failure
+dense_d3000_ratio_strength1000  r_R      28  0.8928571428571429  0.7280377463234293  0.9628823079452005  0.9929141678825842     0.7494718846655735   0.5                  sampling_failure
+dense_d3000_ratio_strength1000  A_S0     28  0.8571428571428571  0.6850982695512267  0.9430108706929821  0.9930175617934013     0.764447762763468    0.39285714285714285  sampling_failure
+dense_d3000_ratio_strength1000  A_R0     28  0.9642857142857143  0.8228742388150135  0.9936676435024582  0.9872322303380247     0.8389844273805582   0.39285714285714285  sampling_failure
+
+联合后验相关聚合（每批 Top6 |Pearson|；完整见 correlations.csv）
+----------------------------------------------------------------------------------------
+batch                           x      y        n   med_r   med|r|  strong>=.95
+------------------------------  -----  -------  --  ------  ------  -----------
+dense_d500_ratio                q0     A_R0     30  0.818   0.818   0.133      
+dense_d500_ratio                d_r    r_R      30  0.671   0.671   0.000      
+dense_d500_ratio                d_r    r_S      30  -0.568  0.568   0.100      
+dense_d500_ratio                q0     A_S0     30  -0.527  0.546   0.067      
+dense_d500_ratio                r_R    A_R0     30  -0.385  0.385   0.000      
+dense_d500_ratio                r_S    A_S0     30  -0.316  0.369   0.033      
+dense_d3000_ratio               q0     A_R0     28  0.851   0.851   0.250      
+dense_d3000_ratio               d_r    r_R      28  0.718   0.718   0.179      
+dense_d3000_ratio               d_r    r_S      28  -0.672  0.672   0.143      
+dense_d3000_ratio               r_R    A_R0     28  -0.495  0.641   0.071      
+dense_d3000_ratio               q0     A_S0     28  -0.605  0.631   0.143      
+dense_d3000_ratio               q0     d_r      28  -0.385  0.544   0.107      
+sparse_d500_ratio               d_r    r_R      30  0.825   0.825   0.100      
+sparse_d500_ratio               q0     A_R0     30  0.795   0.795   0.033      
+sparse_d500_ratio               q0     A_S0     30  -0.507  0.507   0.000      
+sparse_d500_ratio               r_S    r_R      30  0.442   0.442   0.000      
+sparse_d500_ratio               d_r    r_S      30  -0.216  0.216   0.000      
+sparse_d500_ratio               A_S0   A_R0     30  0.036   0.129   0.000      
+sparse_d3000_ratio              d_r    r_R      12  0.865   0.865   0.000      
+sparse_d3000_ratio              q0     A_R0     12  0.857   0.857   0.333      
+sparse_d3000_ratio              q0     A_S0     12  -0.648  0.648   0.083      
+sparse_d3000_ratio              r_S    r_R      12  0.443   0.443   0.000      
+sparse_d3000_ratio              A_S0   A_R0     12  -0.106  0.238   0.000      
+sparse_d3000_ratio              d_r    r_S      12  -0.142  0.142   0.000      
+sparse_d500_ridge_probe         d_r    r_R      30  0.829   0.829   0.033      
+sparse_d500_ridge_probe         TF0_R  beta_RS  30  -0.558  0.558   0.000      
+sparse_d500_ridge_probe         q0     TF0_R    30  0.367   0.367   0.000      
+sparse_d500_ridge_probe         d_r    r_S      30  -0.360  0.360   0.033      
+sparse_d500_ridge_probe         q0     TF0_S    30  -0.331  0.331   0.033      
+sparse_d500_ridge_probe         r_S    r_R      30  0.263   0.263   0.000      
+dense_d3000_ratio_strength1000  q0     A_R0     28  0.869   0.869   0.286      
+dense_d3000_ratio_strength1000  r_R    A_R0     28  -0.567  0.833   0.071      
+dense_d3000_ratio_strength1000  d_r    r_R      28  0.813   0.813   0.179      
+dense_d3000_ratio_strength1000  q0     d_r      28  -0.459  0.787   0.214      
+dense_d3000_ratio_strength1000  q0     A_S0     28  -0.642  0.760   0.286      
+dense_d3000_ratio_strength1000  d_r    r_S      28  -0.721  0.721   0.250      
+
+相变事件 phase_transition_events.csv
+----------------------------------------------------------------------------------------
+event                      target  covL                covR                dCov                  shrL                 shrR                   dShr                   transition                          
+-------------------------  ------  ------------------  ------------------  --------------------  -------------------  ---------------------  ---------------------  ------------------------------------
+density_500_depth          q0      0.9333333333333333  0.9333333333333333  0.0                   0.6564631793646927   0.8102646434280394     0.15380146406334672    sampling_failure -> sampling_failure
+density_500_depth          d_r     0.9333333333333333  0.9666666666666667  0.033333333333333326  0.6994688533776738   0.14641407941687767    -0.5530547739607962    sampling_failure -> sampling_failure
+density_3000_depth         q0      0.8928571428571429  0.9166666666666666  0.023809523809523725  0.9532836377244164   0.7143717595431172     -0.23891187818129922   sampling_failure -> sampling_failure
+density_3000_depth         d_r     0.8928571428571429  1.0                 0.1071428571428571    0.9594761026414739   -0.040413077582482915  -0.9998891802239568    sampling_failure -> sampling_failure
+depth_dense                q0      0.9333333333333333  0.8928571428571429  -0.04047619047619044  0.6564631793646927   0.9532836377244164     0.2968204583597237     sampling_failure -> sampling_failure
+depth_dense                d_r     0.9333333333333333  0.8928571428571429  -0.04047619047619044  0.6994688533776738   0.9594761026414739     0.26000724926380003    sampling_failure -> sampling_failure
+depth_sparse               q0      0.9333333333333333  0.9166666666666666  -0.01666666666666672  0.8102646434280394   0.7143717595431172     -0.09589288388492223   sampling_failure -> sampling_failure
+depth_sparse               d_r     0.9666666666666667  1.0                 0.033333333333333326  0.14641407941687767  -0.040413077582482915  -0.1868271569993606    sampling_failure -> sampling_failure
+prior_strength_dense_3000  q0      0.8928571428571429  0.9642857142857143  0.0714285714285714    0.9532836377244164   0.9618957992273134     0.008612161502897009   sampling_failure -> sampling_failure
+prior_strength_dense_3000  d_r     0.8928571428571429  0.9285714285714286  0.0357142857142857    0.9594761026414739   0.954064981132267      -0.005411121509206862  sampling_failure -> sampling_failure
+
+异常分片分类（retcode）
+----------------------------------------------------------------------------------------
+batch                              error  both_rc1  single_rc1  other
+---------------------------------  -----  --------  ----------  -----
+B1_dense_d3000_ratio               2      0         2           0    
+B3_sparse_d3000_ratio              18     18        0           0    
+B5_dense_d3000_ratio_strength1000  2      2         0           0    
+
+控制台初始化失败标记：22/22 （error_console/INDEX.csv；默认 (-2,2) 初始化 100 次失败，log prob=-inf）。
+异常分片明细
+----------------------------------------------------------------------------------------
+job_key                                           status  error                                           
+------------------------------------------------  ------  ------------------------------------------------
+B1_dense_d3000_ratio/ratio_s100/rep_012           error   RuntimeError("Error during sampling:\n\nComma...
+B1_dense_d3000_ratio/ratio_s100/rep_015           error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_002          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_003          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_004          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_005          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_006          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_007          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_008          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_010          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_011          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_012          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_013          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_014          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_016          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_019          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_025          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_026          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_027          error   RuntimeError("Error during sampling:\n\nComma...
+B3_sparse_d3000_ratio/ratio_s100/rep_029          error   RuntimeError("Error during sampling:\n\nComma...
+B5_dense_d3000_ratio_strength1000/ratio_s1000...  error   RuntimeError("Error during sampling:\n\nComma...
+B5_dense_d3000_ratio_strength1000/ratio_s1000...  error   RuntimeError("Error during sampling:\n\nComma...
+
+
+证据边界
+----------------------------------------------------------------------------------------
+全部为合成 SBC；最高 machine_checked；无患者/临床/外部验证。
+pi 因固定前 4 个 R 位点不做严格 SBC 秩校准；d_r>=0 为标签/排序约束。
+片段组学似然默认关闭；未接 PhysiCell/CompuCell3D/scverse。
+公开对照审计与上下文先验构建器未在本次压缩重跑中重建，相关外部许可/连接 NOT_VERIFIED。

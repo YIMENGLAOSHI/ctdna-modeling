@@ -9,10 +9,13 @@ CSV files produced by methods/run_sbc_validation.py.
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import hashlib
 import html
 import json
+import re
+import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -147,7 +150,73 @@ def load_all() -> dict[str, Any]:
                 "error": obj.get("error"),
             })
     data["error_shards"] = error_shards
+    idx_path = PHASE_DIR / "error_console" / "INDEX.csv"
+    data["error_console_index"] = read_csv(idx_path) if idx_path.exists() else []
     return data
+
+
+def corr_summary_rows(data: dict[str, Any], top_n: int = 6) -> list[dict[str, str]]:
+    """Median signed/absolute Pearson and strong-ridge fraction per batch×pair.
+
+    The raw correlations.csv is one row per rep×pair; this compresses it to the
+    strongest pairs in each cell so the joint-posterior audit is readable.
+    Strong ridge threshold matches the frozen gate: |Pearson| >= 0.95.
+    """
+    groups: dict[tuple[str, str, str, str], list[dict[str, str]]] = {}
+    for r in data.get("correlations", []):
+        key = (r.get("batch_idx", ""), r.get("batch", ""), r.get("x", ""), r.get("y", ""))
+        groups.setdefault(key, []).append(r)
+    by_batch: dict[tuple[str, str], list[dict[str, str]]] = collections.defaultdict(list)
+    for (bi, batch, x, y), rs in groups.items():
+        vals = [float(r["pearson"]) for r in rs if r.get("pearson") not in (None, "", "NA")]
+        if not vals:
+            continue
+        abs_vals = [abs(v) for v in vals]
+        row = {
+            "batch_idx": bi,
+            "batch": batch,
+            "x": x,
+            "y": y,
+            "n": str(len(vals)),
+            "median_pearson": fnum(statistics.median(vals), 3),
+            "median_abs_pearson": fnum(statistics.median(abs_vals), 3),
+            "strong_frac_ge_0.95": fnum(sum(a >= 0.95 for a in abs_vals) / len(abs_vals), 3),
+        }
+        by_batch[(bi, batch)].append(row)
+    out: list[dict[str, str]] = []
+    for key, rows in by_batch.items():
+        rows.sort(key=lambda r: float(r["median_abs_pearson"]), reverse=True)
+        out.extend(rows[:top_n])
+    return out
+
+
+def error_category_rows(data: dict[str, Any]) -> list[dict[str, str]]:
+    """Group retained error shards by batch and CmdStan retcode pattern."""
+    per: dict[str, dict[str, str]] = collections.OrderedDict()
+    for e in data.get("error_shards", []):
+        key = e.get("job_key") or ""
+        batch = key.split("/", 1)[0] if "/" in key else key
+        m = re.search(r"retcodes=\[([0-9, ]+)\]", e.get("error") or "")
+        codes = m.group(1).replace(" ", "") if m else "unknown"
+        d = per.setdefault(batch, {
+            "batch": batch, "error": "0", "both_chains_rc1": "0",
+            "single_chain_rc1": "0", "other_or_unknown": "0",
+        })
+        d["error"] = str(int(d["error"]) + 1)
+        if codes == "1,1":
+            d["both_chains_rc1"] = str(int(d["both_chains_rc1"]) + 1)
+        elif codes in ("1,0", "0,1"):
+            d["single_chain_rc1"] = str(int(d["single_chain_rc1"]) + 1)
+        else:
+            d["other_or_unknown"] = str(int(d["other_or_unknown"]) + 1)
+    return list(per.values())
+
+
+def error_console_init_count(data: dict[str, Any]) -> int:
+    return sum(
+        1 for r in data.get("error_console_index", [])
+        if str(r.get("init_failure_marker_in_console", "")).lower() == "true"
+    )
 
 
 def kpi_cards(data: dict[str, Any]) -> list[tuple[str, str]]:
@@ -214,6 +283,27 @@ def build_html(data: dict[str, Any]) -> str:
     error_cols = [("job_key", "job"), ("status", "状态"), ("error", "错误")]
     now = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     code_hashes = m.get("code_hashes") or cfg.get("code_hashes") or {}
+    corr_summary = corr_summary_rows(data)
+    corr_summary_cols = [
+        ("batch", "批次"), ("x", "变量1"), ("y", "变量2"), ("n", "n"),
+        ("median_pearson", "中位 Pearson"), ("median_abs_pearson", "中位 |Pearson|"),
+        ("strong_frac_ge_0.95", "强脊比例(|r|≥.95)"),
+    ]
+    err_cats = error_category_rows(data)
+    err_cat_cols = [
+        ("batch", "批次前缀"), ("error", "error 数"),
+        ("both_chains_rc1", "双链 rc=1"), ("single_chain_rc1", "单链 rc=1"),
+        ("other_or_unknown", "其他/未知"),
+    ]
+    n_init_console = error_console_init_count(data)
+    corr_n_rows = len(data.get("correlations", []))
+    ridge_row = next((r for r in data.get("grid_verdict", [])
+                       if r.get("batch_idx") == "4"), {})
+    ridge_med = ridge_row.get("ridge_median_abs_product_corr", "NA")
+    ridge_strong = ridge_row.get("ridge_strong_pair_frac", "NA")
+    ridge_bad = ridge_row.get("bad_diagnostic_frac", "NA")
+    console_dir = PHASE_DIR / "error_console"
+    n_console_files = len(list(console_dir.glob("*stdout.txt"))) if console_dir.exists() else 0
 
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -269,8 +359,11 @@ launch_git {html.escape(str(m.get('code_commit_at_launch', cfg.get('code_commit_
 <p class="note">收缩率定义为 <code>1 - 后验尺度方差/先验尺度方差</code>；正值参数在 log 尺度计算，速率差在原始尺度计算。覆盖率为 95% 中央后验区间覆盖已知合成真值的 rep 比例，并给 Wilson 95% 区间。</p>
 
 <h2>4. 联合后验相关（脊与标签交换审计）</h2>
+<h3>4.1 每批次最强联合后验相关对（跨 rep 中位数，每批 Top 6）</h3>
+{table(corr_summary, corr_summary_cols, max_rows=40)}
+<p class="note">该表由 <code>correlations.csv</code>（{corr_n_rows} 行逐 rep×参数对）机械聚合；强脊阈值与冻结门一致 |Pearson|≥0.95。脊探针重点审计 <code>beta_RS × TF0_R</code>：冻结网格中该对的跨 rep 中位 |Pearson|=<code>{html.escape(str(ridge_med))}</code>、强脊比例=<code>{html.escape(str(ridge_strong))}</code>（以 <code>grid_verdict.csv</code> 为准），但该单元坏诊断比例=<code>{html.escape(str(ridge_bad))}</code>，相关结构同样不能支撑“乘积分量可独立估计”的结论。</p>
+<h3>4.2 逐 rep 相关明细（前 80 行，完整见 correlations.csv）</h3>
 {table(data['correlations'], corr_cols, max_rows=80)}
-<p class="note">完整逐 rep 相关见 <code>correlations.csv</code>。脊探针重点审计 <code>beta_RS × TF0_R</code> 的 |Pearson|；阈值 0.95，强脊 rep 比例≥50% 时不把乘积分量解释为可独立估计。</p>
 
 <h2>5. 密度×深度相变与先验强度敏感性</h2>
 {table(data['phase_transition_events'], event_cols)}
@@ -282,6 +375,10 @@ launch_git {html.escape(str(m.get('code_commit_at_launch', cfg.get('code_commit_
 ], max_rows=80)}
 
 <h2>6. 异常与失败分片</h2>
+<h3>6.1 按批次与 CmdStan 返回码分类</h3>
+{table(err_cats, err_cat_cols)}
+<p>归档的 <code>error_console/INDEX.csv</code> 显示：<b>{n_init_console}/{len(data['error_shards'])}</b> 个 error 分片的失败链控制台含 “Initialization between (-2, 2) failed after 100 attempts” 与 “Log probability evaluates to log(0)” 标记，即默认随机初始化在深深度+逐观测删失的极端参数区域反复得到 −∞ 对数概率（B3 稀疏长轴最密集）。这是冻结代码/冻结初始化下的真实执行失败，按规则不删分片、不改种子、不选择性补跑。原始控制台文本（{n_console_files} 个 <code>*-stdout.txt</code>）随 <code>error_console/</code> 入库并同步共享盘；CmdStan 逐迭代 CSV 仍按 <code>.gitignore</code> 排除。</p>
+<h3>6.2 异常分片明细（error 字段为 CmdStanPy RuntimeError 摘要）</h3>
 {table(data['error_shards'], error_cols)}
 <p>当前异常分片数：<b>{len(data['error_shards'])}</b>。所有 error JSON 均保留，不删除、不选择性重跑；若发生中断，只能按共享盘与本地 JSON 的逐文件 SHA 校验恢复。</p>
 
@@ -361,6 +458,12 @@ def build_text(data: dict[str, Any]) -> str:
             ("median_abs_zbias", "abs_z"), ("quality_pass_frac", "qpass"),
             ("verdict", "verdict"),
         ], max_rows=120),
+        "联合后验相关聚合（每批 Top6 |Pearson|；完整见 correlations.csv）", "-" * 88,
+        text_table(corr_summary_rows(data), [
+            ("batch", "batch"), ("x", "x"), ("y", "y"), ("n", "n"),
+            ("median_pearson", "med_r"), ("median_abs_pearson", "med|r|"),
+            ("strong_frac_ge_0.95", "strong>=.95"),
+        ], max_rows=40),
         "相变事件 phase_transition_events.csv", "-" * 88,
         text_table(data["phase_transition_events"], [
             ("event", "event"), ("target", "target"),
@@ -369,7 +472,16 @@ def build_text(data: dict[str, Any]) -> str:
             ("shrink_right", "shrR"), ("delta_shrinkage", "dShr"),
             ("state_transition", "transition"),
         ]),
-        "异常分片", "-" * 88,
+        "异常分片分类（retcode）", "-" * 88,
+        text_table(error_category_rows(data), [
+            ("batch", "batch"), ("error", "error"),
+            ("both_chains_rc1", "both_rc1"),
+            ("single_chain_rc1", "single_rc1"),
+            ("other_or_unknown", "other"),
+        ]),
+        f"控制台初始化失败标记：{error_console_init_count(data)}/{len(data['error_shards'])} "
+        "（error_console/INDEX.csv；默认 (-2,2) 初始化 100 次失败，log prob=-inf）。",
+        "异常分片明细", "-" * 88,
         text_table(data["error_shards"], [
             ("job_key", "job_key"), ("status", "status"), ("error", "error")
         ]),
