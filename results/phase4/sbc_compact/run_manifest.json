@@ -2,8 +2,8 @@
   "schema_version": "ctdna_phase4_compact_run_manifest_v1",
   "run_id": "phase4_compact_180_20261217",
   "run_kind": "new_complete_compact_rerun_not_resume_of_lost_480",
-  "created_utc": "2026-12-17T03:36:43Z",
-  "updated_utc": "2026-12-17T03:38:27Z",
+  "created_utc": "2026-12-17T03:40:34Z",
+  "updated_utc": "2026-12-17T03:42:56Z",
   "seed_base": 20261217,
   "seed_formula": "SEED_BASE + rep*1_000_000 + batch_idx*1000 + prior_strength",
   "sampling": {
@@ -45,10 +45,10 @@
   "shared_role": "shared shards are the reset-resistant bottom copy",
   "counts": {
     "expected": 180,
-    "json": 30,
-    "ok": 30,
-    "error": 0,
-    "remaining": 150
+    "json": 60,
+    "ok": 58,
+    "error": 2,
+    "remaining": 120
   },
   "batches": [
     {
@@ -71,9 +71,9 @@
       "depth": 3000,
       "prior_strength": 100,
       "expected": 30,
-      "json": 0,
-      "ok": 0,
-      "error": 0
+      "json": 30,
+      "ok": 28,
+      "error": 2
     },
     {
       "batch_idx": 2,

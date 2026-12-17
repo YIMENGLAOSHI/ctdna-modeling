@@ -1,6 +1,6 @@
 batch_idx,batch,model,density,depth,prior_strength,jobs_expected,json_total,ok,error,bad_diagnostic_reps,bad_diagnostic_frac,diagnostic_gate_pass,divergent_reps,treedepth_hit_reps,total_divergent,median_core_rhat,max_core_rhat,min_core_ess_bulk,median_core_ess_bulk
 0,dense_d500_ratio,ratio,dense_0_2_4_8h,500,100,30,30,30,0,23,0.7666666666666667,False,0,0,0,1.00828,1.83589,2.94758,252.824
-1,dense_d3000_ratio,ratio,dense_0_2_4_8h,3000,100,30,0,0,0,0,0.0,True,0,0,0,,,,
+1,dense_d3000_ratio,ratio,dense_0_2_4_8h,3000,100,30,30,28,2,18,0.6428571428571429,False,6,1,195,1.049115,1.89383,2.91329,116.926
 2,sparse_d500_ratio,ratio,sparse_0_14_28_42d,500,100,30,0,0,0,0,0.0,True,0,0,0,,,,
 3,sparse_d3000_ratio,ratio,sparse_0_14_28_42d,3000,100,30,0,0,0,0,0.0,True,0,0,0,,,,
 4,sparse_d500_ridge_probe,ridge,sparse_0_14_28_42d,500,100,30,0,0,0,0,0.0,True,0,0,0,,,,
