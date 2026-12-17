@@ -26,3 +26,10 @@ results/phase3/stan/draws/
 # 系统/编辑器
 .DS_Store
 *.swp
+
+# Phase 4 compact SBC: track Stan sources only; ignore in-place CmdStan binaries
+# and generated C++ headers, plus per-replicate CmdStan CSV draws.
+models/stan/*
+!models/stan/*.stan
+results/phase4/sbc_compact/cmdstan_csv/
+

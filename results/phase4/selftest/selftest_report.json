@@ -1,0 +1,605 @@
+{
+  "schema_version": "ctdna_phase4_selftest_report_v1",
+  "ok": true,
+  "n_checks": 109,
+  "checks": [
+    {
+      "name": "formal_job_count_180",
+      "ok": true,
+      "detail": {
+        "n": 180
+      }
+    },
+    {
+      "name": "seed_unique",
+      "ok": true,
+      "detail": {
+        "n": 180
+      }
+    },
+    {
+      "name": "six_batches",
+      "ok": true,
+      "detail": {
+        "batches": [
+          "dense_d500_ratio",
+          "dense_d3000_ratio",
+          "sparse_d500_ratio",
+          "sparse_d3000_ratio",
+          "sparse_d500_ridge_probe",
+          "dense_d3000_ratio_strength1000"
+        ]
+      }
+    },
+    {
+      "name": "four_primary_ratio_cells",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "one_ridge_probe",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "one_prior_sensitivity",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sampling_frozen",
+      "ok": true,
+      "detail": {
+        "chains": 2,
+        "iter_warmup": 500,
+        "iter_sampling": 500,
+        "adapt_delta": 0.95,
+        "max_treedepth": 10,
+        "parallel_chains": 2
+      }
+    },
+    {
+      "name": "dense_d500_ratio_shape_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_depth_constant_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_count_bounds_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_censor_rule_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_fragment_lik_off_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_fixed_r_loci_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_tech_prior_strength_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_shape_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_depth_constant_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_count_bounds_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_censor_rule_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_fragment_lik_off_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_fixed_r_loci_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d500_ratio_tech_prior_strength_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_shape_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_depth_constant_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_count_bounds_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_censor_rule_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_fragment_lik_off_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_fixed_r_loci_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_tech_prior_strength_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_shape_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_depth_constant_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_count_bounds_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_censor_rule_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_fragment_lik_off_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_fixed_r_loci_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_tech_prior_strength_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_shape_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_depth_constant_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_count_bounds_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_censor_rule_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_fragment_lik_off_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_fixed_r_loci_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_tech_prior_strength_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_shape_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_depth_constant_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_count_bounds_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_censor_rule_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_fragment_lik_off_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_fixed_r_loci_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ratio_tech_prior_strength_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_shape_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_depth_constant_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_count_bounds_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_censor_rule_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_fragment_lik_off_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_fixed_r_loci_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_tech_prior_strength_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_shape_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_depth_constant_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_count_bounds_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_censor_rule_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_fragment_lik_off_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_fixed_r_loci_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d3000_ratio_tech_prior_strength_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_shape_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_depth_constant_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_count_bounds_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_censor_rule_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_fragment_lik_off_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_fixed_r_loci_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_tech_prior_strength_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_shape_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_depth_constant_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_count_bounds_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_censor_rule_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_fragment_lik_off_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_fixed_r_loci_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sparse_d500_ridge_probe_tech_prior_strength_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_shape_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_depth_constant_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_count_bounds_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_censor_rule_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_fragment_lik_off_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_fixed_r_loci_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_tech_prior_strength_rep0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_shape_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_depth_constant_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_count_bounds_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_censor_rule_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_fragment_lik_off_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_fixed_r_loci_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "dense_d3000_ratio_strength1000_tech_prior_strength_rep29",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ctdna_joint_kinetics_ratio.stan_single_locus_joint_logsumexp",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ctdna_joint_kinetics_ratio.stan_per_observation_censor_upper",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ctdna_joint_kinetics_ratio.stan_vaf_cap_0_5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ctdna_joint_kinetics_ratio.stan_fragment_switch",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ctdna_joint_kinetics_ridge.stan_single_locus_joint_logsumexp",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ctdna_joint_kinetics_ridge.stan_per_observation_censor_upper",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ctdna_joint_kinetics_ridge.stan_vaf_cap_0_5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ctdna_joint_kinetics_ridge.stan_fragment_switch",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ratio_delta_S_fixed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ratio_direct_q0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ridge_retains_product_degeneracy",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "empty_aggregate_eight_tables",
+      "ok": true,
+      "detail": [
+        "cell_diagnostics_summary",
+        "correlations",
+        "grid_target_summary",
+        "grid_verdict",
+        "phase_transition_events",
+        "phase_transition_long",
+        "rank_histograms",
+        "target_verdict"
+      ]
+    },
+    {
+      "name": "empty_grid_has_six_rows",
+      "ok": true,
+      "detail": {
+        "rows": 6
+      }
+    },
+    {
+      "name": "empty_grid_expected_jobs",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "empty_manifest_expected_180",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "empty_manifest_zero_json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "compile_ctdna_joint_kinetics_ratio.stan",
+      "ok": true,
+      "detail": {
+        "exe": "/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ratio"
+      }
+    },
+    {
+      "name": "compile_ctdna_joint_kinetics_ridge.stan",
+      "ok": true,
+      "detail": {
+        "exe": "/workspace/evidence-schema-0ex7hzu4/ctdna-modeling-work/external_repos/ctdna-modeling/models/stan/ctdna_joint_kinetics_ridge"
+      }
+    }
+  ],
+  "file_sha256": {
+    "driver": "b1b9b213de689e12d1589456b47294a005e56ba83ebf28c3e95f9644e2473518",
+    "ratio_stan": "2e58cde12cef57ca59fdea5fa7784426af9e64a0775e2f21d96b0efbb0e4b0c5",
+    "ridge_stan": "caff63c396c396b06dfbf7055a670ea6b8a225d6c2c155dad41e3211f7edc093"
+  },
+  "formal_grid": {
+    "n_batches": 6,
+    "n_jobs": 180,
+    "seed_base": 20261217,
+    "sampling": {
+      "chains": 2,
+      "iter_warmup": 500,
+      "iter_sampling": 500,
+      "adapt_delta": 0.95,
+      "max_treedepth": 10,
+      "parallel_chains": 2
+    }
+  }
+}
