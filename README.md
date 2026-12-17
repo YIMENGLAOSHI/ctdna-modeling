@@ -182,7 +182,8 @@ remote URL、`.git/config` 之外的凭据、任何文件、日志或 commit mes
 `f415000a72724c9da9772eace2e3d814c50aa522`，与本地 `git rev-parse HEAD`、
 commit API（committer date `2026-12-17T00:03:43Z`，首行标题一致）三方一致；
 recursive tree `truncated=false`、**100 个条目、blob 字节合计 1,164,965**，
-`repro/m1_prototype/`（9 文件）、`repro/stan_diagnosis/`（5 源/日志 + 14 结果）、
+`repro/m1_prototype/`（9 文件）、`repro/stan_diagnosis/`（4 个入库文件：补丁/v2 模型/驱动/运行日志，
+另有 14 个 `results/phase3/stan/` 结果文件与 `.gitignore` 规则，合计提交 19 文件）、
 `methods/phase3/`、`results/phase3/{stan,identifiability}` 全部条目在列，
 Stan 二进制、`*.hpp`、`__pycache__` 确认未入库；MCP `get_file_contents`（ref=该 SHA）
 抽查第三阶段 HTML 报告可正常下载（远端 blob SHA
