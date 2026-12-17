@@ -1,0 +1,22 @@
+序号,类型,作者/机构,标题,来源标识,核验状态
+1,期刊,Deveson IW et al. / Nat Biotechnol 2021,Evaluating the analytical validity of circulating tumor DNA sequencing assays for precision oncology,DOI:10.1038/s41587-021-00857-z,已核验（Crossref；SEQC2 参考品）
+2,期刊,Zook JM et al. / Nat Biotechnol 2014,Integrating human sequence data sets provides a resource of benchmark SNP and indel genotype calls,DOI:10.1038/nbt.2835,已核验（Crossref；GIAB 参考品）
+3,期刊,Xia L et al. / Sci Rep 2017,Statistical analysis of mutant allele frequency level of circulating cell-free DNA and blood cells in healthy individuals,DOI:10.1038/s41598-017-06106-1,已核验（Crossref）
+4,期刊,Fisher RA / Philos Trans R Soc Lond A 1922,On the mathematical foundations of theoretical statistics,DOI:10.1098/rsta.1922.0009,已核验（Crossref）
+5,期刊,Raue A et al. / Bioinformatics 2009,Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood,DOI:10.1093/bioinformatics/btp358,已核验（Crossref）
+6,期刊,Murphy SA & van der Vaart AW / JASA 2000,On profile likelihood,DOI:10.1080/01621459.2000.10474219,已核验（Crossref）
+7,预印本,Talts S et al. / arXiv 2018,Validating Bayesian inference algorithms with simulation-based calibration,arXiv:1804.06788,已核验（arXiv；预印本，无 Crossref DOI）
+8,期刊,Vehtari A et al. / Bayesian Analysis 2021,Rank-normalization folding and localization: an improved Rhat for assessing convergence of MCMC,DOI:10.1214/20-BA1221,已核验（Crossref）
+9,期刊,Jaiswal S & Ebert BL / Science 2019,Clonal hematopoiesis in human aging and disease,DOI:10.1126/science.aan4673,已核验（Crossref）
+10,期刊,Genovese G et al. / N Engl J Med 2014,Clonal hematopoiesis and blood-cancer risk inferred from blood DNA sequence,DOI:10.1056/NEJMoa1409405,已核验（Crossref）
+11,期刊,Diehl F et al. / PNAS 2005,Detection and quantification of mutations in the plasma of patients with colorectal tumors,DOI:10.1073/pnas.0507904102,已核验（Crossref）
+12,期刊,Diehl F et al. / Nat Med 2008,Circulating mutant DNA to assess tumor dynamics,DOI:10.1038/nm.1789,已核验（Crossref）
+13,期刊,Lo YMD et al. / Clin Cancer Res 2003,Rapid clearance of plasma Epstein-Barr virus DNA after surgical treatment of nasopharyngeal carcinoma,PMID:12960110,已核验（PubMed；Crossref 无 DOI）
+14,期刊,Abbosh C et al. / Nature 2017,Phylogenetic ctDNA analysis depicts early-stage lung cancer evolution,DOI:10.1038/nature22364,已核验（Crossref）
+15,期刊,Abbosh C et al. / Nature 2023,Tracking early lung cancer metastatic dissemination in TRACERx using ctDNA,DOI:10.1038/s41586-023-05776-4,已核验（Crossref）
+16,期刊,Pascual J et al. / Ann Oncol 2022,ESMO recommendations on the use of circulating tumour DNA assays for patients with cancer: a report from the ESMO Precision Medicine Working Group,DOI:10.1016/j.annonc.2022.05.520,已核验（Crossref）
+17,期刊,Merker JD et al. / J Clin Oncol 2018,Circulating tumor DNA analysis in patients with cancer: ASCO and CAP joint review,DOI:10.1200/JCO.2017.76.8671,已核验（Crossref）
+18,标准,ISO 20399:2022,Molecular diagnostics — Requirements for the verification and validation of circulating tumour DNA assays,ISO 20399:2022,待核（标准文本未获取，Crossref 无 DOI）
+19,标准,ELSI 2020,Minimum Information about a Somatic Mutation (MISM012),ELSI schema,待核（未检索到稳定 DOI）
+20,数据,EGAD/EGAS,受控队列 TRACERx ctDNA,EGAD00001010031 / EGAS50000001693 / EGAS00001004543,登记 NOT_VERIFIED（需 DAC + DTA，未申请未下载）
+21,内部归档,归档四阶段,Fisher 信息矩阵 SVD / 合成恢复 / Stan 诊断 / SBC 压缩网格,内部代码与数据归档 v2026-12-17,machine_checked（归档内可复算）
