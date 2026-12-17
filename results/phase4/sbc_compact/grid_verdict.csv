@@ -4,4 +4,4 @@ batch_idx,batch,role,model,density,hours,depth,prior_strength,jobs_expected,json
 2,sparse_d500_ratio,primary,ratio,sparse_0_14_28_42d,"[0.0,336.0,672.0,1008.0]",500,100,30,30,30,0,False,0.9,,not_interpretable_sampling_failure,False,,
 3,sparse_d3000_ratio,primary,ratio,sparse_0_14_28_42d,"[0.0,336.0,672.0,1008.0]",3000,100,30,30,12,18,False,1.0,,not_interpretable_sampling_failure,False,,
 4,sparse_d500_ridge_probe,ridge_probe,ridge,sparse_0_14_28_42d,"[0.0,336.0,672.0,1008.0]",500,100,30,30,30,0,False,1.0,,not_interpretable_sampling_failure,False,0.0,0.5584175746338385
-5,dense_d3000_ratio_strength1000,prior_sensitivity,ratio,dense_0_2_4_8h,"[0.0,2.0,4.0,8.0]",3000,1000,30,0,0,0,True,0.0,,not_estimable,False,,
+5,dense_d3000_ratio_strength1000,prior_sensitivity,ratio,dense_0_2_4_8h,"[0.0,2.0,4.0,8.0]",3000,1000,30,30,28,2,False,0.6428571428571429,,not_interpretable_sampling_failure,False,,
