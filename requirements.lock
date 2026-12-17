@@ -1,0 +1,25 @@
+# ctdna-modeling — 锁定环境（2026-12-17 实测）
+#
+# 实测平台：CPython 3.13.5 / Linux x86_64；全部版本在本分支上真实安装并跑过
+# `make verify`、`make phase3`、`make report`（见 README §6）。
+# 跨版本（pandas 2.x、numpy 2.x 早期、CPython <3.11）未测。
+#
+# 用法：
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.lock
+#   或直接 make setup
+#
+# 说明：CmdStan（Stan 模型编译/采样，D1–D5 与 Phase 4）不在此锁文件内，
+# 需另行安装 cmdstanpy + CmdStan 2.40.0；`make selftest` / `make verify` 不依赖它。
+
+et_xmlfile==2.0.0
+iniconfig==2.3.0
+numpy==2.5.3
+openpyxl==3.1.5
+packaging==26.2
+pandas==3.0.5
+pluggy==1.6.0
+Pygments==2.20.0
+pytest==9.1.1
+python-dateutil==2.9.0.post0
+scipy==1.18.0
+six==1.17.0

@@ -7,10 +7,11 @@ data/registry/upstream_clone_manifest.csv。
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import pathlib
 
-ROOT = pathlib.Path("/workspace/ctdna-modeling")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "evidence" / "upstream_clones_raw.tsv"
 OUT = ROOT / "data" / "registry" / "upstream_clone_manifest.csv"
 UP = ROOT / "external" / "upstream"
@@ -86,6 +87,20 @@ def detect_license(repo_dir: pathlib.Path, license_file: str) -> str:
 
 
 def main() -> None:
+    global RAW, OUT, UP
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--raw", type=pathlib.Path, default=RAW,
+                    help="clone_upstreams.sh 产出的 TSV")
+    ap.add_argument("--out", type=pathlib.Path, default=OUT)
+    ap.add_argument("--upstream-dir", type=pathlib.Path, default=UP,
+                    help="浅克隆输出目录（默认 external/upstream）")
+    args = ap.parse_args()
+    RAW, OUT, UP = args.raw, args.out, args.upstream_dir
+    if not RAW.exists():
+        raise SystemExit(
+            f"missing {RAW}; 先运行 methods/clone_upstreams.sh 生成克隆台账，"
+            f"或用 --raw 指定已有的 TSV"
+        )
     rows = list(csv.DictReader(RAW.open(encoding="utf-8"), delimiter="\t"))
     out_rows = []
     for r in rows:

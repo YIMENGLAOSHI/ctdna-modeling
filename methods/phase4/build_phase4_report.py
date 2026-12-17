@@ -23,6 +23,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PHASE_DIR = REPO_ROOT / "results" / "phase4" / "sbc_compact"
 REPORT_STEM = "ctDNA_第四阶段报告_2026-12-17"
+# 共享盘是可选外部备份，不写死在报告里；由 --shared-dir 传入。
+SHARED_DIR_NOTE = "未配置（本仓默认不写仓外路径；如需外部备份请用 --shared-dir 指定）"
 
 
 def read_json(path: Path) -> dict[str, Any] | None:
@@ -396,12 +398,13 @@ launch_git {html.escape(str(m.get('code_commit_at_launch', cfg.get('code_commit_
 <pre>git clone https://github.com/yimeng2026/ctdna-modeling.git
 cd ctdna-modeling
 python3 methods/phase4/selftest_phase4.py --compile
-python3 methods/run_sbc_validation.py --batch-index 0 --resume \
-  --shared-dir /trae/shared/agv2_f8fee50c07279afdc14ecafa104ee87305107ad9/ctdna-phase4
-# 或顺序执行 B0..B5；每 rep 后重建 CSV 并同步共享盘。
+python3 methods/run_sbc_validation.py --batch-index 0 --resume
+# 可选：把分片额外备份到仓外目录（默认不写任何仓外路径）
+python3 methods/run_sbc_validation.py --batch-index 0 --resume --shared-dir &lt;外部备份目录&gt;
+# 或顺序执行 B0..B5；每 rep 后重建 CSV。
 python3 methods/phase4/build_phase4_report.py</pre>
 <ul>
-<li>共享底本：<code>/trae/shared/agv2_f8fee50c07279afdc14ecafa104ee87305107ad9/ctdna-phase4/</code>。</li>
+<li>共享底本：<code>{SHARED_DIR_NOTE}</code>。</li>
 <li>证据等级：全部数据为合成 SBC，最高只能声称 <code>machine_checked</code>；不是患者、临床、外部公开对照或跨平台验证。</li>
 <li>固定前 4 个 R 位点是受控设计，因此 <code>pi</code> 不满足随机克隆标签下的严格 SBC 秩校准，只能报告恢复/诊断。</li>
 <li>速率单位为每小时；稀疏轴 336/672/1008 小时。<code>d_r≥0</code> 是排序/标签约束，负率差、非单调轨迹和域外机制不在本模型适用域。</li>
@@ -495,12 +498,16 @@ def build_text(data: dict[str, Any]) -> str:
 
 
 def main() -> int:
-    global PHASE_DIR
+    global PHASE_DIR, SHARED_DIR_NOTE
     parser = argparse.ArgumentParser()
     parser.add_argument("--phase-dir", type=Path, default=PHASE_DIR)
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "docs" / "reports")
+    parser.add_argument("--shared-dir", type=Path, default=None,
+                        help="可选：报告里记录的共享备份目录（默认不记录任何仓外路径）")
     args = parser.parse_args()
     PHASE_DIR = args.phase_dir
+    if args.shared_dir is not None:
+        SHARED_DIR_NOTE = f"{args.shared_dir}（由 --shared-dir 指定）"
     args.out_dir.mkdir(parents=True, exist_ok=True)
     data = load_all()
     html_path = args.out_dir / f"{REPORT_STEM}.html"

@@ -4,10 +4,10 @@
 # 与 results/clone_upstreams.log，不修改父仓 evidence-schema 下的任何文件。
 set -uo pipefail
 
-ROOT="/workspace/ctdna-modeling"
-DEST="$ROOT/external/upstream"
-LOG="$ROOT/results/clone_upstreams.log"
-TSV="$ROOT/evidence/upstream_clones_raw.tsv"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DEST="${UPSTREAM_DEST:-$ROOT/external/upstream}"
+LOG="${CLONE_LOG:-$ROOT/results/clone_upstreams.log}"
+TSV="${CLONE_TSV:-$ROOT/evidence/upstream_clones_raw.tsv}"
 mkdir -p "$DEST" "$ROOT/results" "$ROOT/evidence"
 
 printf 'repo\turl\tstatus\thead_sha\tcommit_date\tsize_mb\tlicense_file\n' > "$TSV"
