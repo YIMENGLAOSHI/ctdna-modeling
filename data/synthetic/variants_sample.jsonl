@@ -1,0 +1,3 @@
+{"genome_build": "GRCh38", "assembly_accession": "GCA_000001405.15", "chrom": "chr7", "pos": 140753336, "ref": "A", "alt": "T", "platform": "ILM", "umi_mode": "duplex"}
+{"genome_build": "GRCh38", "assembly_accession": "GCA_000001405.15", "chrom": "chr12", "pos": 25245350, "ref": "C", "alt": "A", "platform": "ROC", "umi_mode": "single_strand"}
+{"genome_build": "GRCh38", "assembly_accession": "GCA_000001405.15", "chrom": "chr7", "pos": 140453136, "ref": "A", "alt": "T", "platform": "ILM", "umi_mode": "duplex"}
