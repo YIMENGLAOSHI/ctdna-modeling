@@ -30,7 +30,7 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 
 ## 相关仓库
 
-- [yimeng2026/genome-evolution-platform](https://github.com/yimeng2026/genome-evolution-platform)：跨物种演化平台，消费本仓聚合结论。
+- [yimeng2026/genome-evolution-platform](https://github.com/yimeng2026/genome-evolution-platform)：跨物种演化平台，消费本仓的基因清单与符号化规范（不读取本仓 `results/`）；本仓通过 `methods/phase3/locus_context_consumer.py` 以只读方式消费其 `locus_context`。
 - 原始数据调查、接入与申报材料保留在私有归档，不对外分发，故不提供链接。
 
 ## 1. 当前状态（2026-12-17 重建日）
