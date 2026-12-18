@@ -28,6 +28,11 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 > （[去标签 TXT](docs/reports/ctDNA_第四阶段报告_2026-12-17.txt)）与本文 §9；
 > 等级上限 `machine_checked`，边界见 NV-46–NV-53。
 
+## 相关仓库
+
+- [yimeng2026/genome-evolution-platform](https://github.com/yimeng2026/genome-evolution-platform)：跨物种演化平台，消费本仓聚合结论。
+- 原始数据调查、接入与申报材料保留在私有归档，不对外分发，故不提供链接。
+
 ## 1. 当前状态（2026-12-17 重建日）
 
 | 板块 | 状态 | 可声称等级 | 锚点 |
