@@ -2,7 +2,7 @@
 
 ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原型与证据分级仓。方法论遵循
 「预注册 → 实验 → 零模型/对照 → 证据分级 → 追加式审计留痕」，证据等级沿用
-`yimeng2026/evidence-schema` 五级量表：
+`YIMENGLAOSHI/evidence-schema` 五级量表：
 `generated → executed → machine_checked → numerically_reproduced → externally_validated`。
 
 > **重建声明（2026-12-17）：本文档由阶段报告重建，原提交
@@ -30,7 +30,7 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 
 ## 相关仓库
 
-- [yimeng2026/genome-evolution-platform](https://github.com/yimeng2026/genome-evolution-platform)：跨物种演化平台，消费本仓的基因清单与符号化规范（不读取本仓 `results/`）；本仓通过 `methods/phase3/locus_context_consumer.py` 以只读方式消费其 `locus_context`。
+- [YIMENGLAOSHI/genome-evolution-platform](https://github.com/YIMENGLAOSHI/genome-evolution-platform)：跨物种演化平台，消费本仓的基因清单与符号化规范（不读取本仓 `results/`）；本仓通过 `methods/phase3/locus_context_consumer.py` 以只读方式消费其 `locus_context`。
 - 原始数据调查、接入与申报材料保留在私有归档，不对外分发，故不提供链接。
 
 ## 1. 当前状态（2026-12-17 重建日）
@@ -42,7 +42,7 @@ ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原�
 | SEQC2 ESM3–6 重下 | 字节数 + SHA-256 前缀与阶段二报告 §3.1 全吻合 | machine_checked | `data/processed/redownload_manifest.csv` |
 | 误差表 / pooled / 矩阵摘要 / LOD 括号 | 659 / 65 / 26 / 25 行；报告代表数值断言全过；两次运行哈希一致 | 建表确定性 machine_checked；**非**外部验证 | `methods/build_public_control_tables.py`、`data/processed/` |
 | 连续 LOD95 点值 | 公开汇总表不可识别，未拟合 | NOT_VERIFIED | `lod95_empirical_table.csv` 的 `NOT_VERIFIED` 列 |
-| GitHub 远端仓 | 集成建仓两次 403；用户手建空仓后，2026-12-17 07:19(+0800) 已推送 `main`（首次推送 SHA `e0019fa`）并回读一致 | executed（推送+回读留痕） | `evidence/github/recreate_attempts_2026-12-17.log`、<https://github.com/yimeng2026/ctdna-modeling> |
+| GitHub 远端仓 | 集成建仓两次 403；用户手建空仓后，2026-12-17 07:19(+0800) 已推送 `main`（首次推送 SHA `e0019fa`）并回读一致 | executed（推送+回读留痕） | `evidence/github/recreate_attempts_2026-12-17.log`、<https://github.com/YIMENGLAOSHI/ctdna-modeling> |
 | M1 pandas3 兼容复现 | **第三阶段已重跑**：pristine 5 passed/1 failed → 0001 补丁后原 6 测试 6/6 → 加新回归 7/7；回归在原版确定性 TypeError 失败；提交 `37a38e2` | `machine_checked`（限 Python 3.13.5/pandas 3.0.5/numpy 2.5.3/pytest 9.1.1；跨版本未测） | `repro/m1_prototype/logs/05_summary.txt` |
 | Stan 两克隆模型诊断 | **第三阶段已实跑 D1–D5**：原件保留字 rc=1（0002 可修，编译 rc=0）；D3 115/150、D4 491/500 发散，Rhat 2.05/3.61、ESS_bulk 低至 1.41/2.34、4 个无先验尺度参数爆炸至 1e308；判原模型在本设计下采样无效/不可辨识。诊断 v2 仅在合成黄金设计 0 发散、Rhat 1.003、ESS≥1764、真值全覆盖 | 诊断事实 `machine_checked`；D5 为**合成**恢复，非原模型/真实数据验证，非外部验证 | `results/phase3/stan/stan_diagnosis_report.json`；`repro/stan_diagnosis/` |
 | 4 行结构可辨识性实验 | **第三阶段 n=200 已跑完**（seed 20261217）：S2 全参数 FIM 秩 2/3、零空间 ≈(1,1,1) 尺度脊，k/rS/rR 绝对值估不出来；仅 fR/rR:rS 可估（偏差<1%，覆盖 0.955 被双侧 gate 机械判边缘）；Q 在 σlog=.15 可估、.30/.50 宽度门失败；S1/S3 正对照能估；真实数据单次拟合 NOT_VERIFIED（P≈9.6e-102 不相容诊断） | 合成实验 `machine_checked`；真实患者参数与 `abs_copies` 单位 `NOT_VERIFIED` | `results/phase3/identifiability/scenario_summary.csv`；`methods/phase3/identifiability_experiment.py` |
@@ -110,7 +110,7 @@ external/upstream/                 # 18 个浅克隆（gitignored，约 1.3 GB�
 ### 4.1 一键入口（推荐）
 
 ```bash
-git clone https://github.com/yimeng2026/ctdna-modeling.git && cd ctdna-modeling
+git clone https://github.com/YIMENGLAOSHI/ctdna-modeling.git && cd ctdna-modeling
 make setup      # 建 .venv 并按 requirements.lock 装锁定版本（numpy 2.5.3 等）
 make check      # verify + selftest + DATA_POLICY 检查（提交前跑这个）
 make phase3     # 第三阶段 S1/S2/S3 可辨识性实验（n=200，约 2 分钟）
@@ -229,13 +229,13 @@ M1 补丁与 7/7 结果已在本仓重跑（提交 `37a38e2`，日志 `repro/m1_
 `evidence/github/recreate_attempts_2026-12-17.log`：
 
 - MCP `create_repository`：`POST https://api.github.com/user/repos: 403 Resource not accessible by integration`；
-- shell 环境内 `GH_TOKEN` 执行 `gh repo create yimeng2026/ctdna-modeling --public`（重建前后各一次）：
+- shell 环境内 `GH_TOKEN` 执行 `gh repo create YIMENGLAOSHI/ctdna-modeling --public`（重建前后各一次）：
   `GraphQL: Resource not accessible by integration (createRepository)`（rc=1）。
 
 **解封结果（2026-12-17 07:15–07:19 +0800）**：用户在 GitHub 网页手动创建**空的**
-`yimeng2026/ctdna-modeling`（API `created_at=2026-12-16T23:15:53Z`）。推送前 MCP
+`YIMENGLAOSHI/ctdna-modeling`（API `created_at=2026-12-16T23:15:53Z`）。推送前 MCP
 `get_file_contents(path=/)` 返回 `409 Git Repository is empty`，确认无 README/无任何文件。
-随后配置**不含令牌**的 remote `https://github.com/yimeng2026/ctdna-modeling.git`，
+随后配置**不含令牌**的 remote `https://github.com/YIMENGLAOSHI/ctdna-modeling.git`，
 凭据仅经一次性 per-command credential helper 从环境变量 `GH_TOKEN` 读取（未写入
 remote URL、`.git/config` 之外的凭据、任何文件、日志或 commit message），
 `git push -u origin main` 成功：首次推送 SHA `e0019fa4962f8c7cccd15177407d85635b03eb05`，
@@ -245,7 +245,7 @@ remote URL、`.git/config` 之外的凭据、任何文件、日志或 commit mes
 空的 `repro/m1_prototype/` 无文件，git 不跟踪空目录）。本节与审计日志的推送记录由其后的
 审计提交携带，最终 main SHA 以远端回读和 `git log` 为准。
 
-仓库 URL：<https://github.com/yimeng2026/ctdna-modeling>。不换仓名、不用其他仓顶替；
+仓库 URL：<https://github.com/YIMENGLAOSHI/ctdna-modeling>。不换仓名、不用其他仓顶替；
 对话中出现过的明文令牌字符串按用户要求从未使用。
 
 **第三阶段推送与回读（2026-12-17 08:03–08:06 +0800）**：第三阶段四个提交
@@ -253,7 +253,7 @@ remote URL、`.git/config` 之外的凭据、任何文件、日志或 commit mes
 `1e8c5ad`（可辨识性 n=200 实验）、`f415000`（第三阶段报告/README/NV/台账）
 精确暂存后 `git push origin main` 成功，区间 `3fd68a7..f415000`（PUSH_RC=0，
 推送前 `git status --porcelain` 为 0）。推送后 `git ls-remote origin refs/heads/main`
-与 `gh api repos/yimeng2026/ctdna-modeling/branches/main` 均回读
+与 `gh api repos/YIMENGLAOSHI/ctdna-modeling/branches/main` 均回读
 `f415000a72724c9da9772eace2e3d814c50aa522`，与本地 `git rev-parse HEAD`、
 commit API（committer date `2026-12-17T00:03:43Z`，首行标题一致）三方一致；
 recursive tree `truncated=false`、**100 个条目、blob 字节合计 1,164,965**，
@@ -382,7 +382,7 @@ python3 methods/phase4/build_phase4_report.py
 `2ed3cf5` B3 → `9d56e77` B4 → `9dd0db0` B5+网格完成 → `2b5da96`（报告增强 + HTML/TXT +
 error_console 归档）→ 收尾文档提交（R09/E09、NV-46–53、本节）→ R10/E10 审计提交。
 每次推送后均按本地 `git rev-parse HEAD`、`git ls-remote origin refs/heads/main`、
-`gh api repos/yimeng2026/ctdna-modeling/branches/main` 三方核对；最终 main SHA 以最后一次
+`gh api repos/YIMENGLAOSHI/ctdna-modeling/branches/main` 三方核对；最终 main SHA 以最后一次
 推送后的实时回读为准并在 R10 与父 Agent 汇报中给出（沿用 §7 的审计约定：审计提交自身的
 SHA 由提交后回读确认）。凭据仅经一次性 per-command helper 从环境变量 `GH_TOKEN` 读取，
 未写入 remote URL、文件、日志或 commit message。
