@@ -1,5 +1,9 @@
 # ctdna-modeling
 
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-24 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/ctdna-modeling/commits/main) · **医学与生命科学**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 ctDNA 癌症建模方向的预注册、公开对照测量学表、可复现原型与证据分级仓。方法论遵循
 「预注册 → 实验 → 零模型/对照 → 证据分级 → 追加式审计留痕」，证据等级沿用
 `YIMENGLAOSHI/evidence-schema` 五级量表：
