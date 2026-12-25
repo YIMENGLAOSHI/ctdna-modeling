@@ -1,3 +1,15 @@
+---
+title: "Expression of Interest — TRACERx Data Access Committee (DAC EGAC00001000632)"
+author: "TOE-SYLVA"
+date: "2026-12-25"
+version: "v1.0"
+status: DRAFT
+keywords:
+  - "申请方信息"
+  - "研究问题与目标"
+  - "1 核心科学问题"
+  - "2 为什么需要 TRACERx 数据"
+---
 # Expression of Interest — TRACERx Data Access Committee (DAC EGAC00001000632)
 
 > **目标 DAC**：TRACERx Non-small cell lung cancer DAC（CTDAC）
