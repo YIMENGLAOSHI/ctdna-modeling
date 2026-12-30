@@ -1,0 +1,38 @@
+name: integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "31 5 * * 1"     # 周一复验，防止上游改名后静默失效
+  workflow_dispatch:
+
+# G1：双仓集成不得静默跳过。
+# 单仓 CI 里 tests/test_locus_context_consumer.py 整组挂 skipif，
+# 上游不在时 pytest 会给出绿色——那不代表集成通过。
+jobs:
+  cross-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ctdna-modeling
+      - name: 同层检出上游（父目录并列，匹配测试默认搜索路径）
+        run: |
+          git clone --depth 1 https://github.com/YIMENGLAOSHI/genome-evolution-platform.git \
+            ./genome-evolution-platform
+          test -f genome-evolution-platform/integration/ctdna_modeling/ctdna_bridge.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: |
+          python -m pip install -U pip
+          python -m pip install pytest
+          if [ -f ctdna-modeling/requirements.txt ]; then python -m pip install -r ctdna-modeling/requirements.txt || true; fi
+      - name: 集成门禁（跳过即红）
+        working-directory: ctdna-modeling
+        env:
+          GENOME_EVOLUTION_ROOT: ${{ github.workspace }}/genome-evolution-platform
+        run: python tools/check_integration_no_skip.py
